@@ -1,11 +1,537 @@
+```html
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-   <title>我的名片</title> 
-   <meta charset="utf-8">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>The Electronics Corner - Radio & Electronics Forum</title>
+
+<style>
+/* ===== BASIC SETTINGS ===== */
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    background-color: #d5d5d5;
+    color: #222;
+    font-family: "Courier New", monospace;
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+a {
+    color: #0000cc;
+    text-decoration: underline;
+}
+
+a:visited {
+    color: #551a8b;
+}
+
+a:hover {
+    color: #cc0000;
+}
+
+/* ===== MAIN CONTAINER ===== */
+
+.container {
+    width: 900px;
+    max-width: 96%;
+    margin: 25px auto;
+    background: #f4f4f4;
+    border: 2px solid #777;
+    box-shadow: 4px 4px 0 #999;
+}
+
+/* ===== HEADER ===== */
+
+.header {
+    background: #172f50;
+    color: #fff;
+    padding: 22px 25px;
+    border-bottom: 5px solid #8ba5bd;
+}
+
+.header h1 {
+    font-family: "Courier New", monospace;
+    font-size: 30px;
+    margin: 0;
+    letter-spacing: 2px;
+}
+
+.header p {
+    color: #c8d8e8;
+    margin: 5px 0 0;
+    font-size: 12px;
+}
+
+/* ===== NAVIGATION ===== */
+
+.nav {
+    background: #b8c9d9;
+    padding: 8px 15px;
+    border-bottom: 2px solid #777;
+    font-weight: bold;
+}
+
+.nav a {
+    margin-right: 22px;
+    color: #102c50;
+    text-decoration: none;
+}
+
+.nav a:hover {
+    text-decoration: underline;
+}
+
+/* ===== CONTENT LAYOUT ===== */
+
+.main {
+    display: flex;
+    gap: 15px;
+    padding: 15px;
+}
+
+.content {
+    flex: 1;
+    min-width: 0;
+}
+
+.sidebar {
+    width: 235px;
+    flex-shrink: 0;
+}
+
+/* ===== SECTION BOXES ===== */
+
+.box {
+    border: 1px solid #888;
+    margin-bottom: 15px;
+    background: #fff;
+}
+
+.box-title {
+    background: #d0dce8;
+    color: #172f50;
+    font-weight: bold;
+    padding: 6px 10px;
+    border-bottom: 1px solid #888;
+}
+
+.box-content {
+    padding: 12px;
+}
+
+h2 {
+    font-size: 16px;
+    color: #172f50;
+    margin-top: 5px;
+}
+
+/* ===== FORUM TABLE ===== */
+
+.forum-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 12px;
+}
+
+.forum-table th {
+    background: #e0e0e0;
+    text-align: left;
+    padding: 7px;
+    border: 1px solid #aaa;
+}
+
+.forum-table td {
+    padding: 9px 7px;
+    border: 1px solid #ccc;
+}
+
+.forum-table tr:nth-child(even) {
+    background: #f3f5f7;
+}
+
+.forum-table tr:hover {
+    background: #e8eef5;
+}
+
+/* ===== SIDEBAR ===== */
+
+.status {
+    color: #16802b;
+    font-weight: bold;
+}
+
+.counter {
+    display: inline-block;
+    background: #111;
+    color: #00ff66;
+    padding: 4px 8px;
+    font-family: monospace;
+    letter-spacing: 3px;
+    border: 2px inset #999;
+}
+
+.badge {
+    display: inline-block;
+    background: #172f50;
+    color: white;
+    padding: 3px 6px;
+    font-size: 10px;
+    margin: 3px 0;
+}
+
+/* ===== FOOTER ===== */
+
+.footer {
+    background: #d5d5d5;
+    border-top: 2px solid #888;
+    text-align: center;
+    padding: 15px;
+    font-size: 11px;
+    color: #555;
+}
+
+hr {
+    border: none;
+    border-top: 1px dashed #aaa;
+    margin: 12px 0;
+}
+
+/* ===== MOBILE ===== */
+
+@media (max-width: 650px) {
+    .main {
+        flex-direction: column;
+    }
+
+    .sidebar {
+        width: 100%;
+    }
+
+    .header h1 {
+        font-size: 23px;
+    }
+
+    .nav a {
+        display: inline-block;
+        margin: 4px 12px 4px 0;
+    }
+
+    .forum-table {
+        font-size: 10px;
+    }
+}
+
+</style>
 </head>
+
 <body>
-    <h1>你好，我是拉蒙</h1>
-  
+
+<div class="container">
+
+    <!-- HEADER -->
+
+    <header class="header">
+        <h1>THE ELECTRONICS CORNER</h1>
+        <p>Amateur Radio · Electronics · Communication · Signal Research</p>
+        <p>EST. 1996 &nbsp; | &nbsp; WELCOME, FELLOW ENTHUSIASTS!</p>
+    </header>
+
+
+    <!-- NAVIGATION -->
+
+    <nav class="nav">
+        <a href="#home">HOME</a>
+        <a href="#forum">FORUM</a>
+        <a href="#radio">RADIO</a>
+        <a href="#projects">PROJECTS</a>
+        <a href="#about">ABOUT</a>
+    </nav>
+
+
+    <!-- MAIN CONTENT -->
+
+    <div class="main">
+
+        <main class="content">
+
+            <!-- WELCOME -->
+
+            <section class="box" id="home">
+                <div class="box-title">WELCOME TO THE ELECTRONICS CORNER</div>
+
+                <div class="box-content">
+                    <h2>Hello, fellow radio enthusiasts!</h2>
+
+                    <p>
+                        Welcome to The Electronics Corner, an independent
+                        community for amateur radio operators, electronics
+                        hobbyists and curious minds.
+                    </p>
+
+                    <p>
+                        Here we share technical knowledge, discuss radio
+                        communication, exchange ideas and explore the
+                        fascinating world of electronic signals.
+                    </p>
+
+                    <p>
+                        Whether you are an experienced operator or just
+                        getting started, there is always something new
+                        to discover.
+                    </p>
+
+                    <hr>
+
+                    <b>73 de WELCOME!</b>
+                    <p>Keep listening. Keep experimenting.</p>
+                </div>
+            </section>
+
+
+            <!-- FORUM -->
+
+            <section class="box" id="forum">
+                <div class="box-title">MESSAGE BOARD / LATEST DISCUSSIONS</div>
+
+                <div class="box-content">
+
+                    <table class="forum-table">
+                        <tr>
+                            <th>SUBJECT</th>
+                            <th>AUTHOR</th>
+                            <th>REPLIES</th>
+                            <th>LAST POST</th>
+                        </tr>
+
+                        <tr>
+                            <td><a href="#radio">Understanding Shortwave Radio</a></td>
+                            <td>W3RADIO</td>
+                            <td>12</td>
+                            <td>12/08/1996</td>
+                        </tr>
+
+                        <tr>
+                            <td><a href="#projects">Building Your First Receiver</a></td>
+                            <td>Mike_T</td>
+                            <td>08</td>
+                            <td>12/06/1996</td>
+                        </tr>
+
+                        <tr>
+                            <td><a href="#radio">Mysterious Signals on the Air</a></td>
+                            <td>SignalHunter</td>
+                            <td>23</td>
+                            <td>12/04/1996</td>
+                        </tr>
+
+                        <tr>
+                            <td><a href="#projects">Antenna Design & Experiments</a></td>
+                            <td>OldTimer</td>
+                            <td>05</td>
+                            <td>12/01/1996</td>
+                        </tr>
+
+                    </table>
+
+                    <p>
+                        <a href="#forum">[ VIEW ALL DISCUSSIONS ]</a>
+                    </p>
+
+                </div>
+            </section>
+
+
+            <!-- RADIO -->
+
+            <section class="box" id="radio">
+                <div class="box-title">RADIO & COMMUNICATION</div>
+
+                <div class="box-content">
+
+                    <h2>Explore the Airwaves</h2>
+
+                    <p>
+                        Radio is more than just communication.
+                        It is a way to reach beyond familiar boundaries
+                        and listen to signals from distant places.
+                    </p>
+
+                    <ul>
+                        <li>Amateur Radio</li>
+                        <li>Shortwave Listening (SWL)</li>
+                        <li>Signal Transmission</li>
+                        <li>Frequency & Modulation</li>
+                        <li>Radio Equipment</li>
+                    </ul>
+
+                </div>
+            </section>
+
+
+            <!-- PROJECTS -->
+
+            <section class="box" id="projects">
+                <div class="box-title">TECHNICAL PROJECTS & EXPERIMENTS</div>
+
+                <div class="box-content">
+
+                    <p>
+                        A collection of experiments, technical notes
+                        and personal projects.
+                    </p>
+
+                    <ul>
+                        <li>Radio Receiver Construction</li>
+                        <li>Electronic Circuit Design</li>
+                        <li>Antenna Experiments</li>
+                        <li>Signal Detection & Analysis</li>
+                    </ul>
+
+                </div>
+            </section>
+
+
+            <!-- ABOUT -->
+
+            <section class="box" id="about">
+                <div class="box-title">ABOUT THIS WEBSITE</div>
+
+                <div class="box-content">
+                    <p>
+                        This website is maintained by Ramon.
+                    </p>
+
+                    <p>
+                        Built for the love of electronics,
+                        radio communication and the unknown.
+                    </p>
+
+                    <p>
+                        Questions or suggestions?
+                        <a href="mailto:your-email@example.com">CONTACT ME</a>
+                    </p>
+                </div>
+            </section>
+
+        </main>
+
+
+        <!-- SIDEBAR -->
+
+        <aside class="sidebar">
+
+            <section class="box">
+                <div class="box-title">SYSTEM STATUS</div>
+
+                <div class="box-content">
+                    <p class="status">● SYSTEM ONLINE</p>
+                    <hr>
+                    <p>Server: GitHub Pages</p>
+                    <p>Connection: ACTIVE</p>
+                    <p>Version: 1.0</p>
+                </div>
+            </section>
+
+
+            <section class="box">
+                <div class="box-title">SITE NAVIGATION</div>
+
+                <div class="box-content">
+                    <p><a href="#home">» Home Page</a></p>
+                    <p><a href="#forum">» Message Board</a></p>
+                    <p><a href="#radio">» Radio & Signals</a></p>
+                    <p><a href="#projects">» Projects</a></p>
+                    <p><a href="#about">» About Me</a></p>
+                </div>
+            </section>
+
+
+            <section class="box">
+                <div class="box-title">COMMUNITY NOTICE</div>
+
+                <div class="box-content">
+                    <p>
+                        Have an interesting experiment?
+                        Want to share your latest discovery?
+                    </p>
+
+                    <p>
+                        Join the discussion and
+                        share your knowledge!
+                    </p>
+
+                    <span class="badge">AMATEUR RADIO</span>
+                    <span class="badge">ELECTRONICS</span>
+                    <span class="badge">EST. 1996</span>
+                </div>
+            </section>
+
+
+            <section class="box">
+                <div class="box-title">VISITOR COUNTER</div>
+
+                <div class="box-content" style="text-align:center">
+                    <div class="counter">000128</div>
+                    <p>You are visitor No.</p>
+                </div>
+            </section>
+
+
+            <section class="box">
+                <div class="box-title">WEBMASTER'S NOTE</div>
+
+                <div class="box-content">
+                    <p>
+                        Best viewed with Netscape Navigator 3.0
+                    </p>
+
+                    <p>
+                        Optimized for 800 × 600 resolution.
+                    </p>
+
+                    <p>
+                        Last Updated: December 08, 1996
+                    </p>
+                </div>
+            </section>
+
+        </aside>
+
+    </div>
+
+
+    <!-- FOOTER -->
+
+    <footer class="footer">
+
+        <p>
+            THE ELECTRONICS CORNER © 1996
+        </p>
+
+        <p>
+            ALL RIGHTS RESERVED.
+        </p>
+
+        <p>
+            Made with HTML & enthusiasm.
+        </p>
+
+        <p>
+            <a href="#home">[ BACK TO TOP ]</a>
+        </p>
+
+    </footer>
+
+</div>
+
 </body>
 </html>
+```
