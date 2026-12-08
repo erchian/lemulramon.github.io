@@ -3,363 +3,506 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-<title>The Electronics Corner BBS — N7LMR</title>
+<title>PC TONGSIN — N7LMR BBS</title>
 
 <style>
-/* ===== BASIC SETTINGS ===== */
+/* ============================================================
+   PC TONGSIN 风格：90s 韩国 PC 通信 CRT 终端
+   ============================================================ */
 
 * { box-sizing: border-box; }
 
-body {
+:root {
+    --crt-bg: #000a1a;
+    --crt-blue: #001133;
+    --crt-white: #d8e4f0;
+    --crt-dim: #7a9ab8;
+    --crt-green: #6fcf97;
+    --crt-yellow: #e8d48b;
+    --crt-red: #e07a7a;
+    --crt-border: #2a4a6a;
+    --scanline-opacity: 0.12;
+}
+
+html, body {
     margin: 0; padding: 0;
-    background-color: #d5d5d5;
-    color: #222;
-    font-family: "Courier New", monospace;
+    background: #111;
+    height: 100%;
+}
+
+body {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    padding: 16px;
+    font-family: "Courier New", "Nanum Gothic Coding", monospace;
     font-size: 13px;
-    line-height: 1.5;
+    line-height: 1.45;
+    color: var(--crt-white);
 }
 
-a { color: #0000cc; text-decoration: underline; }
-a:visited { color: #551a8b; }
-a:hover { color: #cc0000; }
+/* ===== 显示器外框 ===== */
 
-/* ===== MAIN CONTAINER ===== */
-
-.container {
-    width: 900px; max-width: 96%;
-    margin: 25px auto;
-    background: #f4f4f4;
-    border: 2px solid #777;
-    box-shadow: 4px 4px 0 #999;
+.monitor {
+    width: 100%;
+    max-width: 960px;
+    background: #1c1c1c;
+    border: 3px solid #333;
+    border-radius: 8px;
+    padding: 10px 10px 6px;
+    box-shadow:
+        0 0 0 2px #0a0a0a,
+        0 20px 60px rgba(0,0,0,0.8);
+    position: relative;
 }
 
-/* ===== HEADER ===== */
-
-.header {
-    background: #172f50; color: #fff;
-    padding: 22px 25px;
-    border-bottom: 5px solid #8ba5bd;
+.monitor::before {
+    content: "PC TONGSIN  ·  N7LMR NODE";
+    display: block;
+    font-size: 9px;
+    letter-spacing: 3px;
+    color: #555;
+    text-align: center;
+    padding-bottom: 6px;
 }
 
-.header h1 {
-    font-family: "Courier New", monospace;
-    font-size: 30px; margin: 0; letter-spacing: 2px;
-}
+/* ===== CRT 屏幕 ===== */
 
-.header p { color: #c8d8e8; margin: 5px 0 0; font-size: 12px; }
-
-.header .call { color: #9fe0a8; font-weight: bold; letter-spacing: 1px; }
-
-/* ===== NAVIGATION ===== */
-
-.nav {
-    background: #b8c9d9;
-    padding: 8px 15px;
-    border-bottom: 2px solid #777;
-    font-weight: bold;
+.screen {
+    background: var(--crt-bg);
+    border: 1px solid #000;
+    border-radius: 4px;
+    padding: 0;
+    position: relative;
     overflow: hidden;
+    min-height: 520px;
 }
 
-.nav a { margin-right: 14px; color: #102c50; text-decoration: none; }
-.nav a:hover { text-decoration: underline; }
-.nav a.here { background: #172f50; color: #fff; padding: 2px 6px; }
+/* 扫描线 */
+.screen::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: repeating-linear-gradient(
+        to bottom,
+        transparent 0px,
+        transparent 2px,
+        rgba(0,0,0,0.35) 3px,
+        rgba(0,0,0,0.35) 4px
+    );
+    pointer-events: none;
+    z-index: 10;
+    opacity: var(--scanline-opacity);
+}
 
-.lang-switch { float: right; }
+/* 微弱闪烁 */
+.screen::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: rgba(180, 210, 255, 0.02);
+    pointer-events: none;
+    z-index: 11;
+    animation: flicker 0.15s infinite alternate;
+}
+
+@keyframes flicker {
+    from { opacity: 0.4; }
+    to   { opacity: 0.7; }
+}
+
+/* ===== 终端内容 ===== */
+
+.terminal {
+    position: relative;
+    z-index: 5;
+    padding: 14px 18px 20px;
+    color: var(--crt-white);
+}
+
+/* ===== 头部 ===== */
+
+.t-header {
+    border-bottom: 1px solid var(--crt-border);
+    padding-bottom: 8px;
+    margin-bottom: 10px;
+}
+
+.t-header .sys {
+    font-size: 10px;
+    color: var(--crt-dim);
+    letter-spacing: 1px;
+    margin-bottom: 2px;
+}
+
+.t-header h1 {
+    font-size: 20px;
+    margin: 0;
+    letter-spacing: 4px;
+    color: #eaf2ff;
+    font-weight: bold;
+}
+
+.t-header .sub {
+    font-size: 11px;
+    color: var(--crt-dim);
+    margin-top: 3px;
+}
+
+/* ===== 导航（编号菜单） ===== */
+
+.t-nav {
+    border-bottom: 1px dashed var(--crt-border);
+    padding: 6px 0 8px;
+    margin-bottom: 10px;
+    font-size: 12px;
+}
+
+.t-nav .item {
+    display: inline-block;
+    margin-right: 14px;
+    cursor: pointer;
+    color: var(--crt-white);
+    text-decoration: none;
+    padding: 1px 4px;
+}
+
+.t-nav .item:hover {
+    background: var(--crt-blue);
+    color: #fff;
+}
+
+.t-nav .item.active {
+    background: var(--crt-blue);
+    color: #fff;
+    border: 1px solid var(--crt-border);
+}
+
+.t-nav .num {
+    color: var(--crt-green);
+    margin-right: 3px;
+}
+
+/* ===== 主体内容 ===== */
+
+.t-body {
+    min-height: 340px;
+}
+
+.t-footer {
+    border-top: 1px solid var(--crt-border);
+    padding-top: 8px;
+    margin-top: 14px;
+    font-size: 10px;
+    color: var(--crt-dim);
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+/* ===== 状态行 ===== */
+
+.status-line {
+    font-size: 11px;
+    color: var(--crt-dim);
+    margin-bottom: 8px;
+}
+
+.status-line .on { color: var(--crt-green); }
+.status-line .warn { color: var(--crt-yellow); }
+
+/* ===== 表格（公告板列表） ===== */
+
+.t-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 12px;
+}
+
+.t-table th {
+    text-align: left;
+    color: var(--crt-dim);
+    font-weight: normal;
+    border-bottom: 1px solid var(--crt-border);
+    padding: 4px 5px;
+    font-size: 10px;
+    letter-spacing: 1px;
+}
+
+.t-table td {
+    padding: 4px 5px;
+    border-bottom: 1px solid #0d1f33;
+    vertical-align: top;
+}
+
+.t-table tr:hover td {
+    background: var(--crt-blue);
+}
+
+.t-table a {
+    color: var(--crt-white);
+    text-decoration: none;
+}
+
+.t-table a:hover {
+    color: var(--crt-green);
+    text-decoration: underline;
+}
+
+.t-table .idx {
+    color: var(--crt-green);
+    width: 36px;
+    font-weight: bold;
+}
+
+.t-table .pin {
+    color: var(--crt-red);
+    font-size: 10px;
+    font-weight: bold;
+}
+
+/* ===== 帖子 ===== */
+
+.t-post {
+    border: 1px solid var(--crt-border);
+    padding: 10px 12px;
+    margin-bottom: 12px;
+    background: rgba(0, 17, 51, 0.6);
+}
+
+.t-post .meta {
+    font-size: 10px;
+    color: var(--crt-dim);
+    border-bottom: 1px dotted var(--crt-border);
+    padding-bottom: 4px;
+    margin-bottom: 7px;
+}
+
+.t-post .meta b { color: var(--crt-yellow); }
+
+.t-post h2 {
+    font-size: 15px;
+    margin: 0 0 6px;
+    color: #eaf2ff;
+}
+
+.t-post .body {
+    white-space: normal;
+    font-size: 12px;
+    line-height: 1.55;
+}
+
+/* 回复 */
+
+.t-reply {
+    border-left: 2px solid var(--crt-border);
+    padding: 6px 0 6px 10px;
+    margin-bottom: 8px;
+    font-size: 12px;
+}
+
+.t-reply .meta {
+    font-size: 10px;
+    color: var(--crt-dim);
+    margin-bottom: 3px;
+}
+
+/* ===== 表单 ===== */
+
+.t-form {
+    margin-top: 14px;
+    border-top: 1px dashed var(--crt-border);
+    padding-top: 10px;
+}
+
+.t-form label {
+    display: block;
+    font-size: 10px;
+    color: var(--crt-dim);
+    letter-spacing: 1px;
+    margin-bottom: 2px;
+}
+
+.t-form input[type="text"],
+.t-form textarea {
+    width: 100%;
+    background: #000814;
+    border: 1px solid var(--crt-border);
+    color: var(--crt-white);
+    font-family: inherit;
+    font-size: 12px;
+    padding: 4px 6px;
+    outline: none;
+}
+
+.t-form input:focus,
+.t-form textarea:focus {
+    border-color: var(--crt-green);
+}
+
+.t-form textarea { resize: vertical; }
+
+.t-form .row { margin-bottom: 8px; }
+
+.t-btn {
+    background: var(--crt-blue);
+    color: var(--crt-white);
+    border: 1px solid var(--crt-border);
+    font-family: inherit;
+    font-size: 11px;
+    padding: 3px 14px;
+    cursor: pointer;
+    letter-spacing: 1px;
+}
+
+.t-btn:hover {
+    background: #002244;
+    border-color: var(--crt-green);
+    color: var(--crt-green);
+}
+
+/* ===== 标签 ===== */
+
+.tag {
+    display: inline-block;
+    font-size: 9px;
+    letter-spacing: 1px;
+    padding: 1px 5px;
+    border: 1px solid;
+    font-weight: bold;
+}
+
+.tag-pin  { color: var(--crt-red); border-color: var(--crt-red); }
+.tag-on   { color: var(--crt-green); border-color: var(--crt-green); }
+.tag-dim  { color: var(--crt-dim); border-color: var(--crt-dim); }
+
+/* ===== 语言切换 ===== */
+
+.lang-switch {
+    float: right;
+    font-size: 10px;
+}
 
 .lang-switch button {
-    font-family: "Courier New", monospace;
-    font-size: 11px; font-weight: bold;
-    background: #e8e8e8;
-    border: 2px outset #bbb;
-    padding: 1px 8px; margin-left: 3px;
-    cursor: pointer; color: #102c50;
+    background: transparent;
+    border: 1px solid var(--crt-border);
+    color: var(--crt-dim);
+    font-family: inherit;
+    font-size: 10px;
+    padding: 0 6px;
+    cursor: pointer;
+    margin-left: 3px;
 }
 
 .lang-switch button.active {
-    background: #172f50; color: #fff; border: 2px inset #4a6b8c;
+    color: var(--crt-green);
+    border-color: var(--crt-green);
 }
 
-/* ===== CONTENT LAYOUT ===== */
+/* ===== 空状态 ===== */
 
-.main { display: flex; gap: 15px; padding: 15px; }
-.content { flex: 1; min-width: 0; }
-.sidebar { width: 235px; flex-shrink: 0; }
-
-/* ===== SECTION BOXES ===== */
-
-.box { border: 1px solid #888; margin-bottom: 15px; background: #fff; }
-
-.box-title {
-    background: #d0dce8; color: #172f50;
-    font-weight: bold; padding: 6px 10px;
-    border-bottom: 1px solid #888;
-}
-
-.box-content { padding: 12px; }
-
-h2 { font-size: 16px; color: #172f50; margin-top: 5px; }
-
-/* ===== FORUM TABLE ===== */
-
-.forum-table { width: 100%; border-collapse: collapse; font-size: 12px; }
-
-.forum-table th {
-    background: #e0e0e0; text-align: left;
-    padding: 7px; border: 1px solid #aaa;
-}
-
-.forum-table td { padding: 9px 7px; border: 1px solid #ccc; vertical-align: top; }
-
-.forum-table tr:nth-child(even) { background: #f3f5f7; }
-.forum-table tr:hover { background: #e8eef5; }
-
-/* ===== SIDEBAR ===== */
-
-.status { color: #16802b; font-weight: bold; }
-
-.counter {
-    display: inline-block; background: #111; color: #00ff66;
-    padding: 4px 8px; font-family: monospace;
-    letter-spacing: 3px; border: 2px inset #999;
-}
-
-.badge {
-    display: inline-block; background: #172f50; color: white;
-    padding: 3px 6px; font-size: 10px; margin: 3px 0;
-}
-
-/* ===== FOOTER ===== */
-
-.footer {
-    background: #d5d5d5; border-top: 2px solid #888;
-    text-align: center; padding: 15px;
-    font-size: 11px; color: #555;
-}
-
-hr { border: none; border-top: 1px dashed #aaa; margin: 12px 0; }
-
-/* ===== BBS BITS ===== */
-
-.file-note {
-    font-size: 11px; color: #666; background: #f2f2f2;
-    border: 1px dashed #bbb; padding: 5px 8px;
-    margin: 0 0 12px; word-break: break-all;
-}
-.file-note b { color: #172f50; }
-
-.crumb { font-size: 11px; margin: 0 0 10px; color: #555; }
-.crumb a { color: #102c50; }
-
-.tag {
-    display: inline-block; font-size: 10px; font-weight: bold;
-    letter-spacing: 1px; padding: 1px 6px; border: 1px solid;
-}
-.tag-pin  { background: #ffe8e8; color: #8b0000; border-color: #c99; }
-.tag-arch { background: #ececec; color: #444;    border-color: #aaa; }
-.tag-todo { background: #fff3d6; color: #8a5a00; border-color: #d8b96a; }
-
-/* 主帖 */
-.post {
-    border: 1px solid #999; background: #fff;
-    padding: 12px; margin-bottom: 12px;
-}
-.post h2 { margin: 0 0 6px; font-size: 17px; }
-.post-meta {
-    font-size: 11px; color: #555;
-    border-bottom: 1px dotted #ccc;
-    padding-bottom: 5px; margin-bottom: 9px;
-}
-.post-body { white-space: normal; }
-
-/* 回复 */
-.reply {
-    border: 1px solid #ccc; background: #fafafa;
-    padding: 8px 10px; margin-bottom: 8px;
-}
-.reply .meta {
-    font-size: 11px; color: #555;
-    border-bottom: 1px dotted #ddd;
-    padding-bottom: 3px; margin-bottom: 5px;
-}
-
-/* 表单 */
-.bbs-form p { margin: 0 0 8px; }
-.bbs-form label { font-size: 11px; font-weight: bold; color: #172f50; }
-
-.bbs-form input[type="text"],
-.bbs-form textarea {
-    width: 100%;
-    font-family: "Courier New", monospace;
+.empty {
+    color: var(--crt-dim);
+    font-style: italic;
+    padding: 16px 0;
+    text-align: center;
     font-size: 12px;
-    background: #fff;
-    border: 2px inset #bbb;
-    padding: 4px 5px;
-    color: #222;
 }
-.bbs-form textarea { resize: vertical; }
 
-.btn {
-    font-family: "Courier New", monospace;
-    font-size: 11px; font-weight: bold;
-    background: #d0dce8; color: #102c50;
-    border: 2px outset #bbb;
-    padding: 3px 14px; cursor: pointer;
-}
-.btn:active { border-style: inset; }
+/* ===== 移动端 ===== */
 
-.empty { color: #777; font-style: italic; font-size: 12px; }
-
-/* ===== MOBILE ===== */
-
-@media (max-width: 650px) {
-    .main { flex-direction: column; }
-    .sidebar { width: 100%; }
-    .header h1 { font-size: 23px; }
-    .nav a { display: inline-block; margin: 4px 12px 4px 0; }
-    .lang-switch { float: none; display: block; margin-top: 6px; }
-    .forum-table { font-size: 10px; }
+@media (max-width: 640px) {
+    body { padding: 6px; align-items: flex-start; }
+    .monitor { max-width: 100%; padding: 6px 6px 3px; }
+    .terminal { padding: 10px 10px 14px; }
+    .t-header h1 { font-size: 16px; letter-spacing: 2px; }
+    .t-nav .item { margin-right: 8px; font-size: 11px; }
+    .t-table th, .t-table td { padding: 3px 3px; font-size: 10px; }
+    .lang-switch { float: none; display: block; margin-top: 4px; }
 }
 </style>
 </head>
 
 <body>
 
-<div class="container">
+<div class="monitor">
+<div class="screen">
+<div class="terminal" id="terminal">
 
     <!-- HEADER -->
 
-    <header class="header">
-        <h1>THE ELECTRONICS CORNER</h1>
-        <p data-en="BULLETIN BOARD SYSTEM &nbsp;·&nbsp; OPERATED BY LEMUL RAMON &nbsp;·&nbsp; EST. 1987"
-           data-zh="电子公告板系统 &nbsp;·&nbsp; 站长：莱缪尔·雷蒙 &nbsp;·&nbsp; 始于 1987">BULLETIN BOARD SYSTEM &nbsp;·&nbsp; OPERATED BY LEMUL RAMON &nbsp;·&nbsp; EST. 1987</p>
-        <p class="call">CALLSIGN N7LMR &nbsp;|&nbsp; <span data-en="SWL · HOMEBREW · SIGNAL HUNTING · 100% GUESSWORK" data-zh="短波收听 · 自制设备 · 信号追踪 · 百分百靠猜">SWL · HOMEBREW · SIGNAL HUNTING · 100% GUESSWORK</span></p>
-    </header>
+    <div class="t-header">
+        <div class="sys">N7LMR NODE · 56K MODEM · 1 LINE · EST. 1987</div>
+        <h1>PC TONGSIN</h1>
+        <div class="sub" data-en="PRIVATE RADIO BBS OF LEMUL RAMON · CALLSIGN N7LMR"
+             data-zh="莱缪尔·雷蒙的私人无线电 BBS · 呼号 N7LMR">PRIVATE RADIO BBS OF LEMUL RAMON · CALLSIGN N7LMR</div>
+    </div>
 
+    <!-- NAV (编号菜单) -->
 
-    <!-- NAVIGATION (版块) -->
-
-    <nav class="nav" id="nav">
-        <a href="#/board/general" data-board="general" data-en="GENERAL" data-zh="综合讨论">GENERAL</a>
-        <a href="#/board/rigs" data-board="rigs" data-en="RIGS" data-zh="设备器材">RIGS</a>
-        <a href="#/board/log" data-board="log" data-en="FREQ LOG" data-zh="频率日志">FREQ LOG</a>
-        <a href="#/board/experiments" data-board="experiments" data-en="EXPERIMENTS" data-zh="信号实验">EXPERIMENTS</a>
-        <a href="#/board/qsl" data-board="qsl" data-en="QSL" data-zh="通联卡片">QSL</a>
+    <div class="t-nav" id="nav">
+        <a class="item" data-board="general" href="#/board/general">
+            <span class="num">1.</span><span data-en="GENERAL" data-zh="综合">GENERAL</span>
+        </a>
+        <a class="item" data-board="rigs" href="#/board/rigs">
+            <span class="num">2.</span><span data-en="RIGS" data-zh="设备">RIGS</span>
+        </a>
+        <a class="item" data-board="log" href="#/board/log">
+            <span class="num">3.</span><span data-en="FREQ LOG" data-zh="频率日志">FREQ LOG</span>
+        </a>
+        <a class="item" data-board="experiments" href="#/board/experiments">
+            <span class="num">4.</span><span data-en="EXPERIMENTS" data-zh="实验">EXPERIMENTS</span>
+        </a>
+        <a class="item" data-board="qsl" href="#/board/qsl">
+            <span class="num">5.</span><span data-en="QSL" data-zh="通联">QSL</span>
+        </a>
 
         <span class="lang-switch">
             <button type="button" data-lang="en">EN</button>
             <button type="button" data-lang="zh">中文</button>
         </span>
-    </nav>
-
-
-    <!-- MAIN CONTENT -->
-
-    <div class="main">
-
-        <main class="content" id="view"></main>
-
-        <!-- SIDEBAR -->
-
-        <aside class="sidebar">
-
-            <section class="box">
-                <div class="box-title" data-en="SYSTEM STATUS" data-zh="系统状态">SYSTEM STATUS</div>
-                <div class="box-content">
-                    <p class="status">● <span data-en="BBS ONLINE" data-zh="BBS 在线">BBS ONLINE</span></p>
-                    <hr>
-                    <p><span data-en="Node:" data-zh="节点：">Node:</span> <span data-en="the 486 in the garage" data-zh="车库里的那台 486">the 486 in the garage</span></p>
-                    <p><span data-en="Connection:" data-zh="连接：">Connection:</span> <span data-en="56k modem · 1 line" data-zh="56k 猫 · 单线">56k modem · 1 line</span></p>
-                    <p><span data-en="Messages stored:" data-zh="帖子存储：">Messages stored:</span> <span id="msgcount">—</span></p>
-                    <p><span data-en="Version:" data-zh="版本：">Version:</span> 2.1</p>
-                    <hr>
-                    <p data-en="If the board is down, I unplugged the modem to use the phone. It will come back."
-                       data-zh="如果板子打不开，说明我拔了猫去打电话。会回来的。">If the board is down, I unplugged the modem to use the phone. It will come back.</p>
-                </div>
-            </section>
-
-            <section class="box">
-                <div class="box-title" data-en="BOARD LIST" data-zh="版块列表">BOARD LIST</div>
-                <div class="box-content" id="boardlist">
-                    <p><a href="#/board/general">» <span data-en="General Discussion" data-zh="综合讨论">General Discussion</span></a></p>
-                    <p><a href="#/board/rigs">» <span data-en="Rigs &amp; Gear" data-zh="设备与器材">Rigs &amp; Gear</span></a></p>
-                    <p><a href="#/board/log">» <span data-en="Frequency Log" data-zh="频率日志">Frequency Log</span></a></p>
-                    <p><a href="#/board/experiments">» <span data-en="Experiments" data-zh="信号实验">Experiments</span></a></p>
-                    <p><a href="#/board/qsl">» <span data-en="QSL &amp; Contacts" data-zh="通联与卡片">QSL &amp; Contacts</span></a></p>
-                </div>
-            </section>
-
-            <section class="box">
-                <div class="box-title" data-en="LAB NOTICE" data-zh="实验室公告">LAB NOTICE</div>
-                <div class="box-content">
-                    <p data-en="Antenna No. 3 is still broken. Do not ask about antenna No. 3."
-                       data-zh="3 号天线还断着。别问 3 号天线的事。">Antenna No. 3 is still broken. Do not ask about antenna No. 3.</p>
-                    <p data-en="If you post, use a name. 'Guest' posts are fine but I will forget who you are."
-                       data-zh="发帖请留个名字。用 Guest 也行，但我记不住你是谁。">If you post, use a name. 'Guest' posts are fine but I will forget who you are.</p>
-                    <span class="badge">SWL</span>
-                    <span class="badge">HOMEBREW</span>
-                    <span class="badge">EST. 1987</span>
-                </div>
-            </section>
-
-            <section class="box">
-                <div class="box-title" data-en="VISITOR COUNTER" data-zh="访客计数器">VISITOR COUNTER</div>
-                <div class="box-content" style="text-align:center">
-                    <div class="counter">003147</div>
-                    <p data-en="You are visitor No." data-zh="您是第几位访客">You are visitor No.</p>
-                </div>
-            </section>
-
-            <section class="box">
-                <div class="box-title" data-en="WEBMASTER'S NOTE" data-zh="站长的话">WEBMASTER'S NOTE</div>
-                <div class="box-content">
-                    <p data-en="Best viewed with Netscape Navigator 3.0" data-zh="最佳浏览环境 Netscape Navigator 3.0">Best viewed with Netscape Navigator 3.0</p>
-                    <p data-en="Optimized for 800 × 600 resolution." data-zh="针对 800 × 600 分辨率优化。">Optimized for 800 × 600 resolution.</p>
-                    <p data-en="Last Updated: December 08, 1998 (by hand)" data-zh="最后更新：1998 年 12 月 08 日（手动改的）">Last Updated: December 08, 1998 (by hand)</p>
-                    <hr>
-                    <p data-en="Typos are mine. — L.R." data-zh="错别字是我的。—— L.R.">Typos are mine. — L.R.</p>
-                </div>
-            </section>
-
-        </aside>
-
     </div>
 
+    <!-- BODY -->
+
+    <div class="t-body" id="view"></div>
 
     <!-- FOOTER -->
 
-    <footer class="footer">
-        <p>THE ELECTRONICS CORNER BBS © 1987–1998</p>
-        <p data-en="ALL RIGHTS RESERVED. (PROBABLY.)" data-zh="保留所有权利。（大概吧。）">ALL RIGHTS RESERVED. (PROBABLY.)</p>
-        <p data-en="Made with HTML and enthusiasm." data-zh="用 HTML 和热情做的。">Made with HTML and enthusiasm.</p>
-        <p><a href="#/board/general" data-en="[ BACK TO BOARD INDEX ]" data-zh="[ 回到版块首页 ]">[ BACK TO BOARD INDEX ]</a></p>
-    </footer>
+    <div class="t-footer">
+        <span data-en="PC TONGSIN © 1987–1998 · ALL RIGHTS RESERVED (PROBABLY)"
+              data-zh="PC TONGSIN © 1987–1998 · 保留所有权利（大概吧）">PC TONGSIN © 1987–1998 · ALL RIGHTS RESERVED (PROBABLY)</span>
+        <span id="clock">1998/12/08 20:00</span>
+    </div>
 
 </div>
-
+</div>
+</div>
 
 <script>
 (function () {
     'use strict';
 
     /* ============================================================
-       1. 版块定义
+       1. 版块
        ============================================================ */
 
     var BOARDS = [
-        { id:'general',     en:'GENERAL DISCUSSION', zh:'综合讨论',
+        { id:'general',     en:'GENERAL',      zh:'综合',
           den:'Anything that does not fit elsewhere. Mostly antenna complaints.',
           dzh:'什么都聊。主要是抱怨天线。' },
-        { id:'rigs',        en:'RIGS &amp; GEAR',    zh:'设备与器材',
+        { id:'rigs',        en:'RIGS',         zh:'设备',
           den:'Receivers, transmitters, scopes, and things that stopped working.',
           dzh:'接收机、发射机、示波器，以及坏掉的东西。' },
-        { id:'log',         en:'FREQUENCY LOG',      zh:'频率日志',
+        { id:'log',         en:'FREQ LOG',     zh:'频率日志',
           den:'Signals received. Numbers first, guesses after.',
           dzh:'收到的信号。先写数字，再写猜测。' },
-        { id:'experiments', en:'EXPERIMENTS',        zh:'信号实验',
+        { id:'experiments', en:'EXPERIMENTS',  zh:'实验',
           den:'Things I tried. Half of them are not finished.',
           dzh:'我试过的事。一半没做完。' },
-        { id:'qsl',         en:'QSL &amp; CONTACTS', zh:'通联与卡片',
+        { id:'qsl',         en:'QSL',          zh:'通联',
           den:'Cards, swaps, and people I talked to.',
           dzh:'卡片、交换，以及聊过的人。' }
     ];
@@ -370,37 +513,35 @@ hr { border: none; border-top: 1px dashed #aaa; margin: 12px 0; }
 
     var UI = {
         en: {
-            threads:'THREADS', subject:'SUBJECT', author:'AUTHOR',
-            replies:'REPLIES', lastpost:'LAST POST', pinned:'PINNED',
-            newthread:'START A NEW THREAD', postreply:'POST A REPLY',
-            name:'YOUR NAME / CALLSIGN', title:'SUBJECT', message:'MESSAGE',
-            submit:'SUBMIT', noThreads:'No threads here yet. Start one.',
-            back:'« BACK TO BOARD', notfound:'THREAD NOT FOUND.',
+            idx:'NO', subject:'SUBJECT', author:'AUTHOR',
+            replies:'RP', lastpost:'LAST POST', pinned:'PIN',
+            newthread:'NEW POST', postreply:'REPLY',
+            name:'NAME / CALLSIGN', title:'SUBJECT', message:'MESSAGE',
+            submit:'SUBMIT', noThreads:'No threads here yet.',
+            back:'« BACK', notfound:'THREAD NOT FOUND.',
             boardnotfound:'BOARD NOT FOUND.',
-            by:'by', replyby:'Reply by', noReplies:'No replies yet.',
-            posted:'Posted.', newPost:'NEW POST',
-            choose:'You are here:'
+            noReplies:'No replies yet.',
+            choose:'SELECT BOARD',
+            replycount:'REPLIES'
         },
         zh: {
-            threads:'主题数', subject:'主题', author:'作者',
+            idx:'编号', subject:'主题', author:'作者',
             replies:'回复', lastpost:'最后发表', pinned:'置顶',
             newthread:'发表新主题', postreply:'发表回复',
-            name:'你的名字 / 呼号', title:'主题', message:'内容',
-            submit:'提交', noThreads:'这个版块还没有主题。发一个吧。',
-            back:'« 返回版块', notfound:'找不到这个主题。',
+            name:'名字 / 呼号', title:'主题', message:'内容',
+            submit:'提交', noThreads:'这个版块还没有主题。',
+            back:'« 返回', notfound:'找不到这个主题。',
             boardnotfound:'找不到这个版块。',
-            by:'作者', replyby:'回复者', noReplies:'还没有回复。',
-            posted:'已发布。', newPost:'新帖',
-            choose:'你在这里：'
+            noReplies:'还没有回复。',
+            choose:'选择版块',
+            replycount:'回复'
         }
     };
 
-    function T(k) {
-        return (UI[lang] && UI[lang][k] !== undefined) ? UI[lang][k] : k;
-    }
+    function T(k) { return (UI[lang] && UI[lang][k] !== undefined) ? UI[lang][k] : k; }
 
     /* ============================================================
-       3. 工具函数
+       3. 工具
        ============================================================ */
 
     function esc(s) {
@@ -409,19 +550,15 @@ hr { border: none; border-top: 1px dashed #aaa; margin: 12px 0; }
         });
     }
 
-    function nl2br(s) {
-        return esc(s).replace(/\n/g, '<br>');
-    }
+    function nl2br(s) { return esc(s).replace(/\n/g, '<br>'); }
 
     function pad2(n) { return n < 10 ? '0' + n : '' + n; }
 
-    /* 站点时钟：从 1998/12/08 20:00 起，每次发帖往后走几分钟 */
     function stamp() {
         var off = 0;
-        try { off = parseInt(localStorage.getItem('tec_clock') || '0', 10) || 0; } catch (e) {}
+        try { off = parseInt(localStorage.getItem('pt_clock') || '0', 10) || 0; } catch (e) {}
         off += 3 + Math.floor(Math.random() * 9);
-        try { localStorage.setItem('tec_clock', off); } catch (e) {}
-
+        try { localStorage.setItem('pt_clock', off); } catch (e) {}
         var base = Date.UTC(1998, 11, 8, 20, 0, 0);
         var d = new Date(base + off * 60000);
         return d.getUTCFullYear() + '/' + pad2(d.getUTCMonth() + 1) + '/' + pad2(d.getUTCDate())
@@ -429,91 +566,62 @@ hr { border: none; border-top: 1px dashed #aaa; margin: 12px 0; }
     }
 
     /* ============================================================
-       4. 数据层（localStorage）
+       4. 数据
        ============================================================ */
 
-    var DB_KEY = 'tec_bbs_v1';
+    var DB_KEY = 'pt_bbs_v1';
 
     function seed() {
         return {
             threads: [
-                {
-                    id:'t1001', board:'general', pinned:true,
-                    title:'READ FIRST — what this board is for',
-                    author:'Lemul (N7LMR)', date:'1998/12/08 20:02',
-                    body:"This is the message board for the garage.\n\nRules:\n1. Keep it about radio or electronics.\n2. No politics, no arguments, no spam.\n3. If you borrowed a paper, bring it back.\n\nIf the board goes down, it is because I unplugged the modem to use the phone. It will come back.\n\n— Lemul / N7LMR",
-                    replies:[
-                        { author:'Mike_T', date:'1998/12/08 20:31', body:'Understood. Bookmarking this.' }
-                    ]
-                },
-                {
-                    id:'t1002', board:'general',
-                    title:'Antenna No. 3 came down again',
-                    author:'Lemul (N7LMR)', date:'1998/12/07 18:44',
-                    body:"Wind took it down sometime last night. I found the wire in the neighbour's yard.\n\nI am not putting it back up until spring. Do not ask.\n\nAnyone have a spare mast sitting around?",
-                    replies:[
-                        { author:'OldTimer', date:'1998/12/07 19:20', body:'I have a 6 m aluminium mast in the shed. It is bent a little. Yours if you want it.' },
-                        { author:'Lemul (N7LMR)', date:'1998/12/07 21:05', body:'Bent is fine. I will come by Saturday.' }
-                    ]
-                },
-                {
-                    id:'t1003', board:'rigs',
-                    title:'Drake R-4B still waiting for capacitors',
-                    author:'Lemul (N7LMR)', date:'1998/12/06 22:10',
-                    body:"Ordered the capacitors in August. Still not here. The shop says they are on backorder.\n\nIf anyone has a line on 0.01 uF 500 V discs, let me know. The R-4B is sitting on the bench doing nothing.",
-                    replies:[
-                        { author:'K1ABC', date:'1998/12/07 09:12', body:'Check the surplus place on Route 9. They had a bin of them last month.' }
-                    ]
-                },
-                {
-                    id:'t1004', board:'log',
-                    title:'SIGNAL NO. 001 — 1420.4058 MHz',
-                    author:'Lemul (N7LMR)', date:'1998/11/03 21:14',
-                    body:"DATE: 1988/04/17\nFREQUENCY: 1420.4058 MHz\nSOURCE: UNKNOWN\nSTATUS: UNIDENTIFIED\n\nHydrogen line. Almost certainly background noise. But the number was too clean.\n\nI have ten years of notes on this and still nothing I would call proof.",
-                    replies:[
-                        { author:'SignalHunter', date:'1998/11/04 00:52', body:'Clean numbers happen. I would not read too much into it.' },
-                        { author:'Lemul (N7LMR)', date:'1998/11/04 07:30', body:'I know. I keep the notes anyway.' }
-                    ]
-                },
-                {
-                    id:'t1005', board:'log',
-                    title:'SIGNAL NO. 004 — 31.6 MHz buzz (UNRESOLVED)',
-                    author:'Lemul (N7LMR)', date:'1998/10/28 23:40',
-                    body:"DATE: 1991/07/22\nFREQUENCY: 31.6 MHz\nSOURCE: UNKNOWN\nSTATUS: UNRESOLVED\n\nWideband buzz. Changes when the weather changes. Rotated the antenna, still there.\n\nNeighbour's TV? I have not asked him. I should ask him.",
-                    replies:[]
-                },
-                {
-                    id:'t1006', board:'experiments',
-                    title:'EXP-01 — 40 m dipole re-wind (ONGOING)',
-                    author:'Lemul (N7LMR)', date:'1998/10/27 19:15',
-                    body:"Started 1998/10. Wound half of it, the other half is still in the garage. Have not bought the mast.\n\nSee also: antenna No. 3, which is broken. Do not ask about antenna No. 3.",
-                    replies:[
-                        { author:'OldTimer', date:'1998/10/28 08:05', body:'Measure twice. I did not, in 1984. Still have the wire.' }
-                    ]
-                },
-                {
-                    id:'t1007', board:'experiments',
-                    title:'EXP-06 — phase direction finding, two receivers (ABANDONED)',
-                    author:'Lemul (N7LMR)', date:'1998/09/30 20:55',
-                    body:"Phases will not line up. Both local oscillators drift away from each other.\n\nNote to self: stop starting new experiments before the old ones are done.",
-                    replies:[]
-                },
-                {
-                    id:'t1008', board:'qsl',
-                    title:'Blank QSL card, no callsign — anyone recognise this?',
-                    author:'Lemul (N7LMR)', date:'1998/09/12 21:33',
-                    body:"I have a blank card in the box. No callsign, no name, no date past 1995. I never worked out who sent it.\n\nIf it was you, tell me. If it was not you, tell me anyway.",
-                    replies:[
-                        { author:'G4QQQ', date:'1998/09/13 10:20', body:'Not mine. But I have one like it. Maybe a club?' }
-                    ]
-                },
-                {
-                    id:'t1009', board:'qsl',
-                    title:'Card swap — post, do not e-mail',
-                    author:'Lemul (N7LMR)', date:'1998/09/01 18:20',
-                    body:"I will swap cards with anyone. Post them to the address on the contact page.\n\nNot by e-mail. I only check e-mail about once a week, and I forget.",
-                    replies:[]
-                }
+                { id:'t1001', board:'general', pinned:true,
+                  title:'READ FIRST — what this board is for',
+                  author:'Lemul (N7LMR)', date:'1998/12/08 20:02',
+                  body:"This is the message board for the garage.\n\nRules:\n1. Keep it about radio or electronics.\n2. No politics, no arguments, no spam.\n3. If you borrowed a paper, bring it back.\n\nIf the board goes down, it is because I unplugged the modem to use the phone. It will come back.\n\n— Lemul / N7LMR",
+                  replies:[ { author:'Mike_T', date:'1998/12/08 20:31', body:'Understood. Bookmarking this.' } ] },
+                { id:'t1002', board:'general',
+                  title:'Antenna No. 3 came down again',
+                  author:'Lemul (N7LMR)', date:'1998/12/07 18:44',
+                  body:"Wind took it down sometime last night. I found the wire in the neighbour's yard.\n\nI am not putting it back up until spring. Do not ask.",
+                  replies:[
+                      { author:'OldTimer', date:'1998/12/07 19:20', body:'I have a 6 m aluminium mast in the shed. It is bent a little. Yours if you want it.' },
+                      { author:'Lemul (N7LMR)', date:'1998/12/07 21:05', body:'Bent is fine. I will come by Saturday.' }
+                  ] },
+                { id:'t1003', board:'rigs',
+                  title:'Drake R-4B still waiting for capacitors',
+                  author:'Lemul (N7LMR)', date:'1998/12/06 22:10',
+                  body:"Ordered the capacitors in August. Still not here. The shop says they are on backorder.",
+                  replies:[ { author:'K1ABC', date:'1998/12/07 09:12', body:'Check the surplus place on Route 9.' } ] },
+                { id:'t1004', board:'log',
+                  title:'SIGNAL NO. 001 — 1420.4058 MHz',
+                  author:'Lemul (N7LMR)', date:'1998/11/03 21:14',
+                  body:"DATE: 1988/04/17\nFREQUENCY: 1420.4058 MHz\nSOURCE: UNKNOWN\nSTATUS: UNIDENTIFIED\n\nHydrogen line. Almost certainly background noise. But the number was too clean.",
+                  replies:[ { author:'SignalHunter', date:'1998/11/04 00:52', body:'Clean numbers happen. I would not read too much into it.' } ] },
+                { id:'t1005', board:'log',
+                  title:'SIGNAL NO. 004 — 31.6 MHz buzz (UNRESOLVED)',
+                  author:'Lemul (N7LMR)', date:'1998/10/28 23:40',
+                  body:"DATE: 1991/07/22\nFREQUENCY: 31.6 MHz\nSOURCE: UNKNOWN\nSTATUS: UNRESOLVED\n\nWideband buzz. Changes when the weather changes.",
+                  replies:[] },
+                { id:'t1006', board:'experiments',
+                  title:'EXP-01 — 40 m dipole re-wind (ONGOING)',
+                  author:'Lemul (N7LMR)', date:'1998/10/27 19:15',
+                  body:"Started 1998/10. Wound half of it, the other half is still in the garage.",
+                  replies:[] },
+                { id:'t1007', board:'experiments',
+                  title:'EXP-06 — phase direction finding (ABANDONED)',
+                  author:'Lemul (N7LMR)', date:'1998/09/30 20:55',
+                  body:"Phases will not line up. Both local oscillators drift away from each other.",
+                  replies:[] },
+                { id:'t1008', board:'qsl',
+                  title:'Blank QSL card, no callsign — anyone recognise this?',
+                  author:'Lemul (N7LMR)', date:'1998/09/12 21:33',
+                  body:"I have a blank card in the box. No callsign, no name, no date past 1995.",
+                  replies:[] },
+                { id:'t1009', board:'qsl',
+                  title:'Card swap — post, do not e-mail',
+                  author:'Lemul (N7LMR)', date:'1998/09/01 18:20',
+                  body:"I will swap cards with anyone. Post them to the address on the contact page.",
+                  replies:[] }
             ]
         };
     }
@@ -521,14 +629,9 @@ hr { border: none; border-top: 1px dashed #aaa; margin: 12px 0; }
     function load() {
         try {
             var raw = localStorage.getItem(DB_KEY);
-            if (raw) {
-                var d = JSON.parse(raw);
-                if (d && d.threads) return d;
-            }
+            if (raw) { var d = JSON.parse(raw); if (d && d.threads) return d; }
         } catch (e) {}
-        var s = seed();
-        save(s);
-        return s;
+        var s = seed(); save(s); return s;
     }
 
     function save(d) {
@@ -541,20 +644,18 @@ hr { border: none; border-top: 1px dashed #aaa; margin: 12px 0; }
        5. 语言
        ============================================================ */
 
-    var LANG_KEY = 'tec-lang';
+    var LANG_KEY = 'pt-lang';
     var lang = 'en';
     try { lang = localStorage.getItem(LANG_KEY) || 'en'; } catch (e) {}
     if (lang !== 'zh' && lang !== 'en') lang = 'en';
 
     function applyStaticLang() {
         document.documentElement.lang = (lang === 'zh') ? 'zh-CN' : 'en';
-
         var nodes = document.querySelectorAll('[data-en]');
         for (var i = 0; i < nodes.length; i++) {
             var val = nodes[i].getAttribute('data-' + lang);
             if (val !== null) nodes[i].innerHTML = val;
         }
-
         var btns = document.querySelectorAll('.lang-switch button');
         for (var j = 0; j < btns.length; j++) {
             btns[j].className = (btns[j].getAttribute('data-lang') === lang) ? 'active' : '';
@@ -565,8 +666,7 @@ hr { border: none; border-top: 1px dashed #aaa; margin: 12px 0; }
         if (l !== 'zh' && l !== 'en') return;
         lang = l;
         try { localStorage.setItem(LANG_KEY, l); } catch (e) {}
-        applyStaticLang();
-        render();
+        applyStaticLang(); render();
     }
 
     /* ============================================================
@@ -584,47 +684,42 @@ hr { border: none; border-top: 1px dashed #aaa; margin: 12px 0; }
     function render() {
         var r = parseHash();
         var view = document.getElementById('view');
-
-        if (r.view === 'thread') {
-            renderThread(view, r.id);
-        } else {
-            renderBoard(view, r.id);
-        }
-
+        if (r.view === 'thread') renderThread(view, r.id);
+        else renderBoard(view, r.id);
         highlightNav(r);
-        updateCounts();
+        updateClock();
         window.scrollTo(0, 0);
     }
 
     function highlightNav(r) {
-        var links = document.querySelectorAll('#nav a');
+        var links = document.querySelectorAll('#nav .item');
         for (var i = 0; i < links.length; i++) {
             var b = links[i].getAttribute('data-board');
-            links[i].className = (r.view === 'board' && b === r.id) ? 'here' : '';
+            links[i].className = (r.view === 'board' && b === r.id) ? 'item active' : 'item';
         }
     }
 
-    function updateCounts() {
-        var el = document.getElementById('msgcount');
+    function updateClock() {
+        var el = document.getElementById('clock');
         if (!el) return;
-        var n = 0;
-        for (var i = 0; i < db.threads.length; i++) n += 1 + (db.threads[i].replies || []).length;
-        el.textContent = String(n);
+        var off = 0;
+        try { off = parseInt(localStorage.getItem('pt_clock') || '0', 10) || 0; } catch (e) {}
+        var base = Date.UTC(1998, 11, 8, 20, 0, 0);
+        var d = new Date(base + off * 60000);
+        el.textContent = d.getUTCFullYear() + '/' + pad2(d.getUTCMonth() + 1) + '/' + pad2(d.getUTCDate())
+                       + ' ' + pad2(d.getUTCHours()) + ':' + pad2(d.getUTCMinutes());
     }
 
     /* ============================================================
-       7. 渲染：版块列表页
+       7. 版块列表页
        ============================================================ */
 
     function renderBoard(el, bid) {
         var board = null;
-        for (var i = 0; i < BOARDS.length; i++) {
-            if (BOARDS[i].id === bid) { board = BOARDS[i]; break; }
-        }
+        for (var i = 0; i < BOARDS.length; i++) if (BOARDS[i].id === bid) { board = BOARDS[i]; break; }
         if (!board) {
-            el.innerHTML = '<div class="box"><div class="box-content">'
-                + '<p class="empty">' + T('boardnotfound') + '</p>'
-                + '<p><a href="#/board/general">' + T('back') + '</a></p></div></div>';
+            el.innerHTML = '<p class="empty">' + T('boardnotfound') + '</p>'
+                + '<p><a href="#/board/general" class="t-btn">' + T('back') + '</a></p>';
             return;
         }
 
@@ -632,175 +727,124 @@ hr { border: none; border-top: 1px dashed #aaa; margin: 12px 0; }
         var ordered = list.filter(function (t) { return t.pinned; })
                           .concat(list.filter(function (t) { return !t.pinned; }));
 
-        var rows = ordered.map(function (t) {
+        var rows = ordered.map(function (t, i) {
             var last = (t.replies && t.replies.length) ? t.replies[t.replies.length - 1] : null;
             var lastStr = last ? last.date : t.date;
-            var pin = t.pinned ? '<span class="tag tag-pin">' + T('pinned') + '</span> ' : '';
+            var pin = t.pinned ? ' <span class="pin">[' + T('pinned') + ']</span>' : '';
             return '<tr>'
-                + '<td>' + pin + '<a href="#/thread/' + esc(t.id) + '">' + esc(t.title) + '</a></td>'
+                + '<td class="idx">' + pad2(i + 1) + '</td>'
+                + '<td><a href="#/thread/' + esc(t.id) + '">' + esc(t.title) + '</a>' + pin + '</td>'
                 + '<td>' + esc(t.author) + '</td>'
                 + '<td>' + pad2((t.replies || []).length) + '</td>'
                 + '<td>' + esc(lastStr) + '</td>'
                 + '</tr>';
         }).join('');
 
-        if (!rows) {
-            rows = '<tr><td colspan="4" class="empty">' + T('noThreads') + '</td></tr>';
-        }
+        if (!rows) rows = '<tr><td colspan="5" class="empty">' + T('noThreads') + '</td></tr>';
 
         el.innerHTML =
-            '<div class="crumb">'
-                + '<a href="#/board/general">' + T('home') + '</a> » '
-                + '<b>' + (lang === 'zh' ? board.zh : board.en) + '</b>'
+            '<div class="status-line">'
+                + '<span class="on">● ONLINE</span> · '
+                + '<span data-en="BOARD:" data-zh="版块：">BOARD:</span> ' + esc(board.id)
+                + ' · <span class="warn">MANUAL UPDATE: 1998/12/08</span>'
             + '</div>'
-
-            + '<div class="box">'
-                + '<div class="box-title">' + (lang === 'zh' ? board.zh : board.en) + '</div>'
-                + '<div class="box-content">'
-                    + '<p class="file-note">'
-                        + '<b>BOARD:</b> ' + esc(board.id) + ' &nbsp;·&nbsp; '
-                        + '<b>' + T('threads') + ':</b> ' + ordered.length + ' &nbsp;·&nbsp; '
-                        + '<b>' + (lang === 'zh' ? '手动更新' : 'MANUALLY UPDATED') + ':</b> 1998/12/08'
-                    + '</p>'
-                    + '<p>' + esc(lang === 'zh' ? board.dzh : board.den) + '</p>'
-                    + '<table class="forum-table">'
-                        + '<tr><th>' + T('subject') + '</th><th>' + T('author') + '</th>'
-                        + '<th>' + T('replies') + '</th><th>' + T('lastpost') + '</th></tr>'
-                        + rows
-                    + '</table>'
-                + '</div>'
-            + '</div>'
-
-            + '<div class="box">'
-                + '<div class="box-title">' + T('newthread') + '</div>'
-                + '<div class="box-content">'
-                    + '<form class="bbs-form" id="newthread-form">'
-                        + '<p><label>' + T('name') + '</label><br>'
-                        + '<input type="text" name="author" value="Guest" maxlength="40"></p>'
-                        + '<p><label>' + T('title') + '</label><br>'
-                        + '<input type="text" name="title" maxlength="90" required></p>'
-                        + '<p><label>' + T('message') + '</label><br>'
-                        + '<textarea name="body" rows="5" required></textarea></p>'
-                        + '<p><button class="btn" type="submit">' + T('submit') + '</button></p>'
-                    + '</form>'
-                + '</div>'
+            + '<p style="font-size:11px;color:var(--crt-dim);margin:0 0 10px;">'
+                + esc(lang === 'zh' ? board.dzh : board.den) + '</p>'
+            + '<table class="t-table">'
+                + '<tr><th>' + T('idx') + '</th><th>' + T('subject') + '</th><th>' + T('author') + '</th>'
+                + '<th>' + T('replies') + '</th><th>' + T('lastpost') + '</th></tr>'
+                + rows
+            + '</table>'
+            + '<div class="t-form">'
+                + '<div style="font-size:10px;color:var(--crt-dim);letter-spacing:1px;margin-bottom:6px;">' + T('newthread') + '</div>'
+                + '<form id="newthread-form">'
+                    + '<div class="row"><label>' + T('name') + '</label>'
+                    + '<input type="text" name="author" value="Guest" maxlength="40"></div>'
+                    + '<div class="row"><label>' + T('title') + '</label>'
+                    + '<input type="text" name="title" maxlength="90" required></div>'
+                    + '<div class="row"><label>' + T('message') + '</label>'
+                    + '<textarea name="body" rows="4" required></textarea></div>'
+                    + '<button class="t-btn" type="submit">' + T('submit') + '</button>'
+                + '</form>'
             + '</div>';
 
         var form = document.getElementById('newthread-form');
-        if (form) {
-            form.addEventListener('submit', function (ev) {
-                ev.preventDefault();
-                var author = form.author.value.trim() || 'Guest';
-                var title  = form.title.value.trim();
-                var body   = form.body.value.trim();
-                if (!title || !body) return;
-
-                var id = 't' + Date.now();
-                db.threads.unshift({
-                    id: id, board: board.id, pinned: false,
-                    title: title, author: author, date: stamp(),
-                    body: body, replies: []
-                });
-                save();
-                location.hash = '#/thread/' + id;
-            });
-        }
+        if (form) form.addEventListener('submit', function (ev) {
+            ev.preventDefault();
+            var author = form.author.value.trim() || 'Guest';
+            var title = form.title.value.trim();
+            var body = form.body.value.trim();
+            if (!title || !body) return;
+            var id = 't' + Date.now();
+            db.threads.unshift({ id: id, board: board.id, pinned: false, title: title, author: author, date: stamp(), body: body, replies: [] });
+            save();
+            location.hash = '#/thread/' + id;
+        });
     }
 
     /* ============================================================
-       8. 渲染：帖子详情页
+       8. 帖子页
        ============================================================ */
 
     function renderThread(el, tid) {
         var thread = null;
-        for (var i = 0; i < db.threads.length; i++) {
-            if (db.threads[i].id === tid) { thread = db.threads[i]; break; }
-        }
-
+        for (var i = 0; i < db.threads.length; i++) if (db.threads[i].id === tid) { thread = db.threads[i]; break; }
         if (!thread) {
-            el.innerHTML = '<div class="box"><div class="box-content">'
-                + '<p class="empty">' + T('notfound') + '</p>'
-                + '<p><a href="#/board/general">' + T('back') + '</a></p></div></div>';
+            el.innerHTML = '<p class="empty">' + T('notfound') + '</p>'
+                + '<p><a href="#/board/general" class="t-btn">' + T('back') + '</a></p>';
             return;
         }
 
         var board = null;
-        for (var j = 0; j < BOARDS.length; j++) {
-            if (BOARDS[j].id === thread.board) { board = BOARDS[j]; break; }
-        }
+        for (var j = 0; j < BOARDS.length; j++) if (BOARDS[j].id === thread.board) { board = BOARDS[j]; break; }
         var boardName = board ? (lang === 'zh' ? board.zh : board.en) : thread.board;
 
         var replies = thread.replies || [];
         var replyHtml = replies.map(function (r) {
-            return '<div class="reply">'
+            return '<div class="t-reply">'
                 + '<div class="meta"><b>' + esc(r.author) + '</b> · ' + esc(r.date) + '</div>'
                 + '<div>' + nl2br(r.body) + '</div>'
             + '</div>';
         }).join('');
-
-        if (!replyHtml) {
-            replyHtml = '<p class="empty">' + T('noReplies') + '</p>';
-        }
+        if (!replyHtml) replyHtml = '<p class="empty">' + T('noReplies') + '</p>';
 
         el.innerHTML =
-            '<div class="crumb">'
-                + '<a href="#/board/general">' + T('home') + '</a> » '
-                + '<a href="#/board/' + esc(thread.board) + '">' + boardName + '</a> » '
-                + '<b>' + esc(thread.title) + '</b>'
+            '<div class="status-line">'
+                + '<a href="#/board/' + esc(thread.board) + '" style="color:var(--crt-dim);text-decoration:none;">'
+                + '« ' + boardName + '</a>'
             + '</div>'
-
-            + '<div class="box">'
-                + '<div class="box-title">' + esc(thread.title) + '</div>'
-                + '<div class="box-content">'
-
-                    + '<div class="post">'
-                        + '<h2>' + esc(thread.title) + '</h2>'
-                        + '<div class="post-meta"><b>' + esc(thread.author) + '</b> · '
-                            + esc(thread.date)
-                            + (thread.pinned ? ' &nbsp;<span class="tag tag-pin">' + T('pinned') + '</span>' : '')
-                        + '</div>'
-                        + '<div class="post-body">' + nl2br(thread.body) + '</div>'
-                    + '</div>'
-
-                    + '<div class="box-title" style="margin-bottom:8px">'
-                        + T('replies') + ' (' + replies.length + ')</div>'
-                    + replyHtml
-
-                + '</div>'
+            + '<div class="t-post">'
+                + '<div class="meta"><b>' + esc(thread.author) + '</b> · ' + esc(thread.date)
+                + (thread.pinned ? ' · <span class="tag tag-pin">' + T('pinned') + '</span>' : '') + '</div>'
+                + '<h2>' + esc(thread.title) + '</h2>'
+                + '<div class="body">' + nl2br(thread.body) + '</div>'
             + '</div>'
-
-            + '<div class="box">'
-                + '<div class="box-title">' + T('postreply') + '</div>'
-                + '<div class="box-content">'
-                    + '<form class="bbs-form" id="reply-form">'
-                        + '<p><label>' + T('name') + '</label><br>'
-                        + '<input type="text" name="author" value="Guest" maxlength="40"></p>'
-                        + '<p><label>' + T('message') + '</label><br>'
-                        + '<textarea name="body" rows="5" required></textarea></p>'
-                        + '<p><button class="btn" type="submit">' + T('submit') + '</button></p>'
-                    + '</form>'
-                + '</div>'
+            + '<div style="font-size:10px;color:var(--crt-dim);letter-spacing:1px;margin:10px 0 6px;">'
+                + T('replycount') + ' (' + replies.length + ')</div>'
+            + replyHtml
+            + '<div class="t-form">'
+                + '<div style="font-size:10px;color:var(--crt-dim);letter-spacing:1px;margin-bottom:6px;">' + T('postreply') + '</div>'
+                + '<form id="reply-form">'
+                    + '<div class="row"><label>' + T('name') + '</label>'
+                    + '<input type="text" name="author" value="Guest" maxlength="40"></div>'
+                    + '<div class="row"><label>' + T('message') + '</label>'
+                    + '<textarea name="body" rows="4" required></textarea></div>'
+                    + '<button class="t-btn" type="submit">' + T('submit') + '</button>'
+                + '</form>'
             + '</div>'
-
-            + '<p><a href="#/board/' + esc(thread.board) + '">' + T('back') + '</a></p>';
+            + '<p style="margin-top:10px;"><a href="#/board/' + esc(thread.board) + '" class="t-btn">' + T('back') + '</a></p>';
 
         var form = document.getElementById('reply-form');
-        if (form) {
-            form.addEventListener('submit', function (ev) {
-                ev.preventDefault();
-                var author = form.author.value.trim() || 'Guest';
-                var body   = form.body.value.trim();
-                if (!body) return;
-
-                thread.replies = thread.replies || [];
-                thread.replies.push({ author: author, date: stamp(), body: body });
-                save();
-                render();
-                setTimeout(function () {
-                    window.scrollTo(0, document.body.scrollHeight);
-                }, 30);
-            });
-        }
+        if (form) form.addEventListener('submit', function (ev) {
+            ev.preventDefault();
+            var author = form.author.value.trim() || 'Guest';
+            var body = form.body.value.trim();
+            if (!body) return;
+            thread.replies = thread.replies || [];
+            thread.replies.push({ author: author, date: stamp(), body: body });
+            save(); render();
+            setTimeout(function () { window.scrollTo(0, document.body.scrollHeight); }, 30);
+        });
     }
 
     /* ============================================================
@@ -809,16 +853,12 @@ hr { border: none; border-top: 1px dashed #aaa; margin: 12px 0; }
 
     var btns = document.querySelectorAll('.lang-switch button');
     for (var b = 0; b < btns.length; b++) {
-        btns[b].addEventListener('click', function () {
-            setLang(this.getAttribute('data-lang'));
-        });
+        btns[b].addEventListener('click', function () { setLang(this.getAttribute('data-lang')); });
     }
 
     window.addEventListener('hashchange', render);
 
-    if (!location.hash) {
-        location.replace('#/board/general');
-    }
+    if (!location.hash) location.replace('#/board/general');
 
     applyStaticLang();
     render();
