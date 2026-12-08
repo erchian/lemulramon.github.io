@@ -3,12 +3,10 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-<title>The Electronics Corner — Private Radio Lab of Lemul Ramon</title>
+<title>~lramon / Private Radio &amp; Sky-Watch Lab (Miskatonic U.)</title>
 
 <style>
-/* ===== BASIC SETTINGS ===== */
-
+/* ===== BASIC SETTINGS (90s ACADEMIC / EE STUDENT STYLE) ===== */
 * {
     box-sizing: border-box;
 }
@@ -16,9 +14,11 @@
 body {
     margin: 0;
     padding: 0;
-    background-color: #d5d5d5;
-    color: #222;
-    font-family: "Courier New", monospace;
+    background-color: #d0d4d9;
+    background-image: radial-gradient(#b8bec7 1px, transparent 1px);
+    background-size: 16px 16px;
+    color: #1e1e1e;
+    font-family: "Courier New", Courier, "SimSun", "宋体", monospace;
     font-size: 13px;
     line-height: 1.5;
 }
@@ -26,6 +26,7 @@ body {
 a {
     color: #0000cc;
     text-decoration: underline;
+    cursor: pointer;
 }
 
 a:visited {
@@ -34,36 +35,41 @@ a:visited {
 
 a:hover {
     color: #cc0000;
+    background-color: #ffffd0;
 }
 
 /* ===== MAIN CONTAINER ===== */
-
 .container {
     width: 900px;
     max-width: 96%;
-    margin: 25px auto;
+    margin: 22px auto;
     background: #f4f4f4;
-    border: 2px solid #777;
-    box-shadow: 4px 4px 0 #999;
+    border: 2px solid #6e7781;
+    box-shadow: 4px 4px 0 #8c959f;
 }
 
 /* ===== HEADER ===== */
-
 .header {
     background: #172f50;
-    color: #fff;
-    padding: 22px 25px;
+    color: #ffffff;
+    padding: 20px 24px;
     border-bottom: 5px solid #8ba5bd;
 }
 
-.header h1 {
-    font-family: "Courier New", monospace;
-    font-size: 30px;
-    margin: 0;
-    letter-spacing: 2px;
+.header-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 10px;
 }
 
-.header p {
+.header h1 {
+    font-size: 26px;
+    margin: 0;
+    letter-spacing: 1.5px;
+}
+
+.header .sub {
     color: #c8d8e8;
     margin: 5px 0 0;
     font-size: 12px;
@@ -71,54 +77,76 @@ a:hover {
 
 .header .call {
     color: #9fe0a8;
+    margin: 5px 0 0;
+    font-size: 12px;
     font-weight: bold;
-    letter-spacing: 1px;
 }
 
-/* ===== NAVIGATION ===== */
+.ascii-dish {
+    color: #8ba5bd;
+    font-size: 10px;
+    line-height: 1.15;
+    margin: 0;
+    text-align: right;
+    user-select: none;
+}
 
+/* ===== NAVIGATION BAR (TAB SWITCHER) ===== */
 .nav {
     background: #b8c9d9;
-    padding: 8px 15px;
-    border-bottom: 2px solid #777;
-    font-weight: bold;
-    overflow: hidden;
+    padding: 7px 12px;
+    border-bottom: 2px solid #6e7781;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 4px;
 }
 
 .nav a {
-    margin-right: 16px;
+    padding: 3px 8px;
     color: #102c50;
     text-decoration: none;
+    font-weight: bold;
+    font-size: 12px;
+    border: 1px solid transparent;
 }
 
 .nav a:hover {
-    text-decoration: underline;
+    background: #d8e4f0;
+    border: 1px solid #6e7781;
+    color: #000;
+}
+
+.nav a.active-tab {
+    background: #172f50;
+    color: #ffffff;
+    border: 1px solid #0b192c;
 }
 
 .lang-switch {
-    float: right;
+    margin-left: auto;
+    display: flex;
+    gap: 3px;
 }
 
 .lang-switch button {
-    font-family: "Courier New", monospace;
+    font-family: "Courier New", Courier, "SimSun", monospace;
     font-size: 11px;
     font-weight: bold;
     background: #e8e8e8;
     border: 2px outset #bbb;
-    padding: 1px 8px;
-    margin-left: 3px;
+    padding: 2px 8px;
     cursor: pointer;
     color: #102c50;
 }
 
 .lang-switch button.active {
     background: #172f50;
-    color: #fff;
+    color: #ffff66;
     border: 2px inset #4a6b8c;
 }
 
 /* ===== CONTENT LAYOUT ===== */
-
 .main {
     display: flex;
     gap: 15px;
@@ -131,16 +159,24 @@ a:hover {
 }
 
 .sidebar {
-    width: 235px;
+    width: 240px;
     flex-shrink: 0;
 }
 
-/* ===== SECTION BOXES ===== */
+/* ===== TAB VIEWS ===== */
+.tab-page {
+    display: none;
+}
 
+.tab-page.active-page {
+    display: block;
+}
+
+/* ===== SECTION BOXES ===== */
 .box {
     border: 1px solid #888;
     margin-bottom: 15px;
-    background: #fff;
+    background: #ffffff;
 }
 
 .box-title {
@@ -149,6 +185,15 @@ a:hover {
     font-weight: bold;
     padding: 6px 10px;
     border-bottom: 1px solid #888;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.box-title .path {
+    font-size: 11px;
+    color: #4a607a;
+    font-weight: normal;
 }
 
 .box-content {
@@ -158,11 +203,13 @@ a:hover {
 h2 {
     font-size: 16px;
     color: #172f50;
-    margin-top: 5px;
+    margin-top: 2px;
+    margin-bottom: 8px;
+    border-bottom: 1px dashed #bbb;
+    padding-bottom: 4px;
 }
 
-/* ===== FORUM / DATA TABLE ===== */
-
+/* ===== DATA TABLES ===== */
 .forum-table {
     width: 100%;
     border-collapse: collapse;
@@ -170,77 +217,34 @@ h2 {
 }
 
 .forum-table th {
-    background: #e0e0e0;
+    background: #e0e4e8;
     text-align: left;
     padding: 7px;
-    border: 1px solid #aaa;
+    border: 1px solid #999;
+    color: #172f50;
 }
 
 .forum-table td {
-    padding: 9px 7px;
+    padding: 8px 7px;
     border: 1px solid #ccc;
     vertical-align: top;
 }
 
 .forum-table tr:nth-child(even) {
-    background: #f3f5f7;
+    background: #f5f7f9;
 }
 
 .forum-table tr:hover {
     background: #e8eef5;
 }
 
-/* ===== SIDEBAR ===== */
-
-.status {
-    color: #16802b;
-    font-weight: bold;
-}
-
-.counter {
-    display: inline-block;
-    background: #111;
-    color: #00ff66;
-    padding: 4px 8px;
-    font-family: monospace;
-    letter-spacing: 3px;
-    border: 2px inset #999;
-}
-
-.badge {
-    display: inline-block;
-    background: #172f50;
-    color: white;
-    padding: 3px 6px;
-    font-size: 10px;
-    margin: 3px 0;
-}
-
-/* ===== FOOTER ===== */
-
-.footer {
-    background: #d5d5d5;
-    border-top: 2px solid #888;
-    text-align: center;
-    padding: 15px;
-    font-size: 11px;
-    color: #555;
-}
-
-hr {
-    border: none;
-    border-top: 1px dashed #aaa;
-    margin: 12px 0;
-}
-
-/* ===== LAB-SPECIFIC BITS ===== */
-
+/* ===== LAB NOTES & FILE HEADERS ===== */
 .file-note {
     font-size: 11px;
-    color: #666;
-    background: #f2f2f2;
-    border: 1px dashed #bbb;
-    padding: 5px 8px;
+    color: #555;
+    background: #f0f2f4;
+    border: 1px dashed #aaa;
+    padding: 6px 9px;
     margin: 0 0 12px;
     word-break: break-all;
 }
@@ -251,26 +255,58 @@ hr {
 
 .handnote {
     font-size: 11px;
-    color: #7a5a20;
-    background: #fffbe8;
-    border-left: 3px solid #d8c37a;
-    padding: 6px 9px;
+    color: #6b4e16;
+    background: #fffbe6;
+    border-left: 3px solid #d4b85c;
+    padding: 6px 10px;
     margin: 10px 0 0;
 }
 
-/* --- signal log entries --- */
+.cd-box {
+    border: 1px solid #7f9db9;
+    background: #f2f6fa;
+    padding: 9px 11px;
+    margin: 10px 0;
+    font-size: 12px;
+}
+
+/* ===== SIGNAL LOG ENTRIES ===== */
+.filter-bar {
+    margin-bottom: 10px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    align-items: center;
+    font-size: 11px;
+}
+
+.filter-btn {
+    font-family: "Courier New", Courier, "SimSun", monospace;
+    font-size: 11px;
+    padding: 2px 8px;
+    background: #e6ecf2;
+    border: 1px solid #888;
+    cursor: pointer;
+    color: #172f50;
+    font-weight: bold;
+}
+
+.filter-btn.active {
+    background: #172f50;
+    color: #fff;
+}
 
 .log-entry {
-    border: 1px dotted #999;
-    background: #fbfbfb;
-    padding: 8px 10px;
+    border: 1px dashed #999;
+    background: #fcfcfc;
+    padding: 9px 11px;
     margin-bottom: 10px;
     font-size: 12px;
 }
 
 .log-entry.flag {
     border: 1px solid #b8860b;
-    background: #fffdf4;
+    background: #fffdf2;
 }
 
 .sig-no {
@@ -279,63 +315,65 @@ hr {
     letter-spacing: 1px;
     border-bottom: 1px dashed #ccc;
     padding-bottom: 3px;
-    margin-bottom: 4px;
+    margin-bottom: 5px;
+    display: flex;
+    justify-content: space-between;
 }
 
 .log-line {
-    margin: 1px 0;
+    margin: 2px 0;
 }
 
 .log-line b {
     display: inline-block;
-    min-width: 96px;
+    min-width: 95px;
     color: #333;
-    font-weight: bold;
 }
 
 .log-note {
-    margin-top: 5px;
-    color: #555;
+    margin-top: 6px;
+    color: #444;
     font-style: italic;
-    font-size: 11px;
+    font-size: 11.5px;
+    background: #f4f4f4;
+    padding: 4px 7px;
+    border-left: 2px solid #999;
 }
 
-/* --- status tags --- */
-
+/* ===== STATUS TAGS ===== */
 .tag {
     display: inline-block;
     font-size: 10px;
     font-weight: bold;
-    letter-spacing: 1px;
-    padding: 1px 6px;
+    letter-spacing: 0.5px;
+    padding: 1px 5px;
     border: 1px solid;
 }
 
-.tag-unid    { background: #ffe8e8; color: #8b0000; border-color: #c99; }
-.tag-arch    { background: #ececec; color: #444;    border-color: #aaa; }
-.tag-res     { background: #e6f4e6; color: #1a6b1a; border-color: #9c9; }
-.tag-unres   { background: #fff3d6; color: #8a5a00; border-color: #d8b96a; }
-.tag-lost    { background: #f0e8f5; color: #6a3b8b; border-color: #b9a2cc; text-decoration: line-through; }
-.tag-run     { background: #e6f4e6; color: #1a6b1a; border-color: #9c9; }
-.tag-todo    { background: #fff3d6; color: #8a5a00; border-color: #d8b96a; }
-.tag-dead    { background: #f4e4e4; color: #8b2020; border-color: #c99; }
-.tag-meh     { background: #ececec; color: #444;    border-color: #aaa; }
+.tag-unid  { background: #ffe8e8; color: #8b0000; border-color: #c99; }
+.tag-arch  { background: #ececec; color: #444;    border-color: #aaa; }
+.tag-res   { background: #e6f4e6; color: #1a6b1a; border-color: #9c9; }
+.tag-unres { background: #fff3d6; color: #8a5a00; border-color: #d8b96a; }
+.tag-lost  { background: #f0e8f5; color: #6a3b8b; border-color: #b9a2cc; text-decoration: line-through; }
+.tag-run   { background: #e6f4e6; color: #1a6b1a; border-color: #9c9; }
+.tag-todo  { background: #fff3d6; color: #8a5a00; border-color: #d8b96a; }
+.tag-dead  { background: #f4e4e4; color: #8b2020; border-color: #c99; }
+.tag-meh   { background: #ececec; color: #444;    border-color: #aaa; }
 
-/* --- QSL cards --- */
-
+/* ===== QSL CARDS ===== */
 .qsl-grid {
     display: flex;
     flex-wrap: wrap;
-    gap: 8px;
+    gap: 10px;
 }
 
 .qsl-card {
-    width: 168px;
-    border: 1px solid #999;
+    width: 185px;
+    border: 1px solid #888;
     background: #fffdf5;
-    padding: 6px 8px;
+    padding: 7px 9px;
     font-size: 11px;
-    box-shadow: 2px 2px 0 #cfcfcf;
+    box-shadow: 2px 2px 0 #ccc;
 }
 
 .qsl-card .call {
@@ -348,13 +386,12 @@ hr {
 .qsl-card .meta {
     color: #666;
     font-size: 10px;
-    border-bottom: 1px dotted #ddd;
-    padding-bottom: 2px;
-    margin-bottom: 3px;
+    border-bottom: 1px dotted #ccc;
+    padding-bottom: 3px;
+    margin-bottom: 4px;
 }
 
-/* --- paper list --- */
-
+/* ===== LISTS ===== */
 .filelist {
     list-style: none;
     padding: 0;
@@ -363,7 +400,7 @@ hr {
 
 .filelist li {
     border-bottom: 1px dotted #ccc;
-    padding: 6px 0;
+    padding: 8px 0;
     font-size: 12px;
 }
 
@@ -372,13 +409,10 @@ hr {
 }
 
 .fname {
-    display: block;
-    color: #172f50;
     font-weight: bold;
+    color: #172f50;
     word-break: break-all;
 }
-
-/* --- links --- */
 
 .linklist {
     list-style: none;
@@ -387,8 +421,8 @@ hr {
 }
 
 .linklist li {
-    padding: 4px 0;
-    border-bottom: 1px dotted #e0e0e0;
+    padding: 6px 0;
+    border-bottom: 1px dotted #ddd;
     font-size: 12px;
 }
 
@@ -396,695 +430,732 @@ hr {
     border-bottom: none;
 }
 
-.linklist .accessed {
-    color: #888;
-    font-size: 10px;
+.accessed {
+    color: #777;
+    font-size: 11px;
 }
 
 .dead {
-    color: #999;
+    color: #888;
     text-decoration: line-through;
 }
 
 .dead a {
-    color: #999;
+    color: #888;
+}
+
+/* ===== SIDEBAR ===== */
+.status {
+    color: #16802b;
+    font-weight: bold;
+}
+
+.counter {
+    display: inline-block;
+    background: #111;
+    color: #00ff66;
+    padding: 4px 8px;
+    font-family: "Courier New", monospace;
+    letter-spacing: 3px;
+    border: 2px inset #999;
+}
+
+.badge {
+    display: inline-block;
+    background: #172f50;
+    color: white;
+    padding: 3px 6px;
+    font-size: 10px;
+    margin: 2px 1px;
+}
+
+/* ===== FOOTER ===== */
+.footer {
+    background: #d5d5d5;
+    border-top: 2px solid #888;
+    text-align: center;
+    padding: 14px;
+    font-size: 11px;
+    color: #555;
+}
+
+hr {
+    border: none;
+    border-top: 1px dashed #aaa;
+    margin: 10px 0;
 }
 
 /* ===== MOBILE ===== */
-
-@media (max-width: 650px) {
-    .main {
-        flex-direction: column;
-    }
-
-    .sidebar {
-        width: 100%;
-    }
-
-    .header h1 {
-        font-size: 23px;
-    }
-
-    .nav a {
-        display: inline-block;
-        margin: 4px 12px 4px 0;
-    }
-
-    .lang-switch {
-        float: none;
-        display: block;
-        margin-top: 6px;
-    }
-
-    .forum-table {
-        font-size: 10px;
-    }
-
-    .qsl-card {
-        width: 100%;
-    }
+@media (max-width: 680px) {
+    .main { flex-direction: column; }
+    .sidebar { width: 100%; }
+    .header-top { flex-direction: column; }
+    .ascii-dish { display: none; }
+    .lang-switch { margin-left: 0; margin-top: 4px; }
+    .qsl-card { width: 100%; }
 }
 </style>
 </head>
 
-<body>
+<body id="top">
 
 <div class="container">
 
     <!-- HEADER -->
-
     <header class="header">
-        <h1>THE ELECTRONICS CORNER</h1>
-        <p data-en="PRIVATE RADIO LABORATORY OF LEMUL RAMON &nbsp;·&nbsp; EST. 1987"
-           data-zh="莱缪尔·雷蒙的私人无线电实验室 &nbsp;·&nbsp; 始于 1987">PRIVATE RADIO LABORATORY OF LEMUL RAMON &nbsp;·&nbsp; EST. 1987</p>
-        <p class="call">CALLSIGN N7LMR &nbsp;|&nbsp; <span data-en="SWL · HOMEBREW · SIGNAL HUNTING · 100% GUESSWORK" data-zh="短波收听 · 自制设备 · 信号追踪 · 百分百靠猜">SWL · HOMEBREW · SIGNAL HUNTING · 100% GUESSWORK</span></p>
+        <div class="header-top">
+            <div>
+                <h1 data-en="THE ELECTRONICS CORNER // ~lramon" data-zh="电子技术角 // ~lramon 实验室">THE ELECTRONICS CORNER // ~lramon</h1>
+                <p class="sub" data-en="PRIVATE RADIO &amp; SKY-WATCH LABORATORY OF LEMUL RAMON &nbsp;·&nbsp; MISKATONIC UNIV. EE '90" data-zh="莱缪尔·雷蒙的私人无线电与天体信号实验室 &nbsp;·&nbsp; 密斯卡托尼克大学电气工程系 (EDU 90)">PRIVATE RADIO &amp; SKY-WATCH LABORATORY OF LEMUL RAMON &nbsp;·&nbsp; MISKATONIC UNIV. EE '90</p>
+                <p class="call">CALLSIGN: N7LMR &nbsp;|&nbsp; <span data-en="SWL · SPECTRUM DRIFT · SKY NOISE · DO NOT TOUCH THE VFO" data-zh="短波收听 · 频谱漂移 · 天空噪声 · 别碰微调旋钮">SWL · SPECTRUM DRIFT · SKY NOISE · DO NOT TOUCH THE VFO</span></p>
+            </div>
+            <pre class="ascii-dish">
+       .---.
+     .'  |  '.     1420.4058 MHz
+    /    |    \    [ RX ACTIVE ]
+   |-----+-----|   ARKHAM / PA-89
+    \    |    /
+     '.__|__.'
+            </pre>
+        </div>
     </header>
 
-
-    <!-- NAVIGATION -->
-
-    <nav class="nav">
-        <a href="#about" data-en="ABOUT" data-zh="关于">ABOUT</a>
-        <a href="#rig" data-en="RADIO EQUIPMENT" data-zh="无线电设备">RADIO EQUIPMENT</a>
-        <a href="#log" data-en="FREQUENCY LOG" data-zh="频率记录">FREQUENCY LOG</a>
-        <a href="#experiments" data-en="EXPERIMENTS" data-zh="信号实验">EXPERIMENTS</a>
-        <a href="#qsl" data-en="QSL CARDS" data-zh="通联卡片">QSL CARDS</a>
-        <a href="#papers" data-en="PAPERS" data-zh="研究论文">PAPERS</a>
-        <a href="#links" data-en="LINKS" data-zh="资源链接">LINKS</a>
+    <!-- NAVIGATION (TAB SWITCHER) -->
+    <nav class="nav" id="main-nav">
+        <a data-tab="home" class="active-tab" onclick="switchTab('home')" data-en="HOME" data-zh="HOME / 个人主页">HOME</a>
+        <a data-tab="rig" onclick="switchTab('rig')" data-en="RADIO EQUIPMENT" data-zh="RADIO EQUIPMENT / 设备">RADIO EQUIPMENT</a>
+        <a data-tab="log" onclick="switchTab('log')" data-en="FREQUENCY LOG" data-zh="FREQUENCY LOG / 频率记录">FREQUENCY LOG</a>
+        <a data-tab="experiments" onclick="switchTab('experiments')" data-en="EXPERIMENTS" data-zh="EXPERIMENTS / 实验">EXPERIMENTS</a>
+        <a data-tab="qsl" onclick="switchTab('qsl')" data-en="QSL CARDS" data-zh="QSL CARDS / 卡片">QSL CARDS</a>
+        <a data-tab="papers" onclick="switchTab('papers')" data-en="PAPERS" data-zh="PAPERS / 论文">PAPERS</a>
+        <a data-tab="links" onclick="switchTab('links')" data-en="LINKS" data-zh="LINKS / 资源">LINKS</a>
 
         <span class="lang-switch">
-            <button type="button" data-lang="en">EN</button>
+            <button type="button" data-lang="en" class="active">EN</button>
             <button type="button" data-lang="zh">中文</button>
         </span>
     </nav>
 
-
     <!-- MAIN CONTENT -->
-
     <div class="main">
 
         <main class="content">
 
-            <!-- ===== ABOUT ===== -->
-
-            <section class="box" id="about">
-                <div class="box-title" data-en="ABOUT / LEMUL RAMON" data-zh="关于 / 莱缪尔·雷蒙">ABOUT / LEMUL RAMON</div>
-
-                <div class="box-content">
-                    <h2 data-en="Hi. This is my garage." data-zh="你好。这里是我的车库。">Hi. This is my garage.</h2>
-
-                    <p data-en="My name is Lemul Ramon. During the day I repair televisions and radios at the shop in town. After dark, this garage is mine. I got my license in 1987 and I have been in here almost every night since."
-                       data-zh="我叫莱缪尔·雷蒙。白天我在镇上的修理店修电视和收音机。天黑之后，这个车库归我。1987 年拿到呼号，从那以后几乎每天晚上都在这里。">My name is Lemul Ramon. During the day I repair televisions and radios at the shop in town. After dark, this garage is mine. I got my license in 1987 and I have been in here almost every night since.</p>
-
-                    <p data-en="Things I like: shortwave listening, signal analysis, building my own antennas, and repairing old receivers. Also: sitting inside the noise, waiting for a signal that may never come back."
-                       data-zh="喜欢的东西：短波收听、信号分析、自己做天线、修旧接收机。还有：坐在噪音里，等一个可能永远不会再出现的信号。">Things I like: shortwave listening, signal analysis, building my own antennas, and repairing old receivers. Also: sitting inside the noise, waiting for a signal that may never come back.</p>
-
-                    <p data-en="My wife Linda says I have too many antennas. She is probably right. Still on the roof: three. Already fallen down: I stopped counting."
-                       data-zh="我妻子琳达说我的天线太多了。她大概是对的。目前还留在屋顶上的：三根。已经掉下来的：我懒得数了。">My wife Linda says I have too many antennas. She is probably right. Still on the roof: three. Already fallen down: I stopped counting.</p>
-
-                    <p data-en="There is also a cat named Static. He sleeps on the amplifier because it is warm."
-                       data-zh="家里还有一只猫叫 Static（噪音）。它经常睡在功放上，因为那儿暖和。">There is also a cat named Static. He sleeps on the amplifier because it is warm.</p>
-
-                    <table class="forum-table" style="margin-top:12px">
-                        <tr>
-                            <th data-en="ITEM" data-zh="项目">ITEM</th>
-                            <th data-en="DETAIL" data-zh="内容">DETAIL</th>
-                        </tr>
-                        <tr>
-                            <td data-en="CALLSIGN" data-zh="呼号">CALLSIGN</td>
-                            <td>N7LMR</td>
-                        </tr>
-                        <tr>
-                            <td data-en="LICENSE" data-zh="执照">LICENSE</td>
-                            <td data-en="General class (upgraded 1993, took me two tries)" data-zh="通用级（1993 年升级，考了两次）">General class (upgraded 1993, took me two tries)</td>
-                        </tr>
-                        <tr>
-                            <td data-en="QTH" data-zh="台址">QTH</td>
-                            <td data-en="The garage · backyard · please do not ask for the address" data-zh="车库 · 后院 · 别问具体地址">The garage · backyard · please do not ask for the address</td>
-                        </tr>
-                        <tr>
-                            <td data-en="MAIN RIGS" data-zh="主力设备">MAIN RIGS</td>
-                            <td>Yaesu FT-757GX / Drake R-4B</td>
-                        </tr>
-                        <tr>
-                            <td data-en="ON AIR" data-zh="在线时间">ON AIR</td>
-                            <td data-en="21:00 – 02:00 (roughly. depends on Linda)" data-zh="21:00 – 02:00（大概。看琳达心情）">21:00 – 02:00 (roughly. depends on Linda)</td>
-                        </tr>
-                    </table>
-
-                    <p class="handnote" data-en="PAGE LAST UPDATED: 1998/11/03 — the bottom half is still not finished, I will do it next week."
-                       data-zh="页面最后更新：1998/11/03 —— 下半页还没弄完，下周再说。">PAGE LAST UPDATED: 1998/11/03 — the bottom half is still not finished, I will do it next week.</p>
-                </div>
-            </section>
-
-
-            <!-- ===== RADIO EQUIPMENT ===== -->
-
-            <section class="box" id="rig">
-                <div class="box-title" data-en="RADIO EQUIPMENT / WHAT IS ACTUALLY IN HERE" data-zh="无线电设备 / 车库里到底有什么">RADIO EQUIPMENT / WHAT IS ACTUALLY IN HERE</div>
-
-                <div class="box-content">
-
-                    <p class="file-note">
-                        <b>FILE:</b> rig_inventory_1998.txt &nbsp;·&nbsp;
-                        <b data-en="MANUALLY UPDATED:" data-zh="手动更新：">MANUALLY UPDATED:</b> 1998/10/27 &nbsp;·&nbsp;
-                        <span data-en="(half of this list is older than my car)" data-zh="（这份清单上一半的东西比我车还老）">(half of this list is older than my car)</span>
-                    </p>
-
-                    <table class="forum-table">
-                        <tr>
-                            <th data-en="EQUIPMENT" data-zh="设备">EQUIPMENT</th>
-                            <th data-en="YEAR" data-zh="年份">YEAR</th>
-                            <th data-en="STATUS" data-zh="状态">STATUS</th>
-                            <th data-en="NOTES" data-zh="备注">NOTES</th>
-                        </tr>
-
-                        <tr>
-                            <td>Yaesu FT-757GX</td>
-                            <td>1985</td>
-                            <td><span class="tag tag-run" data-en="WORKING" data-zh="运行中">WORKING</span></td>
-                            <td data-en="Main rig. The VFO knob drifts a little. Leaving it." data-zh="主力电台。VFO 旋钮有点飘，先不管。">Main rig. The VFO knob drifts a little. Leaving it.</td>
-                        </tr>
-
-                        <tr>
-                            <td>Drake R-4B</td>
-                            <td>1965</td>
-                            <td><span class="tag tag-todo" data-en="OFF AND ON" data-zh="时好时坏">OFF AND ON</span></td>
-                            <td data-en="Waiting for capacitors. Been waiting 4 months." data-zh="等电容到货。已经等了 4 个月。">Waiting for capacitors. Been waiting 4 months.</td>
-                        </tr>
-
-                        <tr>
-                            <td>Realistic DX-160</td>
-                            <td>1976</td>
-                            <td><span class="tag tag-run" data-en="WORKING" data-zh="运行中">WORKING</span></td>
-                            <td data-en="My first receiver. Bought used in 1979. Cannot throw it away." data-zh="我的第一台接收机，1979 年二手店买的。舍不得扔。">My first receiver. Bought used in 1979. Cannot throw it away.</td>
-                        </tr>
-
-                        <tr>
-                            <td data-en="Homebrew regen receiver THING-2" data-zh="自制再生接收机 THING-2">Homebrew regen receiver THING-2</td>
-                            <td>1991</td>
-                            <td><span class="tag tag-todo" data-en="MOSTLY" data-zh="大概能行">MOSTLY</span></td>
-                            <td data-en="Tuning is guesswork. Sometimes the guess is correct." data-zh="调谐全靠猜。有时候猜对了。">Tuning is guesswork. Sometimes the guess is correct.</td>
-                        </tr>
-
-                        <tr>
-                            <td>Sony ICF-2010</td>
-                            <td>1986</td>
-                            <td><span class="tag tag-run" data-en="WORKING" data-zh="运行中">WORKING</span></td>
-                            <td data-en="Main SWL set. Battery cover gone, taped on." data-zh="短波收听主力。电池盖掉了，用胶布粘着。">Main SWL set. Battery cover gone, taped on.</td>
-                        </tr>
-
-                        <tr>
-                            <td data-en="Frequency counter (unbranded, used)" data-zh="频率计（无牌，二手）">Frequency counter (unbranded, used)</td>
-                            <td>?</td>
-                            <td><span class="tag tag-dead" data-en="DEAD" data-zh="坏了">DEAD</span></td>
-                            <td data-en="Fixed it once. Broke again. Sitting on the shelf." data-zh="修过一次，又坏了。先放在架子上。">Fixed it once. Broke again. Sitting on the shelf.</td>
-                        </tr>
-
-                        <tr>
-                            <td data-en="Oscilloscope 15 MHz" data-zh="示波器 15 MHz">Oscilloscope 15 MHz</td>
-                            <td>1978</td>
-                            <td><span class="tag tag-run" data-en="WORKING" data-zh="运行中">WORKING</span></td>
-                            <td data-en="Burn mark on the screen. Ignore it." data-zh="屏幕上有一道烧痕，忽略它。">Burn mark on the screen. Ignore it.</td>
-                        </tr>
-
-                        <tr>
-                            <td data-en="Long wire antenna, 42 m" data-zh="长线天线，42 米">Long wire antenna, 42 m</td>
-                            <td>1993</td>
-                            <td><span class="tag tag-dead" data-en="BROKEN" data-zh="断了">BROKEN</span></td>
-                            <td data-en="Wind. Again. See EXP-01." data-zh="又是风。见 EXP-01。">Wind. Again. See EXP-01.</td>
-                        </tr>
-
-                        <tr>
-                            <td data-en="40 m dipole (unfinished)" data-zh="40 米偶极（未完成）">40 m dipole (unfinished)</td>
-                            <td>1998</td>
-                            <td><span class="tag tag-todo" data-en="HALF UP" data-zh="挂着一半">HALF UP</span></td>
-                            <td data-en="See EXP-01. Do not ask about EXP-01." data-zh="见 EXP-01。别问 EXP-01 的事。">See EXP-01. Do not ask about EXP-01.</td>
-                        </tr>
-                    </table>
-
-                    <p class="handnote" data-en="LENT OUT: a small receiver went to Mike in 1994. Never came back. Letting it go."
-                       data-zh="借出去的：1994 年借给 Mike 的一台小接收机，至今未还。算了。">LENT OUT: a small receiver went to Mike in 1994. Never came back. Letting it go.</p>
-
-                </div>
-            </section>
-
-
-            <!-- ===== FREQUENCY LOG ===== -->
-
-            <section class="box" id="log">
-                <div class="box-title" data-en="FREQUENCY LOG / WHAT I HEARD" data-zh="频率记录 / 我听到了什么">FREQUENCY LOG / WHAT I HEARD</div>
-
-                <div class="box-content">
-
-                    <p class="file-note">
-                        <b>FILE:</b> rx_log_master.txt &nbsp;·&nbsp;
-                        <b data-en="LAST MANUAL UPDATE:" data-zh="最后手动更新：">LAST MANUAL UPDATE:</b> 1998/11/03 &nbsp;·&nbsp;
-                        <span data-en="(anything after 1996 is still on paper, not typed yet)" data-zh="（1996 年以后的记录还在纸上，还没打出来）">(anything after 1996 is still on paper, not typed yet)</span>
-                    </p>
-
-                    <!-- 001 -->
-                    <div class="log-entry">
-                        <div class="sig-no" data-en="SIGNAL NO. 001" data-zh="信号编号 001">SIGNAL NO. 001</div>
-                        <div class="log-line"><b data-en="DATE:" data-zh="日期：">DATE:</b> 1988/04/17</div>
-                        <div class="log-line"><b data-en="FREQUENCY:" data-zh="频率：">FREQUENCY:</b> 1420.4058 MHz</div>
-                        <div class="log-line"><b data-en="SOURCE:" data-zh="来源：">SOURCE:</b> UNKNOWN</div>
-                        <div class="log-line"><b data-en="STATUS:" data-zh="状态：">STATUS:</b> <span class="tag tag-unid" data-en="UNIDENTIFIED" data-zh="未识别">UNIDENTIFIED</span></div>
-                        <div class="log-note" data-en="note: hydrogen line. Almost certainly background noise. But the number was too clean." data-zh="备注：氢线。几乎可以肯定只是背景噪声。但那个数字太整齐了。">note: hydrogen line. Almost certainly background noise. But the number was too clean.</div>
+            <!-- ==================== TAB 1: HOME (PERSONAL INTRO) ==================== -->
+            <div id="page-home" class="tab-page active-page">
+                <section class="box">
+                    <div class="box-title">
+                        <span data-en="ABOUT / LEMUL RAMON (whoami.txt)" data-zh="个人档案 / 莱缪尔·雷蒙 (whoami.txt)">ABOUT / LEMUL RAMON (whoami.txt)</span>
+                        <span class="path">/home/ee90/lramon/index.html</span>
                     </div>
+                    <div class="box-content">
+                        <h2 data-en="Hello. Welcome to my bench &amp; roof." data-zh="你好。欢迎来到我的工作台与屋顶。">Hello. Welcome to my bench &amp; roof.</h2>
 
-                    <!-- 002 -->
-                    <div class="log-entry">
-                        <div class="sig-no" data-en="SIGNAL NO. 002" data-zh="信号编号 002">SIGNAL NO. 002</div>
-                        <div class="log-line"><b data-en="DATE:" data-zh="日期：">DATE:</b> 1989/09/18</div>
-                        <div class="log-line"><b data-en="FREQUENCY:" data-zh="频率：">FREQUENCY:</b> 488 MHz</div>
-                        <div class="log-line"><b data-en="SOURCE:" data-zh="来源：">SOURCE:</b> UNKNOWN</div>
-                        <div class="log-line"><b data-en="STATUS:" data-zh="状态：">STATUS:</b> <span class="tag tag-arch" data-en="ARCHIVED" data-zh="已归档">ARCHIVED</span></div>
-                        <div class="log-note" data-en="note: pulsed roughly every 40 seconds. Recorded six hours of tape, then it stopped. Tape is in the box marked 488." data-zh="备注：大约每 40 秒脉冲一次。录了六小时磁带，然后停了。磁带在标着 488 的盒子里。">note: pulsed roughly every 40 seconds. Recorded six hours of tape, then it stopped. Tape is in the box marked 488.</div>
-                    </div>
+                        <p data-en="My name is <b>Lemul Ramon</b>. I am an Electrical Engineering student at <b>Miskatonic University</b> (Class of '90 track, though I keep taking extra lab credits instead of graduating on time). When I am not soldering in the campus basement, I am up on the dorm roof or back home in the shed listening to empty bands and watching the sky." data-zh="我叫 <b>莱缪尔·雷蒙 (Lemul Ramon)</b>，<b>密斯卡托尼克大学 (Miskatonic University)</b> 电气工程系学生（90 届培养计划，不过我老在蹭实验室学分，大概没法按时毕业了）。不在学校地下室焊电路的时候，我通常待在宿舍屋顶或老家棚屋里，守着空旷的频段看天。">
+                            My name is <b>Lemul Ramon</b>. I am an Electrical Engineering student at <b>Miskatonic University</b> (Class of '90 track, though I keep taking extra lab credits instead of graduating on time). When I am not soldering in the campus basement, I am up on the dorm roof or back home in the shed listening to empty bands and watching the sky.
+                        </p>
 
-                    <!-- 003 -->
-                    <div class="log-entry">
-                        <div class="sig-no" data-en="SIGNAL NO. 003" data-zh="信号编号 003">SIGNAL NO. 003</div>
-                        <div class="log-line"><b data-en="DATE:" data-zh="日期：">DATE:</b> 1990/02/03</div>
-                        <div class="log-line"><b data-en="FREQUENCY:" data-zh="频率：">FREQUENCY:</b> 7.0235 MHz</div>
-                        <div class="log-line"><b data-en="SOURCE:" data-zh="来源：">SOURCE:</b> <span data-en="PROBABLY AMATEUR" data-zh="大概是业余台">PROBABLY AMATEUR</span></div>
-                        <div class="log-line"><b data-en="STATUS:" data-zh="状态：">STATUS:</b> <span class="tag tag-res" data-en="RESOLVED" data-zh="已解决">RESOLVED</span></div>
-                        <div class="log-note" data-en="note: CW, somebody practicing. Very slow. Went on almost an hour. I hope he passed." data-zh="备注：CW，有人在练手。速度很慢，发了差不多一小时。希望他考过了。">note: CW, somebody practicing. Very slow. Went on almost an hour. I hope he passed.</div>
-                    </div>
+                        <p data-en="Both of my parents are astronomy professors at <b>Cornell University</b>. They spent their lives pointing big dishes at pulsars and cold hydrogen clouds. Growing up around Ithaca, dinner table talk was mostly redshift, receiver noise temperature, and Arecibo memos. I never got into optical telescopes like them — I prefer hearing what the sky sounds like at 3:00 AM." data-zh="我父母都是<b>康奈尔大学 (Cornell University)</b> 的天文学教授，一辈子都在把巨大的抛物面天线对准脉冲星和冷氢云。在伊萨卡长大的日子里，餐桌上的话题基本离不开红移、接收机噪声温度和阿雷西博备忘录。我没像他们那样迷上光学望远镜——我更喜欢在凌晨三点听天空发出的声音。">
+                            Both of my parents are astronomy professors at <b>Cornell University</b>. They spent their lives pointing big dishes at pulsars and cold hydrogen clouds. Growing up around Ithaca, dinner table talk was mostly redshift, receiver noise temperature, and Arecibo memos. I never got into optical telescopes like them — I prefer hearing what the sky sounds like at 3:00 AM.
+                        </p>
 
-                    <!-- 004 -->
-                    <div class="log-entry flag">
-                        <div class="sig-no" data-en="SIGNAL NO. 004" data-zh="信号编号 004">SIGNAL NO. 004</div>
-                        <div class="log-line"><b data-en="DATE:" data-zh="日期：">DATE:</b> 1991/07/22</div>
-                        <div class="log-line"><b data-en="FREQUENCY:" data-zh="频率：">FREQUENCY:</b> 31.6 MHz</div>
-                        <div class="log-line"><b data-en="SOURCE:" data-zh="来源：">SOURCE:</b> UNKNOWN</div>
-                        <div class="log-line"><b data-en="STATUS:" data-zh="状态：">STATUS:</b> <span class="tag tag-unres" data-en="UNRESOLVED" data-zh="未解决">UNRESOLVED</span></div>
-                        <div class="log-note" data-en="note: wideband buzz. Changes when the weather changes. Probably the neighbour's TV. Probably." data-zh="备注：宽带嗡鸣，随天气变化。大概是邻居家电视。大概。">note: wideband buzz. Changes when the weather changes. Probably the neighbour's TV. Probably.</div>
-                    </div>
-
-                    <!-- 005 -->
-                    <div class="log-entry">
-                        <div class="sig-no" data-en="SIGNAL NO. 005" data-zh="信号编号 005">SIGNAL NO. 005</div>
-                        <div class="log-line"><b data-en="DATE:" data-zh="日期：">DATE:</b> 1993/05/11</div>
-                        <div class="log-line"><b data-en="FREQUENCY:" data-zh="频率：">FREQUENCY:</b> 255.4 MHz</div>
-                        <div class="log-line"><b data-en="SOURCE:" data-zh="来源：">SOURCE:</b> ?</div>
-                        <div class="log-line"><b data-en="STATUS:" data-zh="状态：">STATUS:</b> <span class="tag tag-lost" data-en="LOST" data-zh="丢失">LOST</span></div>
-                        <div class="log-note" data-en="note: I taped over the cassette by mistake. All that is left is one line in the notebook." data-zh="备注：我把那盘磁带当成别的带子洗掉了。现在只剩笔记本上的一行字。">note: I taped over the cassette by mistake. All that is left is one line in the notebook.</div>
-                    </div>
-
-                    <!-- 006 -->
-                    <div class="log-entry flag">
-                        <div class="sig-no" data-en="SIGNAL NO. 006" data-zh="信号编号 006">SIGNAL NO. 006</div>
-                        <div class="log-line"><b data-en="DATE:" data-zh="日期：">DATE:</b> 1996/12/08</div>
-                        <div class="log-line"><b data-en="FREQUENCY:" data-zh="频率：">FREQUENCY:</b> 144.200 MHz</div>
-                        <div class="log-line"><b data-en="SOURCE:" data-zh="来源：">SOURCE:</b> <span data-en="POSSIBLY MYSELF" data-zh="可能是我自己">POSSIBLY MYSELF</span></div>
-                        <div class="log-line"><b data-en="STATUS:" data-zh="状态：">STATUS:</b> <span class="tag tag-unres" data-en="UNRESOLVED" data-zh="未解决">UNRESOLVED</span></div>
-                        <div class="log-note" data-en="note: appears when the antenna is connected. Disappears when I disconnect it. So. Probably me listening to me." data-zh="备注：天线接上就出现，断开就没了。所以。大概是我在听我自己。">note: appears when the antenna is connected. Disappears when I disconnect it. So. Probably me listening to me.</div>
-                    </div>
-
-                    <!-- 007 -->
-                    <div class="log-entry flag">
-                        <div class="sig-no" data-en="SIGNAL NO. 007" data-zh="信号编号 007">SIGNAL NO. 007</div>
-                        <div class="log-line"><b data-en="DATE:" data-zh="日期：">DATE:</b> 1997/03/14</div>
-                        <div class="log-line"><b data-en="FREQUENCY:" data-zh="频率：">FREQUENCY:</b> 3.580 MHz</div>
-                        <div class="log-line"><b data-en="SOURCE:" data-zh="来源：">SOURCE:</b> <span data-en="UNKNOWN (BEACON?)" data-zh="未知（信标？）">UNKNOWN (BEACON?)</span></div>
-                        <div class="log-line"><b data-en="STATUS:" data-zh="状态：">STATUS:</b> <span class="tag tag-unres" data-en="UNRESOLVED" data-zh="未解决">UNRESOLVED</span></div>
-                        <div class="log-note" data-en="note: three beeps on the hour. Caught it twice. Third time never came." data-zh="备注：整点响三下。录到过两次，第三次就再也没有了。">note: three beeps on the hour. Caught it twice. Third time never came.</div>
-                    </div>
-
-                    <!-- 008 -->
-                    <div class="log-entry">
-                        <div class="sig-no" data-en="SIGNAL NO. 008" data-zh="信号编号 008">SIGNAL NO. 008</div>
-                        <div class="log-line"><b data-en="DATE:" data-zh="日期：">DATE:</b> 1998/09/02</div>
-                        <div class="log-line"><b data-en="FREQUENCY:" data-zh="频率：">FREQUENCY:</b> 50.125 MHz</div>
-                        <div class="log-line"><b data-en="SOURCE:" data-zh="来源：">SOURCE:</b> <span data-en="PROBABLY SPORADIC E" data-zh="大概是 Es 传播">PROBABLY SPORADIC E</span></div>
-                        <div class="log-line"><b data-en="STATUS:" data-zh="状态：">STATUS:</b> <span class="tag tag-arch" data-en="ARCHIVED" data-zh="已归档">ARCHIVED</span></div>
-                        <div class="log-note" data-en="note: six metres opened for about twenty minutes. Two Italian stations, then nothing. Propagation, or luck. I wrote down both." data-zh="备注：六米波段突然开了大约二十分钟。听到两个意大利台，然后全没了。是传播还是运气，我把两种都写下来了。">note: six metres opened for about twenty minutes. Two Italian stations, then nothing. Propagation, or luck. I wrote down both.</div>
-                    </div>
-
-                    <p style="margin-top:12px">
-                        <a href="#unresolved" data-en="[ SEE THE UNRESOLVED CATEGORY ]" data-zh="[ 查看 UNRESOLVED 分类 ]">[ SEE THE UNRESOLVED CATEGORY ]</a>
-                    </p>
-
-                </div>
-            </section>
-
-
-            <!-- ===== UNRESOLVED CATEGORY ===== -->
-
-            <section class="box" id="unresolved">
-                <div class="box-title" data-en="CATEGORY: UNRESOLVED" data-zh="分类：UNRESOLVED（未解决）">CATEGORY: UNRESOLVED</div>
-
-                <div class="box-content">
-
-                    <p data-en="Not everything in here is strange. Most of it is just me messing up: interference, failed recordings, experiments I could not repeat. But since I never figured them out, they go in this category."
-                       data-zh="这里的东西不全是怪事。大部分只是我搞砸了：干扰、没录上、复现不了的实验。但既然一直没弄清楚，就先放在这个分类里。">Not everything in here is strange. Most of it is just me messing up: interference, failed recordings, experiments I could not repeat. But since I never figured them out, they go in this category.</p>
-
-                    <hr>
-
-                    <div class="log-entry flag">
-                        <div class="sig-no">001</div>
-                        <div class="log-note" style="font-style:normal;color:#333" data-en="The number was too clean. Probably just the hydrogen line. The word probably is doing a lot of work here." data-zh="数字太整齐了。大概只是氢线。这里“大概”两个字承担了很大的责任。">The number was too clean. Probably just the hydrogen line. The word probably is doing a lot of work here.</div>
-                    </div>
-
-                    <div class="log-entry flag">
-                        <div class="sig-no">004</div>
-                        <div class="log-note" style="font-style:normal;color:#333" data-en="31.6 MHz buzz. Follows the weather. Rotated the antenna, still there. Neighbour's TV? I have not asked him. I should ask him." data-zh="31.6 MHz 的嗡鸣。跟着天气变。我转过天线方向，还在。邻居家的电视？我没问过他。我应该去问问他。">31.6 MHz buzz. Follows the weather. Rotated the antenna, still there. Neighbour's TV? I have not asked him. I should ask him.</div>
-                    </div>
-
-                    <div class="log-entry flag">
-                        <div class="sig-no">006</div>
-                        <div class="log-note" style="font-style:normal;color:#333" data-en="Me listening to me. Almost certainly. Never actually verified it, though." data-zh="我在听我自己。几乎可以肯定。不过其实一直没验证过。">Me listening to me. Almost certainly. Never actually verified it, though.</div>
-                    </div>
-
-                    <div class="log-entry flag">
-                        <div class="sig-no">007</div>
-                        <div class="log-note" style="font-style:normal;color:#333" data-en="Three beeps, twice, on the hour. Tape is somewhere. It is minute 12 of a C-60 cassette, if I remember right." data-zh="整点三下，两次。磁带不知道放哪了。如果没记错，是 C-60 磁带的第 12 分钟。">Three beeps, twice, on the hour. Tape is somewhere. It is minute 12 of a C-60 cassette, if I remember right.</div>
-                    </div>
-
-                    <p class="handnote" data-en="If anybody has heard something similar, write to me. Not by e-mail — I only check it about once a week."
-                       data-zh="如果有人听过类似的东西，写信给我。别用电子邮件——我一周才看一次。">If anybody has heard something similar, write to me. Not by e-mail — I only check it about once a week.</p>
-
-                </div>
-            </section>
-
-
-            <!-- ===== EXPERIMENTS ===== -->
-
-            <section class="box" id="experiments">
-                <div class="box-title" data-en="EXPERIMENTS / HALF OF THEM ARE NOT FINISHED" data-zh="信号实验 / 一半都没做完">EXPERIMENTS / HALF OF THEM ARE NOT FINISHED</div>
-
-                <div class="box-content">
-
-                    <ul class="filelist">
-
-                        <li>
-                            <span class="fname">EXP-01 &nbsp; 40 m dipole re-wind</span>
-                            <span class="tag tag-run" data-en="ONGOING" data-zh="进行中">ONGOING</span>
-                            <span data-en=" — Started 1998/10. Wound half of it, the other half is still in the garage. Have not bought the mast." data-zh=" —— 1998/10 开始。线绕了一半，另一半还在车库里。撑杆还没买。"> — Started 1998/10. Wound half of it, the other half is still in the garage. Have not bought the mast.</span>
-                        </li>
-
-                        <li>
-                            <span class="fname">EXP-02 &nbsp; 1420 MHz horn from a TV yoke</span>
-                            <span class="tag tag-dead" data-en="ABANDONED" data-zh="已放弃">ABANDONED</span>
-                            <span data-en=" — Wrong dimensions. Could not find a waveguide either. The yoke is still on the shelf." data-zh=" —— 尺寸不对。波导也弄不到。线圈还在架子上。"> — Wrong dimensions. Could not find a waveguide either. The yoke is still on the shelf.</span>
-                        </li>
-
-                        <li>
-                            <span class="fname">EXP-03 &nbsp; Thunderstorm noise recording</span>
-                            <span class="tag tag-run" data-en="ONGOING" data-zh="进行中">ONGOING</span>
-                            <span data-en=" — Waiting for summer. Summer keeps not arriving." data-zh=" —— 等夏天。夏天老是不来。"> — Waiting for summer. Summer keeps not arriving.</span>
-                        </li>
-
-                        <li>
-                            <span class="fname">EXP-04 &nbsp; SSTV on cassette tape</span>
-                            <span class="tag tag-meh" data-en="DONE, BADLY" data-zh="完成，效果很差">DONE, BADLY</span>
-                            <span data-en=" — It works. The noise is bigger than the picture." data-zh=" —— 能用。噪点比图像还大。"> — It works. The noise is bigger than the picture.</span>
-                        </li>
-
-                        <li>
-                            <span class="fname">EXP-05 &nbsp; Shield the garage</span>
-                            <span class="tag tag-todo" data-en="NOT STARTED" data-zh="没开始">NOT STARTED</span>
-                            <span data-en=" — No material, no money. Writing it down anyway." data-zh=" —— 没材料，也没钱。先记着。"> — No material, no money. Writing it down anyway.</span>
-                        </li>
-
-                        <li>
-                            <span class="fname">EXP-06 &nbsp; Phase direction finding, two receivers</span>
-                            <span class="tag tag-dead" data-en="ABANDONED" data-zh="已放弃">ABANDONED</span>
-                            <span data-en=" — Phases will not line up. Both local oscillators drift away from each other." data-zh=" —— 相位对不上。两台本振互相飘。"> — Phases will not line up. Both local oscillators drift away from each other.</span>
-                        </li>
-
-                        <li>
-                            <span class="fname">EXP-07 &nbsp; Log everything between 02:00 and 04:00</span>
-                            <span class="tag tag-todo" data-en="ONGOING (MOSTLY)" data-zh="进行中（大概）">ONGOING (MOSTLY)</span>
-                            <span data-en=" — Mostly I am logging insomnia." data-zh=" —— 主要记录的是失眠。"> — Mostly I am logging insomnia.</span>
-                        </li>
-
-                    </ul>
-
-                    <p class="handnote" data-en="Note to self: stop starting new experiments before the old ones are done. — L.R., 1998/09/30"
-                       data-zh="给自己的备注：旧实验做完之前不要再开新的。—— L.R.，1998/09/30">Note to self: stop starting new experiments before the old ones are done. — L.R., 1998/09/30</p>
-
-                </div>
-            </section>
-
-
-            <!-- ===== QSL CARDS ===== -->
-
-            <section class="box" id="qsl">
-                <div class="box-title" data-en="QSL CARDS / THE SHOEBOX" data-zh="通联卡片 / 那个鞋盒">QSL CARDS / THE SHOEBOX</div>
-
-                <div class="box-content">
-
-                    <p data-en="The card box got damp last winter. The ones at the bottom are hard to read now."
-                       data-zh="卡片盒子去年冬天受了潮。底下那几张现在字都糊了。">The card box got damp last winter. The ones at the bottom are hard to read now.</p>
-
-                    <div class="qsl-grid">
-
-                        <div class="qsl-card">
-                            <div class="call">K1ABC</div>
-                            <div class="meta">1990/03/12 · <span data-en="Maine, USA" data-zh="美国·缅因">Maine, USA</span></div>
-                            <div data-en="First real contact. Coffee stain on the card. Not mine." data-zh="第一次真正的通联。卡片上有咖啡渍，不是我的。">First real contact. Coffee stain on the card. Not mine.</div>
+                        <div class="cd-box">
+                            <b data-en="[ ARTIFACT ON MY DESK: PULSAR_GOLDEN_DISC.CD ]" data-zh="[ 桌上的私藏物件：PULSAR_GOLDEN_DISC.CD ]">[ ARTIFACT ON MY DESK: PULSAR_GOLDEN_DISC.CD ]</b><br>
+                            <span data-en="Before I left for Miskatonic, my parents burned a custom CD-ROM for me — modeled after the <b>Voyager Golden Record</b>, etched with anodized gold-tone foil and engraved pulsar timing maps on the sleeve. Instead of Bach or greetings in 55 languages, Track 01–14 contain raw audio conversions of millisecond pulsars (PSR B1937+21, Vela, Crab) and 21cm hydrogen line sweeps recorded at Cornell. I play it through my oscilloscope when the bands are dead." data-zh="出发去密斯卡托尼克之前，父母特意为我刻录了一张定制 CD——模仿<b>旅行者号“黄金唱片”</b>制成的镀金反射层光盘，封套上还蚀刻着脉冲星定位图。里面没有巴赫交响曲或 55 种语言问候，第 1 到 14 轨全是他们在康奈尔录下的毫秒脉冲星（PSR B1937+21、船帆座、蟹状星云）射电脉冲音频，以及 21 厘米氢线扫描信号。每当夜里频段死寂时，我就会把它接进示波器里放来听。">
+                                Before I left for Miskatonic, my parents burned a custom CD-ROM for me — modeled after the <b>Voyager Golden Record</b>, etched with anodized gold-tone foil and engraved pulsar timing maps on the sleeve. Instead of Bach or greetings in 55 languages, Track 01–14 contain raw audio conversions of millisecond pulsars (PSR B1937+21, Vela, Crab) and 21cm hydrogen line sweeps recorded at Cornell. I play it through my oscilloscope when the bands are dead.
+                            </span>
                         </div>
 
-                        <div class="qsl-card">
-                            <div class="call">VE3XYZ</div>
-                            <div class="meta">1991/08/04 · <span data-en="Ontario, Canada" data-zh="加拿大·安大略">Ontario, Canada</span></div>
-                            <div data-en="Clean card. Nothing weird about it." data-zh="干净的一张，没什么特别的。">Clean card. Nothing weird about it.</div>
+                        <p data-en="Most people use radio to talk to someone else. I mostly just listen. Sometimes you catch atmospheric bounce, sometimes a stray carrier from a broken power supply, and once in a while something that does not belong in the FCC allocation chart." data-zh="大多数人玩无线电是为了找人聊天，而我基本只听不发。有时候能抓到电离层散射，有时候是某个坏掉的电源泄露的杂波，偶尔……也会撞见根本不该出现在 FCC 频率分配表里的东西。">
+                            Most people use radio to talk to someone else. I mostly just listen. Sometimes you catch atmospheric bounce, sometimes a stray carrier from a broken power supply, and once in a while something that does not belong in the FCC allocation chart.
+                        </p>
+
+                        <table class="forum-table" style="margin-top: 12px;">
+                            <tr>
+                                <th data-en="FIELD" data-zh="条目">FIELD</th>
+                                <th data-en="RECORD" data-zh="内容">RECORD</th>
+                            </tr>
+                            <tr>
+                                <td data-en="NAME / HANDLE" data-zh="姓名 / 常用代号">NAME / HANDLE</td>
+                                <td>Lemul Ramon (N7LMR / ~lramon)</td>
+                            </tr>
+                            <tr>
+                                <td data-en="AFFILIATION" data-zh="所属院系">AFFILIATION</td>
+                                <td data-en="Dept. of Electrical Engineering, Miskatonic University (EDU '90)" data-zh="密斯卡托尼克大学 电气工程系 (EDU 90)">Dept. of Electrical Engineering, Miskatonic University (EDU '90)</td>
+                            </tr>
+                            <tr>
+                                <td data-en="BACKGROUND" data-zh="家庭背景">BACKGROUND</td>
+                                <td data-en="Ithaca, NY (Cornell Radio Astronomy brat)" data-zh="纽约州伊萨卡（康奈尔射电天文学教授家庭）">Ithaca, NY (Cornell Radio Astronomy brat)</td>
+                            </tr>
+                            <tr>
+                                <td data-en="ARCHIVE NOTE (1989)" data-zh="1989 存档备注">ARCHIVE NOTE (1989)</td>
+                                <td data-en="Pennsylvania road trip w/ K. &amp; D. — [REDACTED / SEE SIGNAL NO. 002 &amp; EXP-04]" data-zh="1989 年与 K. 和 D. 的宾夕法尼亚之行 —— [已删节 / 见 SIGNAL NO. 002 与 EXP-04]">Pennsylvania road trip w/ K. &amp; D. — [REDACTED / SEE SIGNAL NO. 002 &amp; EXP-04]</td>
+                            </tr>
+                            <tr>
+                                <td data-en="WATCH HOURS" data-zh="守听时段">WATCH HOURS</td>
+                                <td data-en="23:30 – 04:00 EST (whenever I skip 8 AM Circuit Theory)" data-zh="23:30 – 04:00 EST（只要第二天早八《电路理论》打算翘课）">23:30 – 04:00 EST (whenever I skip 8 AM Circuit Theory)</td>
+                            </tr>
+                        </table>
+
+                        <p class="handnote" data-en="MANUAL EDIT 1996/11/09: Use the top bar to switch sections. Do NOT link this URL on the EE department bulletin board." data-zh="手动更新 1996/11/09：点击顶部任务栏切换各个版块。千万别把这个网址贴到电气系公告板上。">
+                            MANUAL EDIT 1996/11/09: Use the top bar to switch sections. Do NOT link this URL on the EE department bulletin board.
+                        </p>
+                    </div>
+                </section>
+
+                <!-- QUICK INDEX ON HOME -->
+                <section class="box">
+                    <div class="box-title">
+                        <span data-en="QUICK DIRECTORY / RECENTLY MODIFIED FILES" data-zh="快速索引 / 最近修改的文件">QUICK DIRECTORY / RECENTLY MODIFIED FILES</span>
+                    </div>
+                    <div class="box-content">
+                        <table class="forum-table">
+                            <tr>
+                                <th data-en="FILENAME" data-zh="文件名">FILENAME</th>
+                                <th data-en="SECTION" data-zh="所属栏目">SECTION</th>
+                                <th data-en="LAST TOUCHED" data-zh="最后修改">LAST TOUCHED</th>
+                            </tr>
+                            <tr>
+                                <td><a onclick="switchTab('log')">rx_LOG_master_v2.TXT</a></td>
+                                <td data-en="Frequency Log (8 entries + UNRESOLVED)" data-zh="频率接收记录（8 条 + 未解决分类）">Frequency Log (8 entries + UNRESOLVED)</td>
+                                <td>1996/11/09</td>
+                            </tr>
+                            <tr>
+                                <td><a onclick="switchTab('rig')">Rig_List_96FINAL.txt</a></td>
+                                <td data-en="Radio Equipment &amp; Surplus Gear" data-zh="无线电设备与二手拆机件">Radio Equipment &amp; Surplus Gear</td>
+                                <td>1996/10/27</td>
+                            </tr>
+                            <tr>
+                                <td><a onclick="switchTab('experiments')">EXP_notes_DO_NOT_DELETE</a></td>
+                                <td data-en="Signal Experiments (mostly half-done)" data-zh="信号实验（大多只做了一半）">Signal Experiments (mostly half-done)</td>
+                                <td>1996/10/14</td>
+                            </tr>
+                            <tr>
+                                <td><a onclick="switchTab('papers')">488mhz_draft_v3_OLD.txt</a></td>
+                                <td data-en="Unpublished Papers &amp; Lab Memos" data-zh="未发表论文与实验手记">Unpublished Papers &amp; Lab Memos</td>
+                                <td>1995/04/02</td>
+                            </tr>
+                        </table>
+                    </div>
+                </section>
+            </div>
+
+            <!-- ==================== TAB 2: RADIO EQUIPMENT ==================== -->
+            <div id="page-rig" class="tab-page">
+                <section class="box">
+                    <div class="box-title">
+                        <span data-en="RADIO EQUIPMENT / BENCH &amp; DORM ROOF" data-zh="无线电设备清单 / 工作台与宿舍屋顶">RADIO EQUIPMENT / BENCH &amp; DORM ROOF</span>
+                        <span class="path">Rig_List_96FINAL.txt</span>
+                    </div>
+                    <div class="box-content">
+                        <p class="file-note">
+                            <b>FILE:</b> Rig_List_96FINAL.txt &nbsp;·&nbsp;
+                            <b data-en="MANUALLY UPDATED:" data-zh="手动更新：">MANUALLY UPDATED:</b> 1996/10/27 &nbsp;·&nbsp;
+                            <span data-en="(mostly surplus, borrowed from the EE lab, or rescued from dumpsters)" data-zh="（基本都是二手处理货、从电气实验室借的，或者垃圾箱里捡的）">(mostly surplus, borrowed from the EE lab, or rescued from dumpsters)</span>
+                        </p>
+
+                        <table class="forum-table">
+                            <tr>
+                                <th data-en="EQUIPMENT" data-zh="设备名称">EQUIPMENT</th>
+                                <th data-en="YEAR" data-zh="年份">YEAR</th>
+                                <th data-en="STATUS" data-zh="状态">STATUS</th>
+                                <th data-en="LEMUL'S NOTES" data-zh="莱缪尔的备注">LEMUL'S NOTES</th>
+                            </tr>
+                            <tr>
+                                <td>Yaesu FT-757GX</td>
+                                <td>1985</td>
+                                <td><span class="tag tag-run" data-en="WORKING" data-zh="正常">WORKING</span></td>
+                                <td data-en="Main HF rig. VFO drifts ~120 Hz after warm-up. Just compensate by ear." data-zh="主力短波电台。预热后 VFO 会漂移约 120 Hz，靠耳朵自己微调吧。">Main HF rig. VFO drifts ~120 Hz after warm-up. Just compensate by ear.</td>
+                            </tr>
+                            <tr>
+                                <td>Drake R-4B Receiver</td>
+                                <td>1967</td>
+                                <td><span class="tag tag-todo" data-en="FLAKY" data-zh="时好时坏">FLAKY</span></td>
+                                <td data-en="Tube receiver. Waiting for replacement filter caps from mail-order." data-zh="电子管接收机。还在等邮购的替换滤波电容。">Tube receiver. Waiting for replacement filter caps from mail-order.</td>
+                            </tr>
+                            <tr>
+                                <td>Sony ICF-2010</td>
+                                <td>1986</td>
+                                <td><span class="tag tag-run" data-en="WORKING" data-zh="正常">WORKING</span></td>
+                                <td data-en="Portable SWL + Airband. Battery door missing, held with black electrical tape." data-zh="便携短波/航空波段机。电池盖丢了，用黑电工胶布缠着。">Portable SWL + Airband. Battery door missing, held with black electrical tape.</td>
+                            </tr>
+                            <tr>
+                                <td data-en="Modified VHF/UHF Downconverter (488 MHz)" data-zh="魔改 VHF/UHF 下变频器 (488 MHz)">Modified VHF/UHF Downconverter (488 MHz)</td>
+                                <td>1989</td>
+                                <td><span class="tag tag-arch" data-en="LOCKED AWAY" data-zh="封存">LOCKED AWAY</span></td>
+                                <td data-en="Built in Aug '89 with K. &amp; D. for the Pennsylvania trip. Output stage fried on return. Do not power on." data-zh="89年8月和 K.、D. 一起为了去宾州攒的机器。回来后末级烧了。别通电。">Built in Aug '89 with K. &amp; D. for the Pennsylvania trip. Output stage fried on return. Do not power on.</td>
+                            </tr>
+                            <tr>
+                                <td data-en="L-Band LNA + Dish Feed (1420 MHz)" data-zh="L波段低噪放 + 馈源 (1420 MHz)">L-Band LNA + Dish Feed (1420 MHz)</td>
+                                <td>1992</td>
+                                <td><span class="tag tag-todo" data-en="PARTIAL" data-zh="半成品">PARTIAL</span></td>
+                                <td data-en="GaAs FET preamp built using Dad's old Cornell schematics. Needs colder noise floor." data-zh="照着老爸康奈尔旧图纸搭的砷化镓场效应管前放。底噪还得再压低。">GaAs FET preamp built using Dad's old Cornell schematics. Needs colder noise floor.</td>
+                            </tr>
+                            <tr>
+                                <td>Tektronix 465 Oscilloscope (100 MHz)</td>
+                                <td>1975</td>
+                                <td><span class="tag tag-run" data-en="WORKING" data-zh="正常">WORKING</span></td>
+                                <td data-en="Rescued from Miskatonic EE storage room. Channel 2 trigger is sticky." data-zh="从密斯卡托尼克电气系储藏室抢救出来的。通道 2 触发有点卡。">Rescued from Miskatonic EE storage room. Channel 2 trigger is sticky.</td>
+                            </tr>
+                            <tr>
+                                <td data-en="Sony Walkman WM-D6C (Modified)" data-zh="改装版索尼 WM-D6C 磁带机">Sony Walkman WM-D6C (Modified)</td>
+                                <td>1988</td>
+                                <td><span class="tag tag-run" data-en="WORKING" data-zh="正常">WORKING</span></td>
+                                <td data-en="Line-in wired directly to receiver IF tap for recording raw telemetry &amp; pulses." data-zh="线路输入直接改接到了接收机中频抽头，专门录原始遥测和脉冲信号。">Line-in wired directly to receiver IF tap for recording raw telemetry &amp; pulses.</td>
+                            </tr>
+                            <tr>
+                                <td data-en="42m Long-Wire Roof Antenna" data-zh="42米屋顶长线天线">42m Long-Wire Roof Antenna</td>
+                                <td>1994</td>
+                                <td><span class="tag tag-dead" data-en="SNAPPED" data-zh="已断裂">SNAPPED</span></td>
+                                <td data-en="October storm took down the north insulator. Campus maintenance is mad." data-zh="十月的暴风雨把北侧绝缘子刮断了。学校后勤处正生气呢。">October storm took down the north insulator. Campus maintenance is mad.</td>
+                            </tr>
+                        </table>
+
+                        <p class="handnote" data-en="REMINDER: Return the HP spectrum analyzer probe to Room 304 before Prof. Marsh notices it is gone." data-zh="备忘：趁 Marsh 教授还没发现，把惠普频谱仪探头还回 304 实验室。">
+                            REMINDER: Return the HP spectrum analyzer probe to Room 304 before Prof. Marsh notices it is gone.
+                        </p>
+                    </div>
+                </section>
+            </div>
+
+            <!-- ==================== TAB 3: FREQUENCY LOG + UNRESOLVED ==================== -->
+            <div id="page-log" class="tab-page">
+                <section class="box">
+                    <div class="box-title">
+                        <span data-en="FREQUENCY LOG / INTERCEPTED &amp; SKY SIGNALS" data-zh="频率接收记录 / 截获与深空信号档案">FREQUENCY LOG / INTERCEPTED &amp; SKY SIGNALS</span>
+                        <span class="path">rx_LOG_master_v2.TXT</span>
+                    </div>
+                    <div class="box-content">
+                        <p class="file-note">
+                            <b>FILE:</b> rx_LOG_master_v2.TXT &nbsp;·&nbsp;
+                            <b data-en="LAST MANUAL UPDATE:" data-zh="最后手动更新：">LAST MANUAL UPDATE:</b> 1996/11/09 &nbsp;·&nbsp;
+                            <span data-en="(transcribed from spiral notebooks #1–#4; tapes stored in shoebox B)" data-zh="（转录自 1–4 号螺旋笔记本；磁带存放在 B 号鞋盒里）">(transcribed from spiral notebooks #1–#4; tapes stored in shoebox B)</span>
+                        </p>
+
+                        <!-- FILTER BUTTONS -->
+                        <div class="filter-bar">
+                            <b data-en="FILTER:" data-zh="筛选视图：">FILTER:</b>
+                            <button class="filter-btn active" onclick="filterLogs('ALL', this)" data-en="ALL LOGS (8)" data-zh="全部记录 (8)">ALL LOGS (8)</button>
+                            <button class="filter-btn" onclick="filterLogs('UNRESOLVED', this)" data-en="ONLY UNRESOLVED (4)" data-zh="仅看 UNRESOLVED (4)">ONLY UNRESOLVED (4)</button>
+                            <a href="#unresolved-box" style="margin-left:auto; font-size:11px;" data-en="[ Jump to UNRESOLVED Notes ↓ ]" data-zh="[ 跳转至 UNRESOLVED 分类说明 ↓ ]">[ Jump to UNRESOLVED Notes ↓ ]</a>
                         </div>
 
-                        <div class="qsl-card">
-                            <div class="call">G4QQQ</div>
-                            <div class="meta">1992/11/19 · <span data-en="England" data-zh="英格兰">England</span></div>
-                            <div data-en="He said my signal was weak. I believe him." data-zh="他说我信号很弱。我信。">He said my signal was weak. I believe him.</div>
+                        <!-- SIGNAL NO. 001 -->
+                        <div class="log-entry flag" data-cat="UNRESOLVED">
+                            <div class="sig-no">
+                                <span>SIGNAL NO. 001</span>
+                                <span style="font-size:10px; color:#8a5a00;">[UNRESOLVED ARCHIVE]</span>
+                            </div>
+                            <div class="log-line"><b data-en="DATE:" data-zh="日期：">DATE:</b> 1988/04/17</div>
+                            <div class="log-line"><b data-en="FREQUENCY:" data-zh="频率：">FREQUENCY:</b> 1420.4058 MHz</div>
+                            <div class="log-line"><b data-en="SOURCE:" data-zh="来源：">SOURCE:</b> UNKNOWN</div>
+                            <div class="log-line"><b data-en="STATUS:" data-zh="状态：">STATUS:</b> <span class="tag tag-unid" data-en="UNIDENTIFIED" data-zh="未识别">UNIDENTIFIED</span></div>
+                            <div class="log-note" data-en="note: Neutral hydrogen line (HI) rest frequency. Almost certainly galactic background drift or receiver LO harmonic. Still, the Doppler offset was zeroed out to four decimal places for 11 seconds straight. Wrote to Dad at Cornell; he told me to check my local oscillator crystal." data-zh="备注：中性氢线 (HI) 静止频率。几乎可以肯定是银河系背景漂移或接收机本振谐波。但多普勒频移连续 11 秒精确归零到小数点后四位。写信问了康奈尔的老爸，他让我先检查自己的本振晶振。">
+                                note: Neutral hydrogen line (HI) rest frequency. Almost certainly galactic background drift or receiver LO harmonic. Still, the Doppler offset was zeroed out to four decimal places for 11 seconds straight. Wrote to Dad at Cornell; he told me to check my local oscillator crystal.
+                            </div>
                         </div>
 
-                        <div class="qsl-card">
-                            <div class="call">JA1ZZZ</div>
-                            <div class="meta">1993/02/27 · <span data-en="Japan" data-zh="日本">Japan</span></div>
-                            <div data-en="Waited seven months for this one. Worth it." data-zh="等了七个月。值。">Waited seven months for this one. Worth it.</div>
+                        <!-- SIGNAL NO. 002 -->
+                        <div class="log-entry" data-cat="ARCHIVED">
+                            <div class="sig-no">
+                                <span>SIGNAL NO. 002</span>
+                                <span style="font-size:10px; color:#666;">[TAPE #PA-89A]</span>
+                            </div>
+                            <div class="log-line"><b data-en="DATE:" data-zh="日期：">DATE:</b> 1989/09/18</div>
+                            <div class="log-line"><b data-en="FREQUENCY:" data-zh="频率：">FREQUENCY:</b> 488 MHz</div>
+                            <div class="log-line"><b data-en="SOURCE:" data-zh="来源：">SOURCE:</b> UNKNOWN</div>
+                            <div class="log-line"><b data-en="STATUS:" data-zh="状态：">STATUS:</b> <span class="tag tag-arch" data-en="ARCHIVED" data-zh="已归档">ARCHIVED</span></div>
+                            <div class="log-note" data-en="note: Recorded from the back of D.'s station wagon on a ridge outside Scranton, PA. 18-minute carrier override + pulsed telemetry bursts every 40 seconds. We did not start that broadcast — we just rode the carrier window before local relay cut power. Tape locked in metal box." data-zh="备注：在宾夕法尼亚州斯克兰顿郊外山脊上、D. 的旅行车后座录下的。持续 18 分钟的载波覆盖 + 每 40 秒一次的脉冲遥测突发。那段广播不是我们发起的——我们只是在当地中继断电前借用了那段载波窗口。磁带锁在铁盒里了。">
+                                note: Recorded from the back of D.'s station wagon on a ridge outside Scranton, PA. 18-minute carrier override + pulsed telemetry bursts every 40 seconds. We did not start that broadcast — we just rode the carrier window before local relay cut power. Tape locked in metal box.
+                            </div>
                         </div>
 
-                        <div class="qsl-card">
-                            <div class="call">DL2KLM</div>
-                            <div class="meta">1994/06/15 · <span data-en="Germany" data-zh="德国">Germany</span></div>
-                            <div data-en="He wrote the date as 1994/15/06. Whatever." data-zh="他把日期写成 1994/15/06。无所谓。">He wrote the date as 1994/15/06. Whatever.</div>
+                        <!-- SIGNAL NO. 003 -->
+                        <div class="log-entry" data-cat="RESOLVED">
+                            <div class="sig-no">
+                                <span>SIGNAL NO. 003</span>
+                            </div>
+                            <div class="log-line"><b data-en="DATE:" data-zh="日期：">DATE:</b> 1990/02/03</div>
+                            <div class="log-line"><b data-en="FREQUENCY:" data-zh="频率：">FREQUENCY:</b> 7.0235 MHz</div>
+                            <div class="log-line"><b data-en="SOURCE:" data-zh="来源：">SOURCE:</b> <span data-en="NOVICE CW OPERATOR" data-zh="新手 CW 发报员">NOVICE CW OPERATOR</span></div>
+                            <div class="log-line"><b data-en="STATUS:" data-zh="状态：">STATUS:</b> <span class="tag tag-res" data-en="RESOLVED" data-zh="已解决">RESOLVED</span></div>
+                            <div class="log-note" data-en="note: Very slow Morse code, ~5 WPM, repeating 'CQ' with shaky spacing for almost an hour. Turned out to be a freshman two dorms over practicing for his Novice ticket." data-zh="备注：极慢的摩尔斯电码，大约 5 WPM，间隔抖得厉害，重复发了快一小时 'CQ'。后来发现是隔了两栋宿舍楼的大一新生在练新手执照考试。">
+                                note: Very slow Morse code, ~5 WPM, repeating 'CQ' with shaky spacing for almost an hour. Turned out to be a freshman two dorms over practicing for his Novice ticket.
+                            </div>
                         </div>
 
-                        <div class="qsl-card">
-                            <div class="call">?????</div>
-                            <div class="meta">1995 · <span data-en="UNKNOWN" data-zh="未知">UNKNOWN</span></div>
-                            <div data-en="Blank card, no callsign. Never worked out who sent it." data-zh="一张空白卡片，没有呼号。一直没弄清是谁寄的。">Blank card, no callsign. Never worked out who sent it.</div>
+                        <!-- SIGNAL NO. 004 -->
+                        <div class="log-entry flag" data-cat="UNRESOLVED">
+                            <div class="sig-no">
+                                <span>SIGNAL NO. 004</span>
+                                <span style="font-size:10px; color:#8a5a00;">[UNRESOLVED ARCHIVE]</span>
+                            </div>
+                            <div class="log-line"><b data-en="DATE:" data-zh="日期：">DATE:</b> 1991/07/22</div>
+                            <div class="log-line"><b data-en="FREQUENCY:" data-zh="频率：">FREQUENCY:</b> 31.6 MHz</div>
+                            <div class="log-line"><b data-en="SOURCE:" data-zh="来源：">SOURCE:</b> UNKNOWN</div>
+                            <div class="log-line"><b data-en="STATUS:" data-zh="状态：">STATUS:</b> <span class="tag tag-unres" data-en="UNRESOLVED" data-zh="未解决">UNRESOLVED</span></div>
+                            <div class="log-note" data-en="note: Wideband 60Hz-modulated buzz. Gets louder right before thunderstorms. Probably a arcing streetlamp transformer on Elm St., or an old cordless phone base." data-zh="备注：60Hz 调制的宽带嗡鸣声，雷暴来临前会变响。大概是榆树街某个拉弧的路灯变压器，或者是老式无绳电话底座。">
+                                note: Wideband 60Hz-modulated buzz. Gets louder right before thunderstorms. Probably a arcing streetlamp transformer on Elm St., or an old cordless phone base.
+                            </div>
                         </div>
 
-                        <div class="qsl-card">
-                            <div class="call">N0CALL</div>
-                            <div class="meta">1996 · <span data-en="Colorado, USA" data-zh="美国·科罗拉多">Colorado, USA</span></div>
-                            <div data-en="Talked on the repeater. He never sent a card." data-zh="中继上聊的。他没寄卡片。">Talked on the repeater. He never sent a card.</div>
+                        <!-- SIGNAL NO. 005 -->
+                        <div class="log-entry" data-cat="LOST">
+                            <div class="sig-no">
+                                <span>SIGNAL NO. 005</span>
+                            </div>
+                            <div class="log-line"><b data-en="DATE:" data-zh="日期：">DATE:</b> 1993/05/11</div>
+                            <div class="log-line"><b data-en="FREQUENCY:" data-zh="频率：">FREQUENCY:</b> 255.4 MHz</div>
+                            <div class="log-line"><b data-en="SOURCE:" data-zh="来源：">SOURCE:</b> ?</div>
+                            <div class="log-line"><b data-en="STATUS:" data-zh="状态：">STATUS:</b> <span class="tag tag-lost" data-en="LOST" data-zh="丢失">LOST</span></div>
+                            <div class="log-note" data-en="note: SATCOM downlink range. Captured weird FSK data bursts at 03:12 AM, then accidentally taped my Circuit Theory lecture over the cassette the next morning. Idiot." data-zh="备注：军用/气象卫星下行频段。凌晨 03:12 抓到一段奇怪的 FSK 数据突发，结果第二天早上不小心把《电路理论》课堂录音洗到同一盘磁带上了。蠢死了。">
+                                note: SATCOM downlink range. Captured weird FSK data bursts at 03:12 AM, then accidentally taped my Circuit Theory lecture over the cassette the next morning. Idiot.
+                            </div>
                         </div>
 
-                        <div class="qsl-card">
-                            <div class="call">—</div>
-                            <div class="meta"><span data-en="smudged" data-zh="字迹模糊">smudged</span></div>
-                            <div data-en="Can not read this one anymore. Might be a 4 or a 9." data-zh="这张已经看不清了。可能是个 4，也可能是个 9。">Can not read this one anymore. Might be a 4 or a 9.</div>
+                        <!-- SIGNAL NO. 006 -->
+                        <div class="log-entry flag" data-cat="UNRESOLVED">
+                            <div class="sig-no">
+                                <span>SIGNAL NO. 006</span>
+                                <span style="font-size:10px; color:#8a5a00;">[UNRESOLVED ARCHIVE]</span>
+                            </div>
+                            <div class="log-line"><b data-en="DATE:" data-zh="日期：">DATE:</b> 1994/12/08</div>
+                            <div class="log-line"><b data-en="FREQUENCY:" data-zh="频率：">FREQUENCY:</b> 144.200 MHz</div>
+                            <div class="log-line"><b data-en="SOURCE:" data-zh="来源：">SOURCE:</b> <span data-en="POSSIBLY MYSELF" data-zh="可能是我自己">POSSIBLY MYSELF</span></div>
+                            <div class="log-line"><b data-en="STATUS:" data-zh="状态：">STATUS:</b> <span class="tag tag-unres" data-en="UNRESOLVED" data-zh="未解决">UNRESOLVED</span></div>
+                            <div class="log-note" data-en="note: Faint delayed echo of my own keyer sidetone (~0.4s delay) when the roof preamp is switched on. Disappears when coax is unplugged. Parasitic oscillation in the preamp or weird local reflection?" data-zh="备注：打开屋顶前放时，能听到我自己电键侧音的微弱延迟回声（延迟约 0.4 秒）。拔掉同轴电缆就消失。是前放自激振荡还是某种奇怪的本地反射？">
+                                note: Faint delayed echo of my own keyer sidetone (~0.4s delay) when the roof preamp is switched on. Disappears when coax is unplugged. Parasitic oscillation in the preamp or weird local reflection?
+                            </div>
+                        </div>
+
+                        <!-- SIGNAL NO. 007 -->
+                        <div class="log-entry flag" data-cat="UNRESOLVED">
+                            <div class="sig-no">
+                                <span>SIGNAL NO. 007</span>
+                                <span style="font-size:10px; color:#8a5a00;">[UNRESOLVED ARCHIVE]</span>
+                            </div>
+                            <div class="log-line"><b data-en="DATE:" data-zh="日期：">DATE:</b> 1995/03/14</div>
+                            <div class="log-line"><b data-en="FREQUENCY:" data-zh="频率：">FREQUENCY:</b> 3.580 MHz</div>
+                            <div class="log-line"><b data-en="SOURCE:" data-zh="来源：">SOURCE:</b> <span data-en="UNKNOWN (COLORBURST XTAL?)" data-zh="未知（彩电色副载波晶振？）">UNKNOWN (COLORBURST XTAL?)</span></div>
+                            <div class="log-line"><b data-en="STATUS:" data-zh="状态：">STATUS:</b> <span class="tag tag-unres" data-en="UNRESOLVED" data-zh="未解决">UNRESOLVED</span></div>
+                            <div class="log-note" data-en="note: Three short 1000Hz pips right on the top of the hour. Exact frequency of an NTSC colorburst crystal. Caught it twice during the Perseids; never came back." data-zh="备注：整点准时响三声短促的 1000Hz 滴声，频率分毫不差正是 NTSC 彩电色副载波晶振频率。英仙座流星雨期间录到过两次，之后再也没出现过。">
+                                note: Three short 1000Hz pips right on the top of the hour. Exact frequency of an NTSC colorburst crystal. Caught it twice during the Perseids; never came back.
+                            </div>
+                        </div>
+
+                        <!-- SIGNAL NO. 008 -->
+                        <div class="log-entry" data-cat="ARCHIVED">
+                            <div class="sig-no">
+                                <span>SIGNAL NO. 008</span>
+                            </div>
+                            <div class="log-line"><b data-en="DATE:" data-zh="日期：">DATE:</b> 1996/07/19</div>
+                            <div class="log-line"><b data-en="FREQUENCY:" data-zh="频率：">FREQUENCY:</b> 50.125 MHz</div>
+                            <div class="log-line"><b data-en="SOURCE:" data-zh="来源：">SOURCE:</b> <span data-en="SPORADIC-E OPENING" data-zh="突发 E 层电离层传播">SPORADIC-E OPENING</span></div>
+                            <div class="log-line"><b data-en="STATUS:" data-zh="状态：">STATUS:</b> <span class="tag tag-arch" data-en="ARCHIVED" data-zh="已归档">ARCHIVED</span></div>
+                            <div class="log-note" data-en="note: 6-meter Magic Band suddenly cracked open for 18 minutes. Copied two stations in New Mexico and a faint Spanish beacon, then pure static." data-zh="备注：6 米“魔术波段”突然打开了 18 分钟，抄收到两个新墨西哥州电台和一段微弱的西班牙语信标，随后彻底归于沙沙噪声。">
+                                note: 6-meter Magic Band suddenly cracked open for 18 minutes. Copied two stations in New Mexico and a faint Spanish beacon, then pure static.
+                            </div>
                         </div>
 
                     </div>
+                </section>
 
-                    <p class="handnote" data-en="Want to swap cards? Post to the address on the contact page. Not by e-mail — I only check it about once a week."
-                       data-zh="想换卡片吗？寄到联系页上的地址。别用电子邮件——我一周才看一次。">Want to swap cards? Post to the address on the contact page. Not by e-mail — I only check it about once a week.</p>
+                <!-- UNRESOLVED CATEGORY BOX -->
+                <section class="box" id="unresolved-box">
+                    <div class="box-title">
+                        <span data-en="CATEGORY: UNRESOLVED // EXPLAINED OR NOT" data-zh="分类：UNRESOLVED // 未得到解释的信号归档">CATEGORY: UNRESOLVED // EXPLAINED OR NOT</span>
+                        <span class="path">unresolved_README.txt</span>
+                    </div>
+                    <div class="box-content">
+                        <p data-en="Not everything in here is spooky. In fact, 90% of it is probably bad shielding, front-end overload, cheap coaxial cable, or me falling asleep with the tape rolling. But until I can reproduce or disprove them on the scope, they stay in <b>UNRESOLVED</b>." data-zh="这里面的记录并不都是灵异事件。事实上，90% 大概只是屏蔽没做好、接收机前端过载、劣质同轴电缆漏电，或者我开着录音机睡着了。但在我能用示波器复现或彻底证伪之前，它们都归入 <b>UNRESOLVED（未解决）</b> 分类。">
+                            Not everything in here is spooky. In fact, 90% of it is probably bad shielding, front-end overload, cheap coaxial cable, or me falling asleep with the tape rolling. But until I can reproduce or disprove them on the scope, they stay in <b>UNRESOLVED</b>.
+                        </p>
+                        <hr>
+                        <ul class="filelist">
+                            <li>
+                                <span class="fname">[001] 1420.4058 MHz (1988/04/17)</span> —
+                                <span data-en="Zero Doppler drift on the hydrogen line. Dad says it is impossible without active tracking compensation. Could not repeat it next night." data-zh="氢线零多普勒频移。老爸说如果没有主动跟踪补偿根本不可能出现。第二天晚上没能复现。">Zero Doppler drift on the hydrogen line. Dad says it is impossible without active tracking compensation. Could not repeat it next night.</span>
+                            </li>
+                            <li>
+                                <span class="fname">[004] 31.6 MHz (1991/07/22)</span> —
+                                <span data-en="Weather-dependent hum. Rotated the loop antenna 90 degrees and the null did not shift. Still haven't climbed the pole to check the balun." data-zh="随天气变化的交流嗡鸣。把环形天线旋转了 90 度，零点方向竟然没变。至今还没爬杆子去查巴伦。">Weather-dependent hum. Rotated the loop antenna 90 degrees and the null did not shift. Still haven't climbed the pole to check the balun.</span>
+                            </li>
+                            <li>
+                                <span class="fname">[006] 144.200 MHz (1994/12/08)</span> —
+                                <span data-en="400ms sidetone echo. Distance required for a real RF bounce is ~60,000 km (way past geostationary orbit). Definitely a capacitor discharge artifact. Probably." data-zh="400 毫秒侧音回声。真实无线电波反射需要 6 万公里往返（远超地球同步轨道）。肯定是电容充放电伪影。大概吧。">400ms sidetone echo. Distance required for a real RF bounce is ~60,000 km (way past geostationary orbit). Definitely a capacitor discharge artifact. Probably.</span>
+                            </li>
+                            <li>
+                                <span class="fname">[007] 3.580 MHz (1995/03/14)</span> —
+                                <span data-en="Hourly 3-beep marker on NTSC colorburst frequency. Cassette tape #19, Side B, around counter 142." data-zh="NTSC 色副载波频率上的整点三连音信标。录在 19 号磁带 B 面，计数器大概 142 的位置。">Hourly 3-beep marker on NTSC colorburst frequency. Cassette tape #19, Side B, around counter 142.</span>
+                            </li>
+                        </ul>
+                    </div>
+                </section>
+            </div>
 
-                </div>
-            </section>
+            <!-- ==================== TAB 4: EXPERIMENTS ==================== -->
+            <div id="page-experiments" class="tab-page">
+                <section class="box">
+                    <div class="box-title">
+                        <span data-en="EXPERIMENTS / LAB BENCH &amp; FIELD TESTS" data-zh="信号实验 / 实验室工作台与野外测试">EXPERIMENTS / LAB BENCH &amp; FIELD TESTS</span>
+                        <span class="path">EXP_notes_DO_NOT_DELETE</span>
+                    </div>
+                    <div class="box-content">
+                        <p class="file-note">
+                            <b>FILE:</b> EXP_notes_DO_NOT_DELETE &nbsp;·&nbsp;
+                            <b data-en="UPDATED:" data-zh="更新：">UPDATED:</b> 1996/10/14 &nbsp;·&nbsp;
+                            <span data-en="(mostly half-built circuits and failed antenna builds)" data-zh="（大多是焊了一半的电路和失败的天线工程）">(mostly half-built circuits and failed antenna builds)</span>
+                        </p>
 
+                        <ul class="filelist">
+                            <li>
+                                <span class="fname">EXP-01 &nbsp; 1420 MHz Feed Horn from Aluminum Flashing</span>
+                                <span class="tag tag-run" data-en="ONGOING" data-zh="进行中">ONGOING</span>
+                                <p style="margin:4px 0 0;" data-en="Trying to build a cheap hydrogen-line horn to compare live sky sweeps against Track 09 of my parents' Pulsar Golden CD. Cut my thumb on the sheet metal. Need better waveguide transition." data-zh="尝试用铝皮自制一个廉价氢线喇叭天线，用来把实时天空扫描结果和父母送的“脉冲星黄金 CD”第 9 轨做对比。剪铁皮时划破了大拇指，波导过渡段还得重做。">
+                                    Trying to build a cheap hydrogen-line horn to compare live sky sweeps against Track 09 of my parents' Pulsar Golden CD. Cut my thumb on the sheet metal. Need better waveguide transition.
+                                </p>
+                            </li>
+                            <li>
+                                <span class="fname">EXP-02 &nbsp; Audio-to-XY Oscilloscope Pulsar Visualizer</span>
+                                <span class="tag tag-res" data-en="DONE" data-zh="已完成">DONE</span>
+                                <p style="margin:4px 0 0;" data-en="Wired a simple RC phase-shifter between my Discman line-out and the Tektronix 465 X/Y inputs. Playing the Cornell Pulsar CD draws rotating Lissajous loops on the CRT phosphor. Looks great in the dark." data-zh="在随身听线路输出和泰克 465 示波器 X/Y 输入之间接了个简易 RC 移相器。播放康奈尔脉冲星 CD 时，CRT 荧光屏上会画出旋转的李萨如图形。关灯看效果绝了。">
+                                    Wired a simple RC phase-shifter between my Discman line-out and the Tektronix 465 X/Y inputs. Playing the Cornell Pulsar CD draws rotating Lissajous loops on the CRT phosphor. Looks great in the dark.
+                                </p>
+                            </li>
+                            <li>
+                                <span class="fname">EXP-03 &nbsp; Meteor Scatter Ping Counter (6m Band)</span>
+                                <span class="tag tag-todo" data-en="WAITING" data-zh="等待条件">WAITING</span>
+                                <p style="margin:4px 0 0;" data-en="555-timer threshold trigger hooked to receiver squelch to count ionized meteor trails overnight. Keeps triggering every time the dorm radiator bangs." data-zh="用 555 定时器做门限触发器接在接收机静噪电路上，用来通宵统计流星余迹反射脉冲。结果宿舍暖气片一响它就误触发。">
+                                    555-timer threshold trigger hooked to receiver squelch to count ionized meteor trails overnight. Keeps triggering every time the dorm radiator bangs.
+                                </p>
+                            </li>
+                            <li>
+                                <span class="fname">EXP-04 &nbsp; High-Gain UHF Cavity Notch &amp; Carrier Injection</span>
+                                <span class="tag tag-dead" data-en="SEALED / DO NOT REPEAT" data-zh="封存 / 严禁复现">SEALED / DO NOT REPEAT</span>
+                                <p style="margin:4px 0 0;" data-en="[1989/09 — Pennsylvania] Tested capture-effect ratio on a 488 MHz link with K. &amp; D. using a homebrew 40W amplifier and a Yagi strapped to a camera tripod. It worked way better than our math predicted. D. threw the schematic into the Susquehanna River on the drive back." data-zh="[1989/09 — 宾夕法尼亚] 和 K.、D. 一起用自制 40W 功放和绑在相机三脚架上的八木天线，在 488 MHz 频段测试捕获效应比。实际效果远超我们公式算出来的结果。回程路上 D. 把电路图扔进了萨斯奎哈纳河。">
+                                    [1989/09 — Pennsylvania] Tested capture-effect ratio on a 488 MHz link with K. &amp; D. using a homebrew 40W amplifier and a Yagi strapped to a camera tripod. It worked way better than our math predicted. D. threw the schematic into the Susquehanna River on the drive back.
+                                </p>
+                            </li>
+                            <li>
+                                <span class="fname">EXP-05 &nbsp; Two-Receiver Phase Interferometer</span>
+                                <span class="tag tag-dead" data-en="ABANDONED" data-zh="已放弃">ABANDONED</span>
+                                <p style="margin:4px 0 0;" data-en="Tried locking two Realistic receivers to a common 10 MHz reference oscillator to find bearing on SIGNAL NO. 004. Local oscillators still drifted apart within 3 minutes." data-zh="尝试把两台 Realistic 接收机锁相到同一个 10 MHz 参考晶振上，用来给 SIGNAL NO. 004 测向。结果不到三分钟两台本振就各自飘走了。">
+                                    Tried locking two Realistic receivers to a common 10 MHz reference oscillator to find bearing on SIGNAL NO. 004. Local oscillators still drifted apart within 3 minutes.
+                                </p>
+                            </li>
+                        </ul>
 
-            <!-- ===== PAPERS ===== -->
+                        <p class="handnote" data-en="NOTE TO SELF: Finish EE-302 lab report before starting EXP-06. — L.R." data-zh="自我提醒：先写完 EE-302 课程实验报告，再开 EXP-06 的坑。—— L.R.">
+                            NOTE TO SELF: Finish EE-302 lab report before starting EXP-06. — L.R.
+                        </p>
+                    </div>
+                </section>
+            </div>
 
-            <section class="box" id="papers">
-                <div class="box-title" data-en="PAPERS / THINGS I WROTE DOWN" data-zh="研究论文 / 我写下来的东西">PAPERS / THINGS I WROTE DOWN</div>
+            <!-- ==================== TAB 5: QSL CARDS ==================== -->
+            <div id="page-qsl" class="tab-page">
+                <section class="box">
+                    <div class="box-title">
+                        <span data-en="QSL CARDS / THE DAMP SHOEBOX" data-zh="通联卡片收藏 / 受潮的旧鞋盒">QSL CARDS / THE DAMP SHOEBOX</span>
+                        <span class="path">qsl_index.lst</span>
+                    </div>
+                    <div class="box-content">
+                        <p data-en="Even though I mostly listen (SWL), I occasionally call CQ on 40m or 20m when the dorm is quiet. Some of these cards got damp near the window radiator last winter." data-zh="虽然我平时基本只听不发 (SWL)，但宿舍安静的时候偶尔也会在 40 米或 20 米波段呼叫 CQ。去年冬天靠窗暖气片漏水，底下好几张卡片都受潮发黄了。">
+                            Even though I mostly listen (SWL), I occasionally call CQ on 40m or 20m when the dorm is quiet. Some of these cards got damp near the window radiator last winter.
+                        </p>
 
-                <div class="box-content">
+                        <div class="qsl-grid">
+                            <div class="qsl-card">
+                                <div class="call">W2CXM</div>
+                                <div class="meta">1988/11/14 · Ithaca, NY</div>
+                                <div data-en="Cornell Amateur Radio Club! Dad helped me align the transceiver for this QSO." data-zh="康奈尔大学业余无线电俱乐部！这次通联还是老爸帮我调的收发信机。">Cornell Amateur Radio Club! Dad helped me align the transceiver for this QSO.</div>
+                            </div>
+                            <div class="qsl-card">
+                                <div class="call">K1ABC</div>
+                                <div class="meta">1990/03/12 · Maine, USA</div>
+                                <div data-en="First solo CW contact from Miskatonic dorm roof. RST 579. Coffee ring on back." data-zh="在密斯卡托尼克宿舍屋顶独立完成的第一次 CW 通联，信号 579，背面有个咖啡杯印。">First solo CW contact from Miskatonic dorm roof. RST 579. Coffee ring on back.</div>
+                            </div>
+                            <div class="qsl-card">
+                                <div class="call">W3PAA</div>
+                                <div class="meta">1989/09/17 · Scranton, PA</div>
+                                <div data-en="2m simplex chat at a diner off I-81. Written on the back of a paper napkin." data-zh="81 号州际公路旁小餐馆里的 2 米波段直频通联，对方直接写在餐巾纸背面。">2m simplex chat at a diner off I-81. Written on the back of a paper napkin.</div>
+                            </div>
+                            <div class="qsl-card">
+                                <div class="call">JA1ZZZ</div>
+                                <div class="meta">1993/02/27 · Tokyo, Japan</div>
+                                <div data-en="20m grey-line propagation at dawn. Waited 7 months via bureau. Worth it." data-zh="黎明时分 20 米波段晨昏线传播。通过卡片局等了 7 个月才收到，值了。">20m grey-line propagation at dawn. Waited 7 months via bureau. Worth it.</div>
+                            </div>
+                            <div class="qsl-card">
+                                <div class="call">G4QQQ</div>
+                                <div class="meta">1994/11/19 · England</div>
+                                <div data-en="He wrote: 'Barely above the noise floor, OM.' At least he heard me." data-zh="他在卡片上写：‘勉强高出底噪一点点，老兄。’好歹是听见我了。">He wrote: 'Barely above the noise floor, OM.' At least he heard me.</div>
+                            </div>
+                            <div class="qsl-card">
+                                <div class="call">?????</div>
+                                <div class="meta">1995/04 · NO POSTMARK</div>
+                                <div data-en="Plain index card slipped under the EE lab door. Only says: '488 MHz — nice capture.'" data-zh="一张塞在电气实验室门缝下的空白索引卡，上面只写着：‘488 MHz — 漂亮的捕获。’">Plain index card slipped under the EE lab door. Only says: '488 MHz — nice capture.'</div>
+                            </div>
+                        </div>
 
-                    <p data-en="Please do not cite any of this. I fix televisions for a living."
-                       data-zh="请不要引用我的东西。我只是个修电视的。">Please do not cite any of this. I fix televisions for a living.</p>
+                        <p class="handnote" data-en="QSL VIA DIRECT MAIL ONLY: P.O. Box 412, Arkham, MA. Do not send IRCs, I always lose them." data-zh="仅接受平信交换 QSL 卡片：马萨诸塞州阿卡姆 412 号信箱。别寄国际回信券，我老弄丢。">
+                            QSL VIA DIRECT MAIL ONLY: P.O. Box 412, Arkham, MA. Do not send IRCs, I always lose them.
+                        </p>
+                    </div>
+                </section>
+            </div>
 
-                    <ul class="filelist">
+            <!-- ==================== TAB 6: PAPERS ==================== -->
+            <div id="page-papers" class="tab-page">
+                <section class="box">
+                    <div class="box-title">
+                        <span data-en="PAPERS / DRAFTS &amp; UNGRADED NOTES" data-zh="研究论文 / 草稿与未交作业笔记">PAPERS / DRAFTS &amp; UNGRADED NOTES</span>
+                        <span class="path">/papers/index.dir</span>
+                    </div>
+                    <div class="box-content">
+                        <p data-en="None of this is peer-reviewed. Half of these were rejected as term papers because 'unverified midnight recordings are not primary sources.'" data-zh="这些东西都没经过同行评审。其中一半作为课程期末论文被打回来了，教授批注是：‘未经证实的午夜录音不能作为一手文献。’">
+                            None of this is peer-reviewed. Half of these were rejected as term papers because "unverified midnight recordings are not primary sources."
+                        </p>
 
-                        <li>
-                            <span class="fname">paper_488MHz_draft_v3.txt</span>
-                            <span class="tag tag-todo" data-en="UNFINISHED" data-zh="未完成">UNFINISHED</span>
-                            <span data-en=" — First observations of the 488 MHz pulsed signal. Twelve pages. Stops halfway through part three." data-zh=" —— 488 MHz 间歇脉冲的初步观察。12 页，停在第三部分中间。"> — First observations of the 488 MHz pulsed signal. Twelve pages. Stops halfway through part three.</span>
-                        </li>
+                        <ul class="filelist">
+                            <li>
+                                <span class="fname">488mhz_final_FINAL.doc</span>
+                                <span class="tag tag-todo" data-en="UNFINISHED" data-zh="未完成">UNFINISHED</span>
+                                <p style="margin:4px 0 0;" data-en="Spectral analysis of narrowband UHF carrier override &amp; 40-second pulse intervals (Sept 1989). Stops abruptly at Page 9. K. asked me not to upload the appendix." data-zh="窄带 UHF 载波覆盖与 40 秒脉冲间隔的频谱分析（1989年9月）。在第 9 页戛然而止。K. 叮嘱我千万别把附录传上网。">
+                                    Spectral analysis of narrowband UHF carrier override &amp; 40-second pulse intervals (Sept 1989). Stops abruptly at Page 9. K. asked me not to upload the appendix.
+                                </p>
+                            </li>
+                            <li>
+                                <span class="fname">1420_hydrogen_backyard.txt</span>
+                                <span class="tag tag-dead" data-en="ABANDONED" data-zh="已放弃">ABANDONED</span>
+                                <p style="margin:4px 0 0;" data-en="Attempting to detect galactic HI emission using a salvaged C-band TVRO dish and two cascaded preamps. Conclusion: campus sodium lights generate too much RF hash." data-zh="尝试用捡来的 C 波段卫星电视锅和两级级联前放接收银河系中性氢辐射。结论：学校路灯的钠灯镇流器产生的射频杂波太大了。">
+                                    Attempting to detect galactic HI emission using a salvaged C-band TVRO dish and two cascaded preamps. Conclusion: campus sodium lights generate too much RF hash.
+                                </p>
+                            </li>
+                            <li>
+                                <span class="fname">pulsar_cd_timing_check.txt</span>
+                                <span class="tag tag-res" data-en="DONE" data-zh="已完成">DONE</span>
+                                <p style="margin:4px 0 0;" data-en="Measured period stability of Track 04 (Crab Pulsar) on my parents' gold CD using a frequency counter. Accurate to 10^-6 sec — way better than my bench crystal." data-zh="用频率计实测父母送的黄金 CD 第 4 轨（蟹状星云脉冲星）的周期稳定性。精度高达 10^-6 秒——比我工作台上的晶振准多了。">
+                                    Measured period stability of Track 04 (Crab Pulsar) on my parents' gold CD using a frequency counter. Accurate to 10^-6 sec — way better than my bench crystal.
+                                </p>
+                            </li>
+                            <li>
+                                <span class="fname">longwire_ground_losses_1991.txt</span>
+                                <span class="tag tag-res" data-en="DONE" data-zh="已完成">DONE</span>
+                                <p style="margin:4px 0 0;" data-en="Empirical measurements of RF ground impedance using buried copper pipes behind the dorm. Got a B+ in EE-214 for this." data-zh="在宿舍楼后埋铜管实测射频接地阻抗的经验数据。靠这篇在 EE-214 拿了个 B+。">
+                                    Empirical measurements of RF ground impedance using buried copper pipes behind the dorm. Got a B+ in EE-214 for this.
+                                </p>
+                            </li>
+                            <li>
+                                <span class="fname">df_loop_notes_94</span>
+                                <span class="tag tag-lost" data-en="MISSING" data-zh="已遗失">MISSING</span>
+                                <p style="margin:4px 0 0;" data-en="Written in a yellow legal pad. Left it on the night bus from Boston or inside the library microfiche room." data-zh="写在黄色拍纸簿上。大概落在波士顿回来的夜班车上，或者图书馆缩微胶片室里了。">
+                                    Written in a yellow legal pad. Left it on the night bus from Boston or inside the library microfiche room.
+                                </p>
+                            </li>
+                        </ul>
+                    </div>
+                </section>
+            </div>
 
-                        <li>
-                            <span class="fname">antenna_notes_1989.txt</span>
-                            <span class="tag tag-res" data-en="DONE" data-zh="已完成">DONE</span>
-                            <span data-en=" — Practical notes on long wire antennas. Printed three copies. Lost one." data-zh=" —— 长线天线实践笔记。只印了 3 份，丢了一份。"> — Practical notes on long wire antennas. Printed three copies. Lost one.</span>
-                        </li>
+            <!-- ==================== TAB 7: LINKS ==================== -->
+            <div id="page-links" class="tab-page">
+                <section class="box">
+                    <div class="box-title">
+                        <span data-en="LINKS / BOOKMARKS &amp; DEAD NODES" data-zh="无线电资源 / 书签与失效节点">LINKS / BOOKMARKS &amp; DEAD NODES</span>
+                        <span class="path">bookmarks_netscape.htm</span>
+                    </div>
+                    <div class="box-content">
+                        <ul class="linklist">
+                            <li>
+                                <a href="http://www.arrl.org" target="_blank" rel="noopener">ARRL Web — American Radio Relay League</a>
+                                <span class="accessed"><br><span data-en="checked 1996/10/29 — band plans &amp; propagation bulletins" data-zh="检查于 1996/10/29 —— 频段规划与传播公报">checked 1996/10/29 — band plans &amp; propagation bulletins</span></span>
+                            </li>
+                            <li>
+                                <a href="http://www.naic.edu" target="_blank" rel="noopener">NAIC / Arecibo Observatory (Cornell Dept. of Astronomy)</a>
+                                <span class="accessed"><br><span data-en="checked 1996/11/02 — Dad's old workplace server. Slow over 28.8k modem." data-zh="检查于 1996/11/02 —— 老爸以前工作机构的服务器，28.8k 猫拨号打开有点慢。">checked 1996/11/02 — Dad's old workplace server. Slow over 28.8k modem.</span></span>
+                            </li>
+                            <li>
+                                <a onclick="switchTab('log')">SETI League — Amateur 1420 MHz Hydrogen Line Feed</a>
+                                <span class="accessed"><br><span data-en="checked 1996/09/14 — good math for backyard dish builders" data-zh="检查于 1996/09/14 —— 适合后院自制抛物面天线的计算公式">checked 1996/09/14 — good math for backyard dish builders</span></span>
+                            </li>
+                            <li>
+                                <a onclick="switchTab('log')">Numbers &amp; Oddities Shortwave Frequency List (FTP Mirror)</a>
+                                <span class="accessed"><br><span data-en="checked 1996/08/21 — useful when logging weird utility stations" data-zh="检查于 1996/08/21 —— 记录奇怪加密电台时很管用">checked 1996/08/21 — useful when logging weird utility stations</span></span>
+                            </li>
+                            <li class="dead">
+                                <a>PA-UHF-RELAY-89 / Scranton &amp; Wilkes-Barre Repeater Group</a>
+                                <span class="accessed"><br><span data-en="[404 NOT FOUND] domain expired sometime after 1991" data-zh="[404 未找到] 域名在 1991 年之后就过期了">[404 NOT FOUND] domain expired sometime after 1991</span></span>
+                            </li>
+                            <li class="dead">
+                                <a>alt.radio.pirate / Usenet Archive Mirror</a>
+                                <span class="accessed"><br><span data-en="[CONNECTION REFUSED] campus news server blocked this group" data-zh="[连接被拒绝] 校园新闻组服务器屏蔽了这个板块">[CONNECTION REFUSED] campus news server blocked this group</span></span>
+                            </li>
+                        </ul>
 
-                        <li>
-                            <span class="fname">1420_attempt.txt</span>
-                            <span class="tag tag-dead" data-en="ABANDONED" data-zh="已放弃">ABANDONED</span>
-                            <span data-en=" — Trying to receive 1420 MHz with television parts. Two pages. The conclusion is: no." data-zh=" —— 用电视零件接收 1420 MHz 的尝试。两页。结论是：不行。"> — Trying to receive 1420 MHz with television parts. Two pages. The conclusion is: no.</span>
-                        </li>
-
-                        <li>
-                            <span class="fname">noise_floor.txt</span>
-                            <span class="tag tag-run" data-en="ONGOING" data-zh="进行中">ONGOING</span>
-                            <span data-en=" — Local noise floor of this garage. One new line of data each month." data-zh=" —— 车库的本地噪声底。每月加一行数据。"> — Local noise floor of this garage. One new line of data each month.</span>
-                        </li>
-
-                        <li>
-                            <span class="fname">paper_1997_lost</span>
-                            <span class="tag tag-lost" data-en="LOST" data-zh="丢失">LOST</span>
-                            <span data-en=" — Notes on locating interference sources. Written in a yellow notepad. Notepad went missing while moving boxes." data-zh=" —— 关于干扰源定位的笔记。写在黄色便签本上。搬箱子的时候弄丢了。"> — Notes on locating interference sources. Written in a yellow notepad. Notepad went missing while moving boxes.</span>
-                        </li>
-
-                    </ul>
-
-                    <p class="handnote" data-en="v3 of the 488 paper is the only copy. If you borrow it, bring it back. I mean it this time."
-                       data-zh="488 那篇的 v3 是唯一一份。借走请还。这次我是认真的。">v3 of the 488 paper is the only copy. If you borrow it, bring it back. I mean it this time.</p>
-
-                </div>
-            </section>
-
-
-            <!-- ===== LINKS ===== -->
-
-            <section class="box" id="links">
-                <div class="box-title" data-en="LINKS / OTHER PLACES ON THE WIRE" data-zh="资源链接 / 网线上的其他地方">LINKS / OTHER PLACES ON THE WIRE</div>
-
-                <div class="box-content">
-
-                    <ul class="linklist">
-
-                        <li>
-                            <a href="http://www.arrl.org" target="_blank" rel="noopener">ARRL — <span data-en="the amateur radio league" data-zh="业余无线电联盟">the amateur radio league</span></a>
-                            <span class="accessed"><br><span data-en="last visited 1998/10/30" data-zh="最后访问 1998/10/30">last visited 1998/10/30</span></span>
-                        </li>
-
-                        <li>
-                            <a href="#links">SWL <span data-en="beginners guide (somebody's homepage)" data-zh="入门指南（某人的主页）">beginners guide (somebody's homepage)</span></a>
-                            <span class="accessed"><br><span data-en="last visited 1998/09/12" data-zh="最后访问 1998/09/12">last visited 1998/09/12</span></span>
-                        </li>
-
-                        <li>
-                            <a href="#links">Antenna <span data-en="calculator, text version" data-zh="计算器，文本版">calculator, text version</span></a>
-                            <span class="accessed"><br><span data-en="very useful. keep it." data-zh="很好用。留着。">very useful. keep it.</span></span>
-                        </li>
-
-                        <li>
-                            <a href="#links">K9XXX <span data-en="QSL collection" data-zh="的 QSL 收藏">QSL collection</span></a>
-                            <span class="accessed"><br><span data-en="just looking at other people's cards" data-zh="就是看看别人的卡片">just looking at other people's cards</span></span>
-                        </li>
-
-                        <li>
-                            <a href="#links">WEEKEND BBS</a>
-                            <span class="accessed"><br><span data-en="local board. online weekend evenings only." data-zh="本地 BBS。只有周末晚上在线。">local board. online weekend evenings only.</span></span>
-                        </li>
-
-                        <li>
-                            <a href="#links"><span data-en="Frequency database (incomplete)" data-zh="频率数据库（不完整）">Frequency database (incomplete)</span></a>
-                            <span class="accessed"><br><span data-en="last visited 1997 — forgot the exact date" data-zh="最后访问 1997 年 —— 具体日期忘了">last visited 1997 — forgot the exact date</span></span>
-                        </li>
-
-                        <li class="dead">
-                            <a href="#links"><span data-en="A German hobbyist's homepage" data-zh="某德国爱好者的主页">A German hobbyist's homepage</span></a>
-                            <span class="accessed"><br><span data-en="[seems dead] no update since 1997" data-zh="[好像挂了] 1997 年以后没更新">[seems dead] no update since 1997</span></span>
-                        </li>
-
-                        <li class="dead">
-                            <a href="#links"><span data-en="A mailing list about 1420 MHz" data-zh="一个关于 1420 MHz 的邮件列表">A mailing list about 1420 MHz</span></a>
-                            <span class="accessed"><br><span data-en="[gone] address bounces" data-zh="[已失效] 地址退信">[gone] address bounces</span></span>
-                        </li>
-
-                    </ul>
-
-                    <p class="handnote" data-en="If a link is dead, it is dead. I am not fixing them, I am behind on the antennas."
-                       data-zh="链接挂了就是挂了。我不修链接，天线那边还欠着呢。">If a link is dead, it is dead. I am not fixing them, I am behind on the antennas.</p>
-
-                </div>
-            </section>
+                        <p class="handnote" data-en="If a link gives 404, do not e-mail me. Half the web disappears every semester." data-zh="如果链接点开是 404，别给我发邮件。每个学期都有一半的网页消失。">
+                            If a link gives 404, do not e-mail me. Half the web disappears every semester.
+                        </p>
+                    </div>
+                </section>
+            </div>
 
         </main>
 
-
-        <!-- SIDEBAR -->
-
+        <!-- SIDEBAR (PERSISTENT ACROSS ALL TABS) -->
         <aside class="sidebar">
 
             <section class="box">
-                <div class="box-title" data-en="SYSTEM STATUS" data-zh="系统状态">SYSTEM STATUS</div>
-
+                <div class="box-title" data-en="LAB STATUS" data-zh="实验室状态">LAB STATUS</div>
                 <div class="box-content">
-                    <p class="status">● <span data-en="SYSTEM ONLINE" data-zh="系统在线">SYSTEM ONLINE</span></p>
+                    <p class="status">● <span data-en="RECEIVER ONLINE" data-zh="接收机在线守听">RECEIVER ONLINE</span></p>
                     <hr>
-                    <p><span data-en="Server:" data-zh="服务器：">Server:</span> <span data-en="the 486 in the garage" data-zh="车库里的那台 486">the 486 in the garage</span></p>
-                    <p><span data-en="Connection:" data-zh="连接：">Connection:</span> <span data-en="56k modem" data-zh="56k 调制解调器">56k modem</span></p>
-                    <p><span data-en="Version:" data-zh="版本：">Version:</span> 1.3</p>
-                    <hr>
-                    <p data-en="If this page loads, the cable is still plugged in." data-zh="如果这一页能打开，说明线还插着。">If this page loads, the cable is still plugged in.</p>
+                    <p><b data-en="Host:" data-zh="主机：">Host:</b> 486DX2-66 (Linux 1.2)</p>
+                    <p><b data-en="Link:" data-zh="连线：">Link:</b> Miskatonic Dorm Ethernet</p>
+                    <p><b data-en="Tuned:" data-zh="当前频点：">Tuned:</b> 14.230 MHz USB</p>
+                    <p><b data-en="Tape:" data-zh="磁带机：">Tape:</b> <span data-en="PAUSED (C-60)" data-zh="暂停待机 (C-60)">PAUSED (C-60)</span></p>
                 </div>
             </section>
-
 
             <section class="box">
-                <div class="box-title" data-en="SITE NAVIGATION" data-zh="站内导航">SITE NAVIGATION</div>
-
+                <div class="box-title" data-en="QUICK JUMP" data-zh="快速跳转">QUICK JUMP</div>
                 <div class="box-content">
-                    <p><a href="#about">» <span data-en="About Lemul" data-zh="关于莱缪尔">About Lemul</span></a></p>
-                    <p><a href="#rig">» <span data-en="Radio Equipment" data-zh="无线电设备">Radio Equipment</span></a></p>
-                    <p><a href="#log">» <span data-en="Frequency Log" data-zh="频率记录">Frequency Log</span></a></p>
-                    <p><a href="#unresolved">» <span data-en="Unresolved" data-zh="未解决记录">Unresolved</span></a></p>
-                    <p><a href="#experiments">» <span data-en="Experiments" data-zh="信号实验">Experiments</span></a></p>
-                    <p><a href="#qsl">» <span data-en="QSL Cards" data-zh="通联卡片">QSL Cards</span></a></p>
-                    <p><a href="#papers">» <span data-en="Papers" data-zh="研究论文">Papers</span></a></p>
-                    <p><a href="#links">» <span data-en="Links" data-zh="资源链接">Links</span></a></p>
+                    <p><a onclick="switchTab('home')">» <span data-en="About Lemul" data-zh="关于莱缪尔">About Lemul</span></a></p>
+                    <p><a onclick="switchTab('rig')">» <span data-en="Equipment List" data-zh="设备清单">Equipment List</span></a></p>
+                    <p><a onclick="switchTab('log')">» <span data-en="Frequency Log" data-zh="频率接收记录">Frequency Log</span></a></p>
+                    <p><a onclick="switchTab('log'); setTimeout(()=>document.getElementById('unresolved-box').scrollIntoView(),50)">» <span data-en="UNRESOLVED Archive" data-zh="UNRESOLVED 分类">UNRESOLVED Archive</span></a></p>
+                    <p><a onclick="switchTab('experiments')">» <span data-en="Experiments" data-zh="信号实验">Experiments</span></a></p>
+                    <p><a onclick="switchTab('qsl')">» <span data-en="QSL Shoebox" data-zh="QSL 卡片鞋盒">QSL Shoebox</span></a></p>
+                    <p><a onclick="switchTab('papers')">» <span data-en="Draft Papers" data-zh="未完成论文">Draft Papers</span></a></p>
+                    <p><a onclick="switchTab('links')">» <span data-en="Web Links" data-zh="无线电资源">Web Links</span></a></p>
                 </div>
             </section>
-
 
             <section class="box">
-                <div class="box-title" data-en="LAB NOTICE" data-zh="实验室公告">LAB NOTICE</div>
-
+                <div class="box-title" data-en="BENCH MEMO" data-zh="工作台便条">BENCH MEMO</div>
                 <div class="box-content">
-                    <p data-en="Antenna No. 3 is still broken. Do not ask about antenna No. 3."
-                       data-zh="3 号天线还断着。别问 3 号天线的事。">Antenna No. 3 is still broken. Do not ask about antenna No. 3.</p>
-
-                    <p data-en="Static knocked a knob off the receiver. Found the knob. The cat is fine."
-                       data-zh="Static 把接收机的旋钮碰掉了。旋钮找到了。猫没事。">Static knocked a knob off the receiver. Found the knob. The cat is fine.</p>
-
-                    <span class="badge">SWL</span>
-                    <span class="badge">HOMEBREW</span>
-                    <span class="badge">EST. 1987</span>
+                    <p data-en="1. Do NOT lend the Drake R-4B to anyone in the dorm." data-zh="1. 绝对不要把 Drake R-4B 借给宿舍楼里的任何人。">1. Do NOT lend the Drake R-4B to anyone in the dorm.</p>
+                    <p data-en="2. Pulsar Gold CD is in the top drawer (anti-static sleeve)." data-zh="2. 脉冲星黄金 CD 放在最上层抽屉（防静电袋里）。">2. Pulsar Gold CD is in the top drawer (anti-static sleeve).</p>
+                    <p data-en="3. 1989 PA tape stays off the network." data-zh="3. 1989 宾州那盘磁带严禁上传网络。">3. 1989 PA tape stays off the network.</p>
+                    <span class="badge">MISKATONIC '90</span>
+                    <span class="badge">N7LMR</span>
+                    <span class="badge">1420 MHz</span>
                 </div>
             </section>
-
 
             <section class="box">
                 <div class="box-title" data-en="VISITOR COUNTER" data-zh="访客计数器">VISITOR COUNTER</div>
-
-                <div class="box-content" style="text-align:center">
-                    <div class="counter">003147</div>
-                    <p data-en="You are visitor No." data-zh="您是第几位访客">You are visitor No.</p>
+                <div class="box-content" style="text-align:center;">
+                    <div class="counter">001989</div>
+                    <p style="margin:6px 0 0; font-size:11px;" data-en="Signals / Visitors logged" data-zh="已记录的信号 / 访客数">Signals / Visitors logged</p>
                 </div>
             </section>
 
-
             <section class="box">
-                <div class="box-title" data-en="WEBMASTER'S NOTE" data-zh="站长的话">WEBMASTER'S NOTE</div>
-
+                <div class="box-title" data-en="WEBMASTER'S NOTE" data-zh="站长备注">WEBMASTER'S NOTE</div>
                 <div class="box-content">
-                    <p data-en="Best viewed with Netscape Navigator 3.0" data-zh="最佳浏览环境 Netscape Navigator 3.0">Best viewed with Netscape Navigator 3.0</p>
-
-                    <p data-en="Optimized for 800 × 600 resolution." data-zh="针对 800 × 600 分辨率优化。">Optimized for 800 × 600 resolution.</p>
-
-                    <p data-en="Last Updated: December 08, 1998 (changed by hand)" data-zh="最后更新：1998 年 12 月 08 日（手动改的）">Last Updated: December 08, 1998 (changed by hand)</p>
-
-                    <hr>
-
-                    <p data-en="Typos are mine. — L.R." data-zh="错别字是我的。—— L.R.">Typos are mine. — L.R.</p>
+                    <p data-en="Hand-coded in vi &amp; Notepad." data-zh="用 vi 和记事本手敲 HTML。">Hand-coded in vi &amp; Notepad.</p>
+                    <p data-en="Best viewed on Netscape Navigator 3.0 (800×600)." data-zh="推荐使用 Netscape Navigator 3.0 (800×600) 浏览。">Best viewed on Netscape Navigator 3.0 (800×600).</p>
+                    <p data-en="Last manual edit: 1996/11/09" data-zh="最后手动修改：1996/11/09">Last manual edit: 1996/11/09</p>
                 </div>
             </section>
 
@@ -1092,33 +1163,65 @@ hr {
 
     </div>
 
-
     <!-- FOOTER -->
-
     <footer class="footer">
-
-        <p>THE ELECTRONICS CORNER © 1987–1998</p>
-
-        <p data-en="ALL RIGHTS RESERVED. (PROBABLY.)" data-zh="保留所有权利。（大概吧。）">ALL RIGHTS RESERVED. (PROBABLY.)</p>
-
-        <p data-en="Made with HTML and enthusiasm." data-zh="用 HTML 和热情做的。">Made with HTML and enthusiasm.</p>
-
-        <p>
-            <a href="#top" data-en="[ BACK TO TOP ]" data-zh="[ 回到顶部 ]">[ BACK TO TOP ]</a>
-        </p>
-
+        <p>THE ELECTRONICS CORNER — PRIVATE LAB OF LEMUL RAMON (N7LMR) © 1987–1996</p>
+        <p data-en="Miskatonic University · Dept. of Electrical Engineering · 73 &amp; Clear Skies" data-zh="密斯卡托尼克大学 · 电气工程系 · 73 致意 &amp; 晴空守听">Miskatonic University · Dept. of Electrical Engineering · 73 &amp; Clear Skies</p>
+        <p><a href="#top" data-en="[ BACK TO TOP ]" data-zh="[ 返回顶部 ]">[ BACK TO TOP ]</a></p>
     </footer>
 
 </div>
 
-
 <script>
-(function () {
-    var KEY = 'tec-lang';
+// 1. TAB NAVIGATION LOGIC
+function switchTab(tabName) {
+    // Hide all pages
+    var pages = document.querySelectorAll('.tab-page');
+    for (var i = 0; i < pages.length; i++) {
+        pages[i].classList.remove('active-page');
+    }
+    // Show target page
+    var target = document.getElementById('page-' + tabName);
+    if (target) {
+        target.classList.add('active-page');
+    }
+    // Update nav highlight
+    var navLinks = document.querySelectorAll('#main-nav a[data-tab]');
+    for (var j = 0; j < navLinks.length; j++) {
+        if (navLinks[j].getAttribute('data-tab') === tabName) {
+            navLinks[j].classList.add('active-tab');
+        } else {
+            navLinks[j].classList.remove('active-tab');
+        }
+    }
+    window.scrollTo(0, 0);
+}
+
+// 2. FREQUENCY LOG FILTER LOGIC
+function filterLogs(category, btnEl) {
+    var btns = document.querySelectorAll('.filter-btn');
+    for (var i = 0; i < btns.length; i++) {
+        btns[i].classList.remove('active');
+    }
+    if (btnEl) btnEl.classList.add('active');
+
+    var entries = document.querySelectorAll('#page-log .log-entry');
+    for (var j = 0; j < entries.length; j++) {
+        var cat = entries[j].getAttribute('data-cat');
+        if (category === 'ALL' || cat === category) {
+            entries[j].style.display = 'block';
+        } else {
+            entries[j].style.display = 'none';
+        }
+    }
+}
+
+// 3. BILINGUAL SWITCHER (EN / ZH)
+(function() {
+    var STORAGE_KEY = 'lramon-lab-lang';
 
     function applyLang(lang) {
-        if (lang !== 'zh' && lang !== 'en') { lang = 'en'; }
-
+        if (lang !== 'zh' && lang !== 'en') lang = 'en';
         document.documentElement.lang = (lang === 'zh') ? 'zh-CN' : 'en';
 
         var nodes = document.querySelectorAll('[data-en]');
@@ -1129,29 +1232,33 @@ hr {
             }
         }
 
-        var btns = document.querySelectorAll('.lang-switch button');
-        for (var j = 0; j < btns.length; j++) {
-            if (btns[j].getAttribute('data-lang') === lang) {
-                btns[j].className = 'active';
+        var langBtns = document.querySelectorAll('.lang-switch button');
+        for (var j = 0; j < langBtns.length; j++) {
+            if (langBtns[j].getAttribute('data-lang') === lang) {
+                langBtns[j].classList.add('active');
             } else {
-                btns[j].className = '';
+                langBtns[j].classList.remove('active');
             }
         }
 
-        try { localStorage.setItem(KEY, lang); } catch (e) {}
+        try {
+            localStorage.setItem(STORAGE_KEY, lang);
+        } catch (e) {}
     }
 
-    var saved = 'en';
-    try { saved = localStorage.getItem(KEY) || 'en'; } catch (e) {}
+    var savedLang = 'en';
+    try {
+        savedLang = localStorage.getItem(STORAGE_KEY) || 'en';
+    } catch (e) {}
 
-    var buttons = document.querySelectorAll('.lang-switch button');
-    for (var k = 0; k < buttons.length; k++) {
-        buttons[k].addEventListener('click', function () {
+    var langButtons = document.querySelectorAll('.lang-switch button');
+    for (var k = 0; k < langButtons.length; k++) {
+        langButtons[k].addEventListener('click', function() {
             applyLang(this.getAttribute('data-lang'));
         });
     }
 
-    applyLang(saved);
+    applyLang(savedLang);
 })();
 </script>
 
