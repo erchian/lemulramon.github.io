@@ -1,15 +1,13 @@
-```html
+HELLO THE WORD
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-<title>The Electronics Corner - Radio & Electronics Forum</title>
+<title>The Electronics Corner - Amateur Radio &amp; Homebrew Forum (Est. 1996)</title>
 
 <style>
-/* ===== BASIC SETTINGS ===== */
-
+/* ===== 1996 RETRO RESET & TILED BACKGROUND ===== */
 * {
     box-sizing: border-box;
 }
@@ -17,16 +15,23 @@
 body {
     margin: 0;
     padding: 0;
-    background-color: #d5d5d5;
-    color: #222;
-    font-family: "Courier New", monospace;
+    background-color: #1f2b38;
+    /* 90年代经典网格点阵背景 */
+    background-image: 
+        radial-gradient(#2d3e50 1px, transparent 1px),
+        radial-gradient(#2d3e50 1px, #1f2b38 1px);
+    background-size: 20px 20px;
+    background-position: 0 0, 10px 10px;
+    color: #111111;
+    font-family: "Courier New", Courier, monospace;
     font-size: 13px;
-    line-height: 1.5;
+    line-height: 1.45;
 }
 
 a {
-    color: #0000cc;
+    color: #0000ee;
     text-decoration: underline;
+    cursor: pointer;
 }
 
 a:visited {
@@ -34,67 +39,128 @@ a:visited {
 }
 
 a:hover {
-    color: #cc0000;
+    color: #ff0000;
+    background-color: #ffffcc;
 }
 
-/* ===== MAIN CONTAINER ===== */
-
+/* ===== MAIN CONTAINER (800x600 ERA) ===== */
 .container {
-    width: 96%;
-    max-width: 1600px;
-    margin: 16px auto;
-    background: #f4f4f4;
-    border: 2px solid #777;
-    box-shadow: 4px 4px 0 #999;
+    width: 860px;
+    max-width: 96%;
+    margin: 18px auto;
+    background: #c0c0c0; /* Win95 经典系统灰 */
+    border: 3px outset #ffffff;
+    padding: 4px;
 }
 
-/* ===== HEADER ===== */
-
+/* ===== HEADER & ASCII BANNER ===== */
 .header {
-    background: #172f50;
-    color: #fff;
-    padding: 22px 25px;
-    border-bottom: 5px solid #8ba5bd;
+    background: #000080; /* 经典深海军蓝 */
+    background: linear-gradient(90deg, #000080 0%, #104e8b 100%);
+    color: #ffffff;
+    padding: 15px 20px;
+    border: 2px inset #808080;
+    position: relative;
+}
+
+.header-flex {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
 }
 
 .header h1 {
-    font-family: "Courier New", monospace;
-    font-size: 30px;
+    font-size: 28px;
     margin: 0;
     letter-spacing: 2px;
+    text-shadow: 2px 2px 0px #000000;
+    color: #ffff00; /* 复古亮黄标题 */
 }
 
-.header p {
-    color: #c8d8e8;
-    margin: 5px 0 0;
+.header .subtitle {
+    color: #00ff66;
+    margin: 4px 0 0;
     font-size: 12px;
-}
-
-/* ===== NAVIGATION ===== */
-
-.nav {
-    background: #b8c9d9;
-    padding: 8px 15px;
-    border-bottom: 2px solid #777;
     font-weight: bold;
 }
 
+.header .est {
+    color: #d0e0f0;
+    margin: 4px 0 0;
+    font-size: 11px;
+}
+
+.ascii-wave {
+    color: #00ff66;
+    font-size: 10px;
+    line-height: 1.1;
+    margin: 0;
+    text-align: right;
+    user-select: none;
+}
+
+/* ===== TICKER / MARQUEE BAR ===== */
+.ticker-wrap {
+    background: #000000;
+    color: #00ff00;
+    border: 2px inset #808080;
+    padding: 4px 8px;
+    margin-top: 4px;
+    overflow: hidden;
+    white-space: nowrap;
+    font-size: 12px;
+}
+
+.ticker-text {
+    display: inline-block;
+    padding-left: 100%;
+    animation: marquee 24s linear infinite;
+}
+
+.ticker-wrap:hover .ticker-text {
+    animation-play-state: paused;
+}
+
+@keyframes marquee {
+    0%   { transform: translate(0, 0); }
+    100% { transform: translate(-100%, 0); }
+}
+
+/* ===== NAVIGATION BAR ===== */
+.nav {
+    background: #c0c0c0;
+    padding: 6px 8px;
+    margin-top: 4px;
+    border: 2px outset #ffffff;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
 .nav a {
-    margin-right: 22px;
-    color: #102c50;
+    background: #c0c0c0;
+    border: 2px outset #ffffff;
+    padding: 3px 10px;
+    color: #000000;
     text-decoration: none;
+    font-weight: bold;
+    font-size: 12px;
 }
 
 .nav a:hover {
-    text-decoration: underline;
+    background: #d4d4d4;
+    color: #000080;
 }
 
-/* ===== CONTENT LAYOUT ===== */
+.nav a:active {
+    border-style: inset;
+}
 
+/* ===== MAIN LAYOUT ===== */
 .main {
     display: flex;
-    gap: 15px;
-    padding: 15px;
+    gap: 10px;
+    padding: 8px 4px;
 }
 
 .content {
@@ -107,128 +173,262 @@ a:hover {
     flex-shrink: 0;
 }
 
-/* ===== SECTION BOXES ===== */
-
+/* ===== WIN95 WINDOW BOXES ===== */
 .box {
-    border: 1px solid #888;
-    margin-bottom: 15px;
-    background: #fff;
+    border: 2px outset #ffffff;
+    margin-bottom: 12px;
+    background: #f8f8f8;
 }
 
 .box-title {
-    background: #d0dce8;
-    color: #172f50;
+    background: #000080;
+    color: #ffffff;
     font-weight: bold;
-    padding: 6px 10px;
-    border-bottom: 1px solid #888;
+    padding: 4px 8px;
+    font-size: 12px;
+    letter-spacing: 0.5px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.box-title span.win-btns {
+    background: #c0c0c0;
+    color: #000;
+    padding: 0 4px;
+    font-size: 10px;
+    border: 1px outset #fff;
 }
 
 .box-content {
-    padding: 12px;
+    padding: 10px;
+    border: 1px inset #808080;
 }
 
 h2 {
-    font-size: 16px;
-    color: #172f50;
-    margin-top: 5px;
+    font-size: 15px;
+    color: #000080;
+    margin: 0 0 8px 0;
+    border-bottom: 1px solid #808080;
+    padding-bottom: 3px;
+}
+
+/* ===== RETRO TAGS & BLINK ===== */
+@keyframes blinker {
+    50% { opacity: 0; }
+}
+
+.tag-new {
+    background: #ff0000;
+    color: #ffff00;
+    font-size: 10px;
+    font-weight: bold;
+    padding: 1px 4px;
+    animation: blinker 1.2s step-start infinite;
+}
+
+.tag-hot {
+    background: #ff6600;
+    color: #ffffff;
+    font-size: 10px;
+    font-weight: bold;
+    padding: 1px 4px;
 }
 
 /* ===== FORUM TABLE ===== */
-
 .forum-table {
     width: 100%;
     border-collapse: collapse;
     font-size: 12px;
+    background: #ffffff;
 }
 
 .forum-table th {
-    background: #e0e0e0;
+    background: #c0c0c0;
+    border: 2px outset #ffffff;
     text-align: left;
-    padding: 7px;
-    border: 1px solid #aaa;
+    padding: 5px 6px;
+    color: #000;
 }
 
 .forum-table td {
-    padding: 9px 7px;
-    border: 1px solid #ccc;
+    padding: 7px 6px;
+    border: 1px solid #999999;
 }
 
 .forum-table tr:nth-child(even) {
-    background: #f3f5f7;
+    background: #eef3f8;
 }
 
 .forum-table tr:hover {
-    background: #e8eef5;
+    background: #ffffd0;
 }
 
-/* ===== SIDEBAR ===== */
+/* ===== THREAD VIEWER (INTERACTIVE BBS POSTS) ===== */
+#thread-view {
+    display: none;
+    background: #ffffff;
+    border: 2px inset #808080;
+    padding: 10px;
+    margin-top: 8px;
+}
 
-.status {
-    color: #16802b;
+.post-item {
+    border: 1px solid #808080;
+    margin-bottom: 10px;
+    background: #f4f6f9;
+}
+
+.post-header {
+    background: #d0dce8;
+    padding: 4px 8px;
+    border-bottom: 1px solid #808080;
+    font-size: 11px;
+    display: flex;
+    justify-content: space-between;
+}
+
+.post-body {
+    padding: 8px 10px;
+    white-space: pre-wrap;
+}
+
+.post-sig {
+    margin-top: 8px;
+    padding-top: 6px;
+    border-top: 1px dashed #888;
+    color: #555;
+    font-size: 11px;
+}
+
+/* ===== SCHEMATIC ASCII BOX ===== */
+.ascii-schematic {
+    background: #001a00;
+    color: #33ff33;
+    padding: 10px;
+    border: 2px inset #808080;
+    font-size: 11px;
+    line-height: 1.2;
+    overflow-x: auto;
+}
+
+/* ===== SIDEBAR WIDGETS ===== */
+.status-online {
+    color: #008000;
     font-weight: bold;
+}
+
+.band-table {
+    width: 100%;
+    font-size: 11px;
+    border-collapse: collapse;
+}
+
+.band-table td {
+    padding: 2px 4px;
+    border-bottom: 1px dotted #aaa;
 }
 
 .counter {
     display: inline-block;
-    background: #111;
-    color: #00ff66;
-    padding: 4px 8px;
-    font-family: monospace;
+    background: #000000;
+    color: #00ff00;
+    padding: 4px 10px;
+    font-family: "Courier New", monospace;
+    font-size: 16px;
+    font-weight: bold;
     letter-spacing: 3px;
-    border: 2px inset #999;
+    border: 3px inset #808080;
 }
 
-.badge {
-    display: inline-block;
-    background: #172f50;
-    color: white;
-    padding: 3px 6px;
-    font-size: 10px;
-    margin: 3px 0;
+/* ===== 88x31 RETRO WEB BUTTONS ===== */
+.btn-grid {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 5px;
+    margin-top: 6px;
 }
 
-/* ===== FOOTER ===== */
+.retro-88x31 {
+    width: 88px;
+    height: 31px;
+    border: 2px outset #ffffff;
+    font-size: 9px;
+    font-weight: bold;
+    line-height: 1.1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.btn-netscape { background: #003366; color: #ffffff !important; }
+.btn-notepad  { background: #ffffcc; color: #000000 !important; }
+.btn-ham      { background: #800000; color: #ffff00 !important; }
+.btn-800      { background: #006633; color: #ffffff !important; }
+
+/* ===== RETRO BUTTONS & FORMS ===== */
+.retro-btn {
+    background: #c0c0c0;
+    border: 2px outset #ffffff;
+    padding: 3px 10px;
+    font-family: "Courier New", monospace;
+    font-size: 12px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.retro-btn:active {
+    border-style: inset;
+}
+
+.retro-input, .retro-textarea {
+    width: 100%;
+    border: 2px inset #808080;
+    background: #ffffff;
+    font-family: "Courier New", monospace;
+    font-size: 12px;
+    padding: 4px;
+    margin-bottom: 6px;
+}
+
+/* ===== WEBRING & FOOTER ===== */
+.webring {
+    background: #e8e8e8;
+    border: 2px ridge #808080;
+    padding: 8px;
+    margin: 8px 4px;
+    text-align: center;
+    font-size: 12px;
+}
 
 .footer {
-    background: #d5d5d5;
-    border-top: 2px solid #888;
+    background: #c0c0c0;
+    border-top: 2px groove #ffffff;
     text-align: center;
-    padding: 15px;
+    padding: 12px;
     font-size: 11px;
-    color: #555;
+    color: #333333;
 }
 
 hr {
     border: none;
-    border-top: 1px dashed #aaa;
-    margin: 12px 0;
+    border-top: 1px dashed #808080;
+    margin: 10px 0;
 }
 
-/* ===== MOBILE ===== */
-
-@media (max-width: 650px) {
-    .main {
-        flex-direction: column;
-    }
-
-    .sidebar {
-        width: 100%;
-    }
-
-    .header h1 {
-        font-size: 23px;
-    }
-
-    .nav a {
-        display: inline-block;
-        margin: 4px 12px 4px 0;
-    }
-
-    .forum-table {
-        font-size: 10px;
-    }
+/* ===== MOBILE ADAPTATION ===== */
+@media (max-width: 680px) {
+    .main { flex-direction: column; }
+    .sidebar { width: 100%; }
+    .header-flex { flex-direction: column; align-items: flex-start; }
+    .ascii-wave { display: none; }
+    .forum-table { font-size: 11px; }
 }
-
 </style>
 </head>
 
@@ -237,268 +437,296 @@ hr {
 <div class="container">
 
     <!-- HEADER -->
-
     <header class="header">
-        <h1>THE ELECTRONICS CORNER</h1>
-        <p>Amateur Radio · Electronics · Communication · Signal Research</p>
-        <p>EST. 1996 &nbsp; | &nbsp; WELCOME, FELLOW ENTHUSIASTS!</p>
+        <div class="header-flex">
+            <div>
+                <h1>THE ELECTRONICS CORNER</h1>
+                <p class="subtitle">Amateur Radio · Homebrew Circuits · SWL · Signal Research</p>
+                <p class="est">EST. OCTOBER 1996 &nbsp;|&nbsp; GRID SQUARE: FN31 &nbsp;|&nbsp; SYSOP: RAMON (KB2RMW)</p>
+            </div>
+            <pre class="ascii-wave">
+      .---.          .-.
+     /     \        /   \      CQ CQ CQ DE
+----/-------\------/-----\---  THE ELECTRONICS
+   /         \    /       \    CORNER BBS
+  '           '--'         '   14.230 MHz USB
+            </pre>
+        </div>
+
+        <!-- SCROLLING BULLETIN -->
+        <div class="ticker-wrap">
+            <div class="ticker-text">
+                *** BULLETIN: ARRL 10-Meter Contest starts next weekend! Check your SWR before transmitting! *** Solar Flux Index (SFI) is at 78 today — 20m band open to Europe until 22:00 UTC *** New 555 Timer schematic uploaded to Projects section! ***
+            </div>
+        </div>
     </header>
 
-
     <!-- NAVIGATION -->
-
     <nav class="nav">
-        <a href="#home">HOME</a>
-        <a href="#forum">FORUM</a>
-        <a href="#radio">RADIO</a>
-        <a href="#projects">PROJECTS</a>
-        <a href="#about">ABOUT</a>
+        <a href="#home" onclick="closeThread()">[ HOME ]</a>
+        <a href="#forum" onclick="closeThread()">[ MESSAGE BOARD ]</a>
+        <a href="#schematics">[ SCHEMATICS ]</a>
+        <a href="#swl-logs">[ SWL LOGBOOK ]</a>
+        <a href="#links">[ HAM LINKS ]</a>
+        <a href="#guestbook">[ GUESTBOOK ]</a>
     </nav>
 
-
     <!-- MAIN CONTENT -->
-
     <div class="main">
 
         <main class="content">
 
             <!-- WELCOME -->
-
             <section class="box" id="home">
-                <div class="box-title">WELCOME TO THE ELECTRONICS CORNER</div>
-
+                <div class="box-title">
+                    <span>WELCOME.TXT - THE ELECTRONICS CORNER</span>
+                    <span class="win-btns">_ □ X</span>
+                </div>
                 <div class="box-content">
-                    <h2>Hello, fellow radio enthusiasts!</h2>
-
+                    <h2>Hello, fellow radio &amp; soldering enthusiasts!</h2>
                     <p>
-                        Welcome to The Electronics Corner, an independent
-                        community for amateur radio operators, electronics
-                        hobbyists and curious minds.
+                        Welcome to <b>The Electronics Corner</b>, an independent corner of the World Wide Web for amateur radio operators (Hams), shortwave listeners (SWLs), and late-night workbench tinkerers.
                     </p>
-
                     <p>
-                        Here we share technical knowledge, discuss radio
-                        communication, exchange ideas and explore the
-                        fascinating world of electronic signals.
+                        Grab your soldering iron, warm up your vacuum tubes, and browse our message board. Whether you are hunting DX on 40 meters or building a crystal radio from RadioShack parts, you are among friends here.
                     </p>
-
-                    <p>
-                        Whether you are an experienced operator or just
-                        getting started, there is always something new
-                        to discover.
-                    </p>
-
                     <hr>
-
-                    <b>73 de WELCOME!</b>
-                    <p>Keep listening. Keep experimenting.</p>
+                    <b>73 &amp; Good DX de Ramon!</b> — <i>"When in doubt, check your ground connection."</i>
                 </div>
             </section>
 
-
-            <!-- FORUM -->
-
+            <!-- FORUM / MESSAGE BOARD -->
             <section class="box" id="forum">
-                <div class="box-title">MESSAGE BOARD / LATEST DISCUSSIONS</div>
-
+                <div class="box-title">
+                    <span>BBS MESSAGE BOARD / LATEST DISCUSSIONS</span>
+                    <span class="win-btns">_ □ X</span>
+                </div>
                 <div class="box-content">
+                    <p style="margin-top:0; font-size:11px; color:#444;">
+                        Click any thread subject below to read messages and post a reply:
+                    </p>
 
-                    <table class="forum-table">
+                    <table class="forum-table" id="forum-list">
                         <tr>
                             <th>SUBJECT</th>
                             <th>AUTHOR</th>
                             <th>REPLIES</th>
                             <th>LAST POST</th>
                         </tr>
-
                         <tr>
-                            <td><a href="#radio">Understanding Shortwave Radio</a></td>
-                            <td>W3RADIO</td>
-                            <td>12</td>
-                            <td>12/08/1996</td>
-                        </tr>
-
-                        <tr>
-                            <td><a href="#projects">Building Your First Receiver</a></td>
-                            <td>Mike_T</td>
-                            <td>08</td>
-                            <td>12/06/1996</td>
-                        </tr>
-
-                        <tr>
-                            <td><a href="#radio">Mysterious Signals on the Air</a></td>
+                            <td>
+                                <span class="tag-hot">HOT</span>
+                                <a onclick="openThread(0)">Mysterious "Numbers Station" on 6840 kHz USB?</a>
+                            </td>
                             <td>SignalHunter</td>
-                            <td>23</td>
-                            <td>12/04/1996</td>
+                            <td id="rep-0">3</td>
+                            <td>12/08/96</td>
                         </tr>
-
                         <tr>
-                            <td><a href="#projects">Antenna Design & Experiments</a></td>
-                            <td>OldTimer</td>
-                            <td>05</td>
-                            <td>12/01/1996</td>
+                            <td>
+                                <span class="tag-new">NEW!</span>
+                                <a onclick="openThread(1)">Best 555 Timer CW Sidetone Oscillator circuit?</a>
+                            </td>
+                            <td>W3RADIO</td>
+                            <td id="rep-1">2</td>
+                            <td>12/08/96</td>
                         </tr>
-
+                        <tr>
+                            <td>
+                                <a onclick="openThread(2)">RadioShack Archer catalog vs. mail-order surplus</a>
+                            </td>
+                            <td>Mike_T</td>
+                            <td id="rep-2">2</td>
+                            <td>12/06/96</td>
+                        </tr>
+                        <tr>
+                            <td>
+                                <a onclick="openThread(3)">40m Dipole tuning issues in a small suburban yard</a>
+                            </td>
+                            <td>OldTimer_K1</td>
+                            <td id="rep-3">2</td>
+                            <td>12/04/96</td>
+                        </tr>
                     </table>
 
-                    <p>
-                        <a href="#forum">[ VIEW ALL DISCUSSIONS ]</a>
-                    </p>
+                    <!-- INTERACTIVE THREAD VIEWER -->
+                    <div id="thread-view">
+                        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+                            <strong id="thread-title" style="color:#000080; font-size:14px;"></strong>
+                            <button class="retro-btn" onclick="closeThread()">« Back to Topics</button>
+                        </div>
+                        <div id="thread-posts"></div>
+
+                        <hr>
+                        <b>POST A REPLY TO THIS THREAD:</b>
+                        <div style="margin-top:6px;">
+                            <input type="text" id="reply-author" class="retro-input" placeholder="Your Callsign or Handle (e.g. N2XYZ / Guest)">
+                            <textarea id="reply-text" class="retro-textarea" rows="3" placeholder="Type your message here..."></textarea>
+                            <button class="retro-btn" onclick="submitReply()">[ SUBMIT POST ]</button>
+                        </div>
+                    </div>
 
                 </div>
             </section>
 
-
-            <!-- RADIO -->
-
-            <section class="box" id="radio">
-                <div class="box-title">RADIO & COMMUNICATION</div>
-
+            <!-- ASCII SCHEMATICS SECTION -->
+            <section class="box" id="schematics">
+                <div class="box-title">
+                    <span>HOMEBREW CORNER: SIMPLE CRYSTAL RADIO RECEIVER</span>
+                    <span class="win-btns">_ □ X</span>
+                </div>
                 <div class="box-content">
-
-                    <h2>Explore the Airwaves</h2>
-
-                    <p>
-                        Radio is more than just communication.
-                        It is a way to reach beyond familiar boundaries
-                        and listen to signals from distant places.
+                    <p style="margin-top:0;">
+                        No batteries required! Wind 80 turns of 24 AWG magnet wire on a toilet paper roll for L1:
                     </p>
-
-                    <ul>
-                        <li>Amateur Radio</li>
-                        <li>Shortwave Listening (SWL)</li>
-                        <li>Signal Transmission</li>
-                        <li>Frequency & Modulation</li>
-                        <li>Radio Equipment</li>
-                    </ul>
-
+                    <pre class="ascii-schematic">
+   ANTENNA (50ft Copper Wire)
+      |
+      +-------+-------+
+      |       |       |
+     === C1   )       +----|>|----+--------+------o  HIGH-Z
+    365pF     ) L1        1N34A   |        |         CRYSTAL
+    (Var)     ) 80T       Diode  === C2   [ ] 2kΩ    EARPHONE
+      |       )                  .001uF   [ ] Res
+      |       |                   |        |
+      +-------+-------------------+--------+------o  EARTH GROUND
+                                                     (Cold Water Pipe)
+                    </pre>
+                    <p style="margin-bottom:0; font-size:11px;">
+                        * Tip: Use a germanium diode (1N34A) instead of silicon (1N4148) for lower forward voltage drop (~0.3V)!
+                    </p>
                 </div>
             </section>
 
-
-            <!-- PROJECTS -->
-
-            <section class="box" id="projects">
-                <div class="box-title">TECHNICAL PROJECTS & EXPERIMENTS</div>
-
+            <!-- SWL LOGBOOK -->
+            <section class="box" id="swl-logs">
+                <div class="box-title">
+                    <span>RECENT SHORTWAVE LISTENING (SWL) LOGS - DEC 1996</span>
+                    <span class="win-btns">_ □ X</span>
+                </div>
                 <div class="box-content">
-
-                    <p>
-                        A collection of experiments, technical notes
-                        and personal projects.
-                    </p>
-
-                    <ul>
-                        <li>Radio Receiver Construction</li>
-                        <li>Electronic Circuit Design</li>
-                        <li>Antenna Experiments</li>
-                        <li>Signal Detection & Analysis</li>
-                    </ul>
-
+                    <table class="forum-table">
+                        <tr>
+                            <th>UTC</th>
+                            <th>FREQ</th>
+                            <th>STATION / SIGNAL</th>
+                            <th>SINPO</th>
+                        </tr>
+                        <tr>
+                            <td>02:15</td>
+                            <td>5975 kHz</td>
+                            <td>BBC World Service (via Antigua Relay)</td>
+                            <td>45444</td>
+                        </tr>
+                        <tr>
+                            <td>03:40</td>
+                            <td>9420 kHz</td>
+                            <td>Voice of Greece (Athens) - Bouzouki music</td>
+                            <td>34333</td>
+                        </tr>
+                        <tr>
+                            <td>04:10</td>
+                            <td>10000 kHz</td>
+                            <td>WWV Fort Collins, CO (Time Standard)</td>
+                            <td>55555</td>
+                        </tr>
+                        <tr>
+                            <td>23:50</td>
+                            <td>7040 kHz</td>
+                            <td>W1AW ARRL HQ Code Practice (15 WPM CW)</td>
+                            <td>45444</td>
+                        </tr>
+                    </table>
                 </div>
             </section>
 
-
-            <!-- ABOUT -->
-
-            <section class="box" id="about">
-                <div class="box-title">ABOUT THIS WEBSITE</div>
-
+            <!-- GUESTBOOK -->
+            <section class="box" id="guestbook">
+                <div class="box-title">
+                    <span>SIGN MY GUESTBOOK!</span>
+                    <span class="win-btns">_ □ X</span>
+                </div>
                 <div class="box-content">
-                    <p>
-                        This website is maintained by Ramon.
-                    </p>
-
-                    <p>
-                        Built for the love of electronics,
-                        radio communication and the unknown.
-                    </p>
-
-                    <p>
-                        Questions or suggestions?
-                        <a href="mailto:your-email@example.com">CONTACT ME</a>
-                    </p>
+                    <p style="margin-top:0;">Let me know what rig you are running and where you are tuning in from!</p>
+                    <div id="guestbook-entries" style="margin-bottom:10px; font-size:12px;">
+                        <div style="border-bottom:1px dotted #999; padding-bottom:4px; margin-bottom:4px;">
+                            <b>K4Bama (Huntsville, AL)</b> - <i>12/07/96</i>: Great page Ramon! Running a Kenwood TS-520S here. 73!
+                        </div>
+                        <div style="border-bottom:1px dotted #999; padding-bottom:4px; margin-bottom:4px;">
+                            <b>CyberSpark96 (San Jose, CA)</b> - <i>12/05/96</i>: Found you via Yahoo! Directory. Love the crystal radio schematic.
+                        </div>
+                    </div>
+                    <input type="text" id="gb-name" class="retro-input" placeholder="Name / Callsign & Location">
+                    <input type="text" id="gb-msg" class="retro-input" placeholder="Leave a short note...">
+                    <button class="retro-btn" onclick="signGuestbook()">[ SIGN GUESTBOOK ]</button>
                 </div>
             </section>
 
         </main>
 
-
         <!-- SIDEBAR -->
-
         <aside class="sidebar">
 
+            <!-- SYSTEM STATUS -->
             <section class="box">
-                <div class="box-title">SYSTEM STATUS</div>
-
+                <div class="box-title"><span>STATION STATUS</span></div>
                 <div class="box-content">
-                    <p class="status">● SYSTEM ONLINE</p>
+                    <p class="status-online" style="margin:0;">● ON THE AIR (QRV)</p>
                     <hr>
-                    <p>Server: GitHub Pages</p>
-                    <p>Connection: ACTIVE</p>
-                    <p>Version: 1.0</p>
+                    <p style="margin:3px 0;"><b>Rig:</b> Icom IC-735</p>
+                    <p style="margin:3px 0;"><b>Ant:</b> G5RV @ 35ft</p>
+                    <p style="margin:3px 0;"><b>Modem:</b> 28.8k USRobotics</p>
+                    <p style="margin:3px 0;"><b>OS:</b> Windows 95 / DOS 6.22</p>
                 </div>
             </section>
 
-
+            <!-- HF PROPAGATION -->
             <section class="box">
-                <div class="box-title">SITE NAVIGATION</div>
-
+                <div class="box-title"><span>HF BAND CONDITIONS</span></div>
                 <div class="box-content">
-                    <p><a href="#home">» Home Page</a></p>
-                    <p><a href="#forum">» Message Board</a></p>
-                    <p><a href="#radio">» Radio & Signals</a></p>
-                    <p><a href="#projects">» Projects</a></p>
-                    <p><a href="#about">» About Me</a></p>
+                    <table class="band-table">
+                        <tr><td><b>80m - 40m</b></td><td style="color:green; font-weight:bold;">GOOD (Night)</td></tr>
+                        <tr><td><b>30m - 20m</b></td><td style="color:green; font-weight:bold;">FAIR / GOOD</td></tr>
+                        <tr><td><b>17m - 15m</b></td><td style="color:#b36b00; font-weight:bold;">POOR</td></tr>
+                        <tr><td><b>12m - 10m</b></td><td style="color:#cc0000; font-weight:bold;">CLOSED</td></tr>
+                    </table>
+                    <p style="font-size:10px; color:#555; margin:6px 0 0;">Solar Cycle 23 Minimum</p>
                 </div>
             </section>
 
-
-            <section class="box">
-                <div class="box-title">COMMUNITY NOTICE</div>
-
-                <div class="box-content">
-                    <p>
-                        Have an interesting experiment?
-                        Want to share your latest discovery?
-                    </p>
-
-                    <p>
-                        Join the discussion and
-                        share your knowledge!
-                    </p>
-
-                    <span class="badge">AMATEUR RADIO</span>
-                    <span class="badge">ELECTRONICS</span>
-                    <span class="badge">EST. 1996</span>
+            <!-- COOL LINKS -->
+            <section class="box" id="links">
+                <div class="box-title"><span>WEB DIRECTORY</span></div>
+                <div class="box-content" style="font-size:12px;">
+                    <p style="margin:4px 0;">» <a href="#schematics">ARRL Homepage</a></p>
+                    <p style="margin:4px 0;">» <a href="#schematics">QRZ.com Callsign DB</a></p>
+                    <p style="margin:4px 0;">» <a href="#schematics">eHam.net Reviews</a></p>
+                    <p style="margin:4px 0;">» <a href="#schematics">RadioShack Online</a></p>
+                    <p style="margin:4px 0;">» <a href="#schematics">Yahoo! Amateur Radio</a></p>
                 </div>
             </section>
 
-
+            <!-- VISITOR COUNTER -->
             <section class="box">
-                <div class="box-title">VISITOR COUNTER</div>
-
+                <div class="box-title"><span>HIT COUNTER</span></div>
                 <div class="box-content" style="text-align:center">
-                    <div class="counter">000128</div>
-                    <p>You are visitor No.</p>
+                    <div class="counter" id="hit-counter">001429</div>
+                    <p style="margin:5px 0 0; font-size:11px;">Operators visited since Oct '96</p>
                 </div>
             </section>
 
-
+            <!-- 88x31 RETRO BUTTONS -->
             <section class="box">
-                <div class="box-title">WEBMASTER'S NOTE</div>
-
+                <div class="box-title"><span>WEB BADGES</span></div>
                 <div class="box-content">
-                    <p>
-                        Best viewed with Netscape Navigator 3.0
-                    </p>
-
-                    <p>
-                        Optimized for 800 × 600 resolution.
-                    </p>
-
-                    <p>
-                        Last Updated: December 08, 1996
+                    <div class="btn-grid">
+                        <div class="retro-88x31 btn-netscape">NETSCAPE<br>NOW! 3.0</div>
+                        <div class="retro-88x31 btn-notepad">MADE WITH<br>NOTEPAD</div>
+                        <div class="retro-88x31 btn-ham">73 DE<br>HAM RADIO</div>
+                        <div class="retro-88x31 btn-800">BEST VIEWED<br>800 x 600</div>
+                    </div>
+                    <p style="font-size:10px; text-align:center; margin:8px 0 0; color:#555;">
+                        Last Updated: 12/08/1996
                     </p>
                 </div>
             </section>
@@ -507,30 +735,175 @@ hr {
 
     </div>
 
+    <!-- WEBRING -->
+    <div class="webring">
+        <b>[ THE AMATEUR RADIO &amp; ELECTRONICS WEBRING ]</b><br>
+        <a href="#home">[ &lt;&lt; Prev Site ]</a> &nbsp;|&nbsp;
+        <a href="#home">[ Random Site ]</a> &nbsp;|&nbsp;
+        <a href="#home">[ List All Sites ]</a> &nbsp;|&nbsp;
+        <a href="#home">[ Next Site &gt;&gt; ]</a>
+    </div>
 
     <!-- FOOTER -->
-
     <footer class="footer">
-
-        <p>
-            THE ELECTRONICS CORNER © 1996
+        <p style="margin:2px 0;">
+            <b>THE ELECTRONICS CORNER</b> © 1996 Ramon (KB2RMW) · All Rights Reserved.
         </p>
-
-        <p>
-            ALL RIGHTS RESERVED.
+        <p style="margin:2px 0;">
+            Questions, QSL cards, or schematics? E-mail SysOp: <a href="mailto:kb2rmw@example.com">kb2rmw@example.com</a>
         </p>
-
-        <p>
-            Made with HTML & enthusiasm.
+        <p style="margin:6px 0 0;">
+            <a href="#home">[ TOP OF PAGE ]</a>
         </p>
-
-        <p>
-            <a href="#home">[ BACK TO TOP ]</a>
-        </p>
-
     </footer>
 
 </div>
+
+<script>
+// 1996 BBS Thread Data
+const threads = [
+    {
+        title: 'Mysterious "Numbers Station" on 6840 kHz USB?',
+        posts: [
+            {
+                author: 'SignalHunter',
+                date: '12/04/1996 23:14 EST',
+                body: 'Anyone else copy a synthesized female voice reading 5-digit groups in Spanish on 6840 kHz tonight? S9+10 into Ohio on my Realistic DX-394. Creepy stuff!',
+                sig: '--\nListening in the dark | Realistic DX-394 + 60ft Longwire'
+            },
+            {
+                author: 'W3RADIO',
+                date: '12/05/1996 08:42 EST',
+                body: 'Sounds like "Atención" (HM01 / Cuban spy numbers). Pretty common on 40m/49m after sunset. Try tuning 5 kHz up or down when propagation shifts.',
+                sig: '--\n73 de W3RADIO | Pittsburgh, PA'
+            },
+            {
+                author: 'Ramon (SysOp)',
+                date: '12/08/1996 19:05 EST',
+                body: 'Confirmed! Logged that exact transmission last Tuesday. Keep your tape recorder hooked up to the headphone jack!',
+                sig: '--\nRamon KB2RMW | SysOp @ The Electronics Corner'
+            }
+        ]
+    },
+    {
+        title: 'Best 555 Timer CW Sidetone Oscillator circuit?',
+        posts: [
+            {
+                author: 'W3RADIO',
+                date: '12/07/1996 14:20 EST',
+                body: 'Building a homebrew QRP transceiver and need a clean 700Hz sidetone for Morse code practice. Standard NE555 astable sounds a bit harsh on headphones. Any filtering tips?',
+                sig: '--\n73 de W3RADIO'
+            },
+            {
+                author: 'OldTimer_K1',
+                date: '12/08/1996 10:11 EST',
+                body: 'Put a 2-stage RC low-pass filter (10k resistor + 0.01uF cap to ground) on Pin 3 output! Rounds off the square wave into a pleasant sine-like tone. Works like magic.',
+                sig: '--\nK1OT - Licensed since 1964. Real radios glow in the dark!'
+            }
+        ]
+    },
+    {
+        title: 'RadioShack Archer catalog vs. mail-order surplus',
+        posts: [
+            {
+                author: 'Mike_T',
+                date: '12/05/1996 17:30 EST',
+                body: 'Went to the local mall RadioShack today and they wanted $2.49 for a single pack of two 2N2222 transistors! Where are you guys ordering bulk parts from? Digi-Key or Mouser?',
+                sig: '--\nMike_T | Solder fumes are my cologne'
+            },
+            {
+                author: 'Ramon (SysOp)',
+                date: '12/06/1996 21:15 EST',
+                body: 'RadioShack is great on a Sunday afternoon emergency, otherwise order the free paper catalog from Digi-Key or Jameco. You can get 100 resistors for two bucks!',
+                sig: '--\nRamon KB2RMW | SysOp'
+            }
+        ]
+    },
+    {
+        title: '40m Dipole tuning issues in a small suburban yard',
+        posts: [
+            {
+                author: 'OldTimer_K1',
+                date: '12/03/1996 16:00 EST',
+                body: 'A full-size 40m dipole needs ~66 feet. If your yard is tight, bend the ends down into an Inverted-V or let the last 8 feet droop vertically. Re-trim for lowest SWR at 7.050 MHz.',
+                sig: '--\nK1OT'
+            },
+            {
+                author: 'Mike_T',
+                date: '12/04/1996 12:18 EST',
+                body: 'Inverted-V worked wonders for me! Center apex at 30ft in an oak tree, ends at 8ft off the fence. 1.2:1 SWR across the whole CW portion.',
+                sig: '--\nMike_T'
+            }
+        ]
+    }
+];
+
+let currentThreadIdx = null;
+
+function openThread(idx) {
+    currentThreadIdx = idx;
+    const t = threads[idx];
+    document.getElementById('forum-list').style.display = 'none';
+    document.getElementById('thread-view').style.display = 'block';
+    document.getElementById('thread-title').textContent = 'TOPIC: ' + t.title;
+    renderPosts();
+}
+
+function closeThread() {
+    currentThreadIdx = null;
+    document.getElementById('forum-list').style.display = 'table';
+    document.getElementById('thread-view').style.display = 'none';
+}
+
+function renderPosts() {
+    const container = document.getElementById('thread-posts');
+    const posts = threads[currentThreadIdx].posts;
+    container.innerHTML = posts.map((p, i) => `
+        <div class="post-item">
+            <div class="post-header">
+                <span><b>#${i + 1}</b> &nbsp; From: <b>${escapeHtml(p.author)}</b></span>
+                <span>Date: ${p.date}</span>
+            </div>
+            <div class="post-body">${escapeHtml(p.body)}<div class="post-sig">${escapeHtml(p.sig)}</div></div>
+        </div>
+    `).join('');
+}
+
+function submitReply() {
+    const author = document.getElementById('reply-author').value.trim() || 'Anonymous_OM';
+    const text = document.getElementById('reply-text').value.trim();
+    if (!text) return alert('Please enter a message before posting!');
+
+    threads[currentThreadIdx].posts.push({
+        author: author,
+        date: '12/08/1996 JUST NOW',
+        body: text,
+        sig: '--\nPosted via Netscape Navigator 3.0'
+    });
+
+    document.getElementById('rep-' + currentThreadIdx).textContent = threads[currentThreadIdx].posts.length;
+    document.getElementById('reply-text').value = '';
+    renderPosts();
+}
+
+function signGuestbook() {
+    const name = document.getElementById('gb-name').value.trim() || 'Guest_SWL';
+    const msg = document.getElementById('gb-msg').value.trim();
+    if (!msg) return alert('Please write a note in the guestbook!');
+
+    const entry = document.createElement('div');
+    entry.style.cssText = 'border-bottom:1px dotted #999; padding-bottom:4px; margin-bottom:4px; background:#ffffd0;';
+    entry.innerHTML = `<b>${escapeHtml(name)}</b> - <i>12/08/96</i>: ${escapeHtml(msg)}`;
+    document.getElementById('guestbook-entries').prepend(entry);
+
+    document.getElementById('gb-name').value = '';
+    document.getElementById('gb-msg').value = '';
+}
+
+function escapeHtml(str) {
+    return str.replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+}
+</script>
 
 </body>
 </html>
