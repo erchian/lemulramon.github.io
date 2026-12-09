@@ -11,14 +11,13 @@
     position: fixed;
     inset: 0;
     z-index: 9999;
-    background-color: #000a1a; /* 深海夜空的底色 */
+    background-color: #000a1a;
     display: flex;
     flex-direction: column;
     justify-content: center;
     align-items: center;
     overflow: hidden;
     transition: opacity 0.8s ease, visibility 0.8s ease;
-    /* 叠加一层扫描线，增加复古感 */
     background-image: repeating-linear-gradient(
         to bottom,
         transparent 0px, transparent 2px,
@@ -26,14 +25,13 @@
     );
 }
 
-/* 加载完成后用于淡出的类 */
 #loading-screen.fade-out {
     opacity: 0;
     visibility: hidden;
     pointer-events: none;
 }
 
-/* ===== 2. 字符海洋波浪 (纯CSS实现) ===== */
+/* ===== 2. 字符海洋波浪 ===== */
 .ocean-layer {
     position: absolute;
     bottom: 0;
@@ -42,14 +40,12 @@
     height: 100%;
     opacity: 0.6;
     pointer-events: none;
-    /* 用字符" ~ "或" . "来模拟水波的纹理 */
     background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="20"><text x="0" y="15" font-family="monospace" font-size="14" fill="%232a4a6a">~~~  ...  ~~~</text></svg>');
     background-repeat: repeat;
     background-size: 100px 20px;
     animation: wave-scroll 20s linear infinite;
 }
 
-/* 第二层波浪，速度不同，形成纵深 */
 .ocean-layer.back {
     opacity: 0.3;
     height: 110%;
@@ -92,7 +88,6 @@
     margin-bottom: 30px;
 }
 
-/* 复古的"进入"按钮 */
 .enter-btn {
     background: transparent;
     border: 2px solid #2a4a6a;
@@ -111,39 +106,29 @@
     color: #6fcf97;
     box-shadow: 0 0 15px rgba(111, 207, 151, 0.5);
 }
-* {
-    box-sizing: border-box;
-}
+
+/* ==========================================
+   全局与排版
+   ========================================== */
+* { box-sizing: border-box; }
 
 body {
     background-color: #e0e0e0;
-    /* 图二三四那种老网页的微妙纹理背景 */
     background-image: url('data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAQAAAAECAYAAACp8Z5+AAAAIklEQVQIW2NkQAKrVq36zwjjgzhhYWGMYAEYB8RmROaABADeOQ8CXl/xfgAAAABJRU5ErkJggg==');
     color: #000;
-    /* 英文用 Times，中文用经典黑体 */
     font-family: "Times New Roman", Times, "Microsoft YaHei", "SimHei", sans-serif;
     margin: 0;
     padding: 20px;
 }
 
 a {
-    /* 图二的标志性蓝色超链接 */
     color: #0000EE;
     text-decoration: underline;
     cursor: pointer;
 }
+a:visited { color: #551A8B; }
+a:hover { color: #FF0000; }
 
-a:visited {
-    color: #551A8B;
-}
-
-a:hover {
-    color: #FF0000;
-}
-
-/* ==========================================
-   顶部导航与外框（图二/图三风格）
-   ========================================== */
 .header-box {
     max-width: 850px;
     margin: 0 auto 15px auto;
@@ -152,47 +137,37 @@ a:hover {
     padding: 10px;
     text-align: center;
 }
+.header-box h1 { font-size: 24px; margin: 5px 0; letter-spacing: 2px; }
+.nav-links { margin-top: 10px; font-size: 14px; }
+.nav-links a { margin: 0 8px; }
 
-.header-box h1 {
-    font-size: 24px;
-    margin: 5px 0;
-    letter-spacing: 2px;
-}
-
-.nav-links {
-    margin-top: 10px;
-    font-size: 14px;
-}
-
-.nav-links a {
-    margin: 0 8px;
-}
-
-/* 模拟图一的深蓝色主界面 */
+/* ==========================================
+   图一的深蓝色主界面
+   ========================================== */
 .bbs-container {
     max-width: 850px;
     margin: 0 auto;
-    background-color: #0000AA; /* 图一的经典深蓝色 */
+    background-color: #0000AA;
     color: #FFFFFF;
     border: 2px solid #000;
     box-shadow: 5px 5px 0 #808080;
     padding: 0;
     min-height: 500px;
-    font-family: "Microsoft JhengHei", "PingFang TC", "Microsoft YaHei", sans-serif; /* 中文无衬线体 */
+    font-family: "Microsoft JhengHei", "PingFang TC", "Microsoft YaHei", sans-serif;
 }
 
 /* ==========================================
-   PTT 风格的信息行 (图一)
+   PTT 风格的信息行
    ========================================== */
 .info-row {
     display: flex;
-    border-bottom: 1px solid #0000AA; /* 制造行间空隙 */
+    border-bottom: 1px solid #0000AA;
 }
 
 .info-label {
     width: 80px;
-    background-color: #C0C0C0; /* 图一的灰色标签底色 */
-    color: #000066; /* 深蓝色字 */
+    background-color: #C0C0C0;
+    color: #000066;
     text-align: center;
     padding: 6px 0;
     font-weight: bold;
@@ -209,21 +184,11 @@ a:hover {
     font-size: 16px;
 }
 
-.info-value a {
-    color: #FFFF00; /* 深蓝底上的黄色链接更容易看清 */
-    text-decoration: none;
-}
-.info-value a:hover {
-    text-decoration: underline;
-}
+.info-value a { color: #FFFF00; text-decoration: none; }
+.info-value a:hover { text-decoration: underline; }
 
-/* 特殊行：推嘘状态 */
-.info-value .push-count {
-    color: #FFFFFF;
-}
-.info-value .boo-count {
-    color: #FF6666;
-}
+.info-value .push-count { color: #FFFFFF; }
+.info-value .boo-count { color: #FF6666; }
 
 /* ==========================================
    内容区与留言区
@@ -232,12 +197,10 @@ a:hover {
     padding: 15px 20px;
     line-height: 1.6;
     font-size: 16px;
-    white-space: pre-wrap; /* 保留换行符 */
+    white-space: pre-wrap;
 }
 
-.reply-list {
-    padding: 0 20px 20px 20px;
-}
+.reply-list { padding: 0 20px 20px 20px; }
 
 .reply-item {
     border-top: 1px dashed #6688CC;
@@ -245,17 +208,8 @@ a:hover {
     font-size: 15px;
 }
 
-.reply-author {
-    color: #FFFF00; /* 回复人用亮黄色 */
-    font-weight: bold;
-    margin-right: 10px;
-}
-
-.reply-time {
-    color: #AACCFF;
-    font-size: 13px;
-    margin-right: 10px;
-}
+.reply-author { color: #FFFF00; font-weight: bold; margin-right: 10px; }
+.reply-time { color: #AACCFF; font-size: 13px; margin-right: 10px; }
 
 /* ==========================================
    表单与复古按钮
@@ -274,15 +228,8 @@ a:hover {
     padding-bottom: 5px;
 }
 
-.form-group {
-    margin-bottom: 10px;
-}
-
-.form-group label {
-    display: inline-block;
-    width: 80px;
-    font-weight: bold;
-}
+.form-group { margin-bottom: 10px; }
+.form-group label { display: inline-block; width: 80px; font-weight: bold; }
 
 .form-group input[type="text"],
 .form-group textarea {
@@ -294,14 +241,9 @@ a:hover {
     background: #fdfdfd;
 }
 
-.form-group textarea {
-    height: 80px;
-    resize: vertical;
-    vertical-align: top;
-}
+.form-group textarea { height: 80px; resize: vertical; vertical-align: top; }
 
 .btn-submit {
-    /* 经典老式网页按钮 */
     font-family: "Times New Roman", serif;
     font-size: 14px;
     background-color: #D4D0C8;
@@ -313,7 +255,6 @@ a:hover {
     cursor: pointer;
     margin-left: 85px;
 }
-
 .btn-submit:active {
     border-top: 2px solid #404040;
     border-left: 2px solid #404040;
@@ -321,45 +262,19 @@ a:hover {
     border-bottom: 2px solid #FFF;
 }
 
-/* 表格式列表 (图二风格) */
-.table-list {
-    width: 100%;
-    border-collapse: collapse;
-    font-size: 15px;
-}
-.table-list th {
-    text-align: left;
-    border-bottom: 2px solid #6688CC;
-    padding: 8px;
-    color: #FFFF00;
-}
-.table-list td {
-    border-bottom: 1px solid #334488;
-    padding: 8px;
-}
-.table-list a {
-    color: #FFFFFF;
-    text-decoration: none;
-}
-.table-list a:hover {
-    color: #FFFF00;
-    text-decoration: underline;
-}
+/* 表格式列表 */
+.table-list { width: 100%; border-collapse: collapse; font-size: 15px; }
+.table-list th { text-align: left; border-bottom: 2px solid #6688CC; padding: 8px; color: #FFFF00; }
+.table-list td { border-bottom: 1px solid #334488; padding: 8px; }
+.table-list a { color: #FFFFFF; text-decoration: none; }
+.table-list a:hover { color: #FFFF00; text-decoration: underline; }
 
-/* 页脚 */
-.footer-box {
-    max-width: 850px;
-    margin: 15px auto;
-    text-align: center;
-    font-size: 12px;
-    color: #555;
-}
-.footer-box a {
-    color: #0000EE;
-}
+.footer-box { max-width: 850px; margin: 15px auto; text-align: center; font-size: 12px; color: #555; }
+.footer-box a { color: #0000EE; }
 </style>
 </head>
 <body>
+
 <!-- 加载界面 / 进入屏幕 -->
 <div id="loading-screen">
     <div class="ocean-layer back"></div>
@@ -378,7 +293,6 @@ a:hover {
         <a href="#/">[ 看板首页 ]</a>
         <a href="#/new">[ 发表新主题 ]</a>
         <a href="#about">[ 关于本站 ]</a>
-        <a href="#about">[ 用户 ]</a>
     </div>
 </div>
 
@@ -395,7 +309,7 @@ a:hover {
     // ==========================================
     // 1. 数据存储 (LocalStorage)
     // ==========================================
-    const DB_KEY = 'bbs_posts_v1';
+    const DB_KEY = 'bbs_posts_v2';
     
     const defaultPosts = [
         {
@@ -406,7 +320,7 @@ a:hover {
             time: '1987/01/30 02:10',
             applaud: 1550,
             smite: 1,
-            content: '你好，我是系統管理員。\n目前開放了邀請製加入，登入賬號後可以進行討論。\n不要在帖子中打廣告和推銷，這裡沒有別人觀看。\n我會刪除。\n遇到問題郵箱聯繫，不要打電話。\n
+            content: '你好，我是系統管理員。\n目前開放了邀請製加入，登入賬號後可以進行討論。\n不要在帖子中打廣告和推銷，這裡沒有別人觀看。\n我會刪除。\n遇到問題郵箱聯繫，不要打電話。\n', // 修复：补上缺失的单引号
             replies: [
                 { author: 'L·R', time: '1989/12/10 08:30', text: '收拾好材料交給導師了，得到父母和團隊的支持。' },
                 { author: 'L·R', time: '1991/06/15 10:15', text: '論文完成。你的電波就由我替你傳達。' }
@@ -419,10 +333,10 @@ a:hover {
             author: 'L·R',
             time: '1987/3/20 15:30',
             applaud: 12,
-            smite: ,
+            smite: 0, // 修复：补上缺失的值
             content: '莱缪尔·拉蒙。密斯卡托尼克大学大二通信学生  GPA 2.5/4.0  电子学98。',
             replies: [
-                { author: 'OldTimer', time: '1987/3/20 18:20', text: '多介紹自己，你媽媽會開心的。' }
+                { author: 'OldTimer', time: '1987/3/20 18:20', text: '多介紹自己，你媽媽會開心的。' }, // 修复：补上缺失的逗号
                 { author: 'L·R', time: '1987/3/20 18:25', text: '性别：男  出生日期：1968/01/30  爱好：显而易见。代号：Echo  最喜欢的东西：收音机' }
             ]
         },
@@ -491,15 +405,14 @@ a:hover {
     }
 
     // 视图 1：首页列表
-        function renderIndex() {
-        // 1. ⬇️ 新增排序逻辑：把 pinned 为 true 的排在前面
+    function renderIndex() {
+        // 置顶排序
         let sortedPosts = [...posts].sort((a, b) => {
             if (a.pinned && !b.pinned) return -1;
             if (!a.pinned && b.pinned) return 1;
             return 0;
         });
 
-        // 2. ⬇️ 修改渲染，加入置顶标记
         let rows = sortedPosts.map(p => `
             <tr>
                 <td width="50%">
@@ -507,7 +420,8 @@ a:hover {
                     <a href="#/post/${p.id}">${esc(p.title)}</a>
                 </td>
                 <td>${esc(p.author)}</td>
-                <td align="center">${p.pushes + p.replies.length}</td>
+                <!-- 修复：改用 applaud 和 replies -->
+                <td align="center">${(p.applaud || 0) + p.replies.length}</td> 
                 <td>${p.time}</td>
             </tr>
         `).join('');
@@ -540,7 +454,7 @@ a:hover {
         `;
     }
 
-    // 视图 2：帖子详情（图一效果 + 置顶状态）
+    // 视图 2：帖子详情
     function renderPost(id) {
         const post = posts.find(p => p.id === id);
         if (!post) {
@@ -572,9 +486,7 @@ a:hover {
                     <div class="info-value">${esc(post.time)}</div>
                 </div>
                 
-                <!-- ========================================== -->
-                <!-- 这里就是第三步：如果是置顶帖，就渲染下面这一行 -->
-                <!-- ========================================== -->
+                <!-- 如果是置顶帖，展示这一行 -->
                 ${post.pinned ? `
                 <div class="info-row">
                     <div class="info-label">状态</div>
@@ -585,8 +497,9 @@ a:hover {
                 <div class="info-row">
                     <div class="info-label">推嘘</div>
                     <div class="info-value">
-                        <span class="push-count">${post.pushes} 推</span> &nbsp; 
-                        <span class="boo-count">${post.boos} 嘘</span>
+                        <!-- 修复：改用 applaud 和 smite -->
+                        <span class="push-count">${post.applaud || 0} 推</span> &nbsp; 
+                        <span class="boo-count">${post.smite || 0} 嘘</span>
                     </div>
                 </div>
                 <div class="info-row">
@@ -638,14 +551,13 @@ a:hover {
             const text = document.getElementById('reply-text').value.trim();
             if (!author || !text) return;
 
-            // 增加一条回复
             post.replies.push({
                 author: author,
                 time: getNowTime(),
                 text: text
             });
             saveDB();
-            renderPost(id); // 重新渲染当前页面
+            renderPost(id); 
         });
     }
 
@@ -688,11 +600,12 @@ a:hover {
 
             const newPost = {
                 id: 'p' + Date.now(),
+                pinned: false,
                 title: title,
                 author: author,
                 time: getNowTime(),
-                pushes: 1, // 默认自己推自己一下
-                boos: 0,
+                applaud: 1,
+                smite: 0,
                 content: content,
                 replies: []
             };
@@ -714,34 +627,29 @@ a:hover {
 
     function getNowTime() {
         const d = new Date();
-        // 强行包装成 1998 年的样子（取月和日，强行替换年份）
         const pad = n => n < 10 ? '0' + n : n;
         return `1998/${pad(d.getMonth()+1)}/${pad(d.getDate())} ${pad(d.getHours())}:${pad(d.getMinutes())}`;
     }
-// ===== 加载界面交互逻辑 =====
-document.addEventListener('DOMContentLoaded', function() {
+
+    // ==========================================
+    // 4. 加载界面交互逻辑
+    // ==========================================
     const loadingScreen = document.getElementById('loading-screen');
     const enterBtn = document.getElementById('enter-btn');
 
-    // 1. 点击按钮进入
     enterBtn.addEventListener('click', function() {
-        // 添加淡出效果
         loadingScreen.classList.add('fade-out');
-
-        // 可选：淡出后从DOM中彻底移除，提升性能
         setTimeout(function() {
             loadingScreen.style.display = 'none';
-        }, 800); // 800ms 与 CSS transition 时间一致
+        }, 800); 
     });
 
-    // 2. 可选：直接访问带 #/thread/xxx 的链接时，自动跳过加载页
-    // 如果你希望刷新时也显示加载页，请注释掉下面这段
     if (window.location.hash && window.location.hash !== '#/' && window.location.hash !== '') {
         loadingScreen.style.display = 'none';
     }
-});
+
     // ==========================================
-    // 4. 启动
+    // 5. 启动
     // ==========================================
     window.addEventListener('hashchange', router);
     loadDB();
