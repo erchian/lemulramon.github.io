@@ -6,9 +6,111 @@
 <title>N7LMR BBS - Private Radio Lab</title>
 
 <style>
-/* ==========================================
-   全局设定：结合图二三四的浅灰背景与经典衬线体
-   ========================================== */
+/* ===== 1. 加载遮罩层 (全屏固定) ===== */
+#loading-screen {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    background-color: #000a1a; /* 深海夜空的底色 */
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    transition: opacity 0.8s ease, visibility 0.8s ease;
+    /* 叠加一层扫描线，增加复古感 */
+    background-image: repeating-linear-gradient(
+        to bottom,
+        transparent 0px, transparent 2px,
+        rgba(0,0,0,0.3) 3px, rgba(0,0,0,0.3) 4px
+    );
+}
+
+/* 加载完成后用于淡出的类 */
+#loading-screen.fade-out {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+}
+
+/* ===== 2. 字符海洋波浪 (纯CSS实现) ===== */
+.ocean-layer {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0.6;
+    pointer-events: none;
+    /* 用字符" ~ "或" . "来模拟水波的纹理 */
+    background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="20"><text x="0" y="15" font-family="monospace" font-size="14" fill="%232a4a6a">~~~  ...  ~~~</text></svg>');
+    background-repeat: repeat;
+    background-size: 100px 20px;
+    animation: wave-scroll 20s linear infinite;
+}
+
+/* 第二层波浪，速度不同，形成纵深 */
+.ocean-layer.back {
+    opacity: 0.3;
+    height: 110%;
+    background-size: 150px 25px;
+    animation-duration: 35s;
+    animation-direction: reverse;
+    animation-name: wave-scroll-back;
+}
+
+@keyframes wave-scroll {
+    0% { background-position: 0 0; }
+    100% { background-position: 1000px 0; }
+}
+@keyframes wave-scroll-back {
+    0% { background-position: 0 0; }
+    100% { background-position: -1000px 0; }
+}
+
+/* ===== 3. 加载界面的文字与按钮 ===== */
+.loader-content {
+    position: relative;
+    z-index: 10;
+    text-align: center;
+    color: #d8e4f0;
+}
+
+.loader-content h1 {
+    font-family: "Courier New", monospace;
+    font-size: 28px;
+    letter-spacing: 5px;
+    margin-bottom: 10px;
+    text-shadow: 0 0 10px #6fcf97;
+}
+
+.loader-content p {
+    font-family: "Courier New", monospace;
+    font-size: 14px;
+    letter-spacing: 2px;
+    color: #7a9ab8;
+    margin-bottom: 30px;
+}
+
+/* 复古的"进入"按钮 */
+.enter-btn {
+    background: transparent;
+    border: 2px solid #2a4a6a;
+    color: #d8e4f0;
+    font-family: "Courier New", monospace;
+    font-size: 16px;
+    padding: 10px 30px;
+    cursor: pointer;
+    letter-spacing: 3px;
+    transition: all 0.3s ease;
+}
+
+.enter-btn:hover {
+    background: #172f50;
+    border-color: #6fcf97;
+    color: #6fcf97;
+    box-shadow: 0 0 15px rgba(111, 207, 151, 0.5);
+}
 * {
     box-sizing: border-box;
 }
@@ -258,7 +360,17 @@ a:hover {
 </style>
 </head>
 <body>
-
+<!-- 加载界面 / 进入屏幕 -->
+<div id="loading-screen">
+    <div class="ocean-layer back"></div>
+    <div class="ocean-layer front"></div>
+    <div class="loader-content">
+        <h1>CHARACTER OCEAN</h1>
+        <p>N7LMR BBS · EST. 1987</p>
+        <button class="enter-btn" id="enter-btn">[ 点击进入 ]</button>
+    </div>
+</div>
+   
 <div class="header-box">
     <h1>The Electronics Corner BBS</h1>
     <p>N7LMR NODE · 56K MODEM · <b>LAST UPDATE: 1998/12/08</b></p>
@@ -554,7 +666,28 @@ a:hover {
         const pad = n => n < 10 ? '0' + n : n;
         return `1998/${pad(d.getMonth()+1)}/${pad(d.getDate())} ${pad(d.getHours())}:${pad(d.getMinutes())}`;
     }
+// ===== 加载界面交互逻辑 =====
+document.addEventListener('DOMContentLoaded', function() {
+    const loadingScreen = document.getElementById('loading-screen');
+    const enterBtn = document.getElementById('enter-btn');
 
+    // 1. 点击按钮进入
+    enterBtn.addEventListener('click', function() {
+        // 添加淡出效果
+        loadingScreen.classList.add('fade-out');
+
+        // 可选：淡出后从DOM中彻底移除，提升性能
+        setTimeout(function() {
+            loadingScreen.style.display = 'none';
+        }, 800); // 800ms 与 CSS transition 时间一致
+    });
+
+    // 2. 可选：直接访问带 #/thread/xxx 的链接时，自动跳过加载页
+    // 如果你希望刷新时也显示加载页，请注释掉下面这段
+    if (window.location.hash && window.location.hash !== '#/' && window.location.hash !== '') {
+        loadingScreen.style.display = 'none';
+    }
+});
     // ==========================================
     // 4. 启动
     // ==========================================
