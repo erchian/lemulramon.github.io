@@ -378,6 +378,7 @@ a:hover {
         <a href="#/">[ 看板首页 ]</a>
         <a href="#/new">[ 发表新主题 ]</a>
         <a href="#about">[ 关于本站 ]</a>
+        <a href="#about">[ 用户 ]</a>
     </div>
 </div>
 
@@ -396,31 +397,60 @@ a:hover {
     // ==========================================
     const DB_KEY = 'bbs_posts_v1';
     
-    // 默认种子数据（模仿图一的内容）
     const defaultPosts = [
         {
             id: 'p1',
-            title: 'MayDay',
-            author: 'plumage (路遙)',
-            time: '1998/12/08 06:07',
-            pushes: 214,
-            boos: 0,
-            content: '我知道我是誰\n我知道我在做什麼\n我很喜歡現在這樣\n目標遠遠的\n幾乎不可能走到的樣子\n\n我的朋友 你知道我的夢有多大嗎',
+            pinned: true, 
+            title: '通知1號\n【通知】PC通訊測試鏈接指南',
+            author: '管理者',
+            time: '1987/01/30 02:10',
+            applaud: 1550,
+            smite: 1,
+            content: '你好，我是系統管理員。\n目前開放了邀請製加入，登入賬號後可以進行討論。\n不要在帖子中打廣告和推銷，這裡沒有別人觀看。\n我會刪除。\n遇到問題郵箱聯繫，不要打電話。\n
             replies: [
-                { author: 'Lemul', time: '1998/12/08 08:30', text: '信號收到了。雖然很微弱，但很清楚。' },
-                { author: 'SignalHunter', time: '1998/12/08 10:15', text: '推！目標再遠，有天線就能收到。' }
+                { author: 'L·R', time: '1989/12/10 08:30', text: '收拾好材料交給導師了，得到父母和團隊的支持。' },
+                { author: 'L·R', time: '1991/06/15 10:15', text: '論文完成。你的電波就由我替你傳達。' }
             ]
         },
         {
             id: 'p2',
+            pinned: false, 
+            title: '不必在意',
+            author: 'L·R',
+            time: '1987/3/20 15:30',
+            applaud: 12,
+            smite: ,
+            content: '莱缪尔·拉蒙。密斯卡托尼克大学大二通信学生  GPA 2.5/4.0  电子学98。',
+            replies: [
+                { author: 'OldTimer', time: '1987/3/20 18:20', text: '多介紹自己，你媽媽會開心的。' }
+                { author: 'L·R', time: '1987/3/20 18:25', text: '性别：男  出生日期：1968/01/30  爱好：显而易见。代号：Echo  最喜欢的东西：收音机' }
+            ]
+        },
+        {
+            id: 'p3',
+            pinned: false,
+            title: '火星海盗计划3号探测器',
+            author: 'L·R',
+            time: '1989/12/08 06:07',
+            applaud: 214,
+            smite: 0,
+            content: '人類第三次接觸火星的嘗試\n恐懼並不會因我成為專屬的存在\n也不會因為不曾留意就消失不見\n於是我和大家一起消滅了“祂”\n\n我的朋友 你知道我的夢有多大嗎',
+            replies: [
+                { author: 'L·R', time: '1989/12/10 08:30', text: '收拾好材料交給導師了，得到父母和團隊的支持。' },
+                { author: 'L·R', time: '1991/06/15 10:15', text: '論文完成。你的電波就由我替你傳達。' }
+            ]
+        },
+        {
+            id: 'p4',
+            pinned: false,
             title: 'Antenna No. 3 came down again (天线3号又断了)',
-            author: 'Lemul (N7LMR)',
-            time: '1998/12/07 18:44',
-            pushes: 12,
-            boos: 1,
+            author: 'L·R',
+            time: '1989/12/20 18:44',
+            applaud: 12,
+            smite: 1,
             content: '昨晚的大风把它吹断了，在邻居的院子里找到了线。\n在春天来之前我不会把它重新架起来。别问了。',
             replies: [
-                { author: 'OldTimer', time: '1998/12/07 19:20', text: '我仓库里有一根 6 米的铝杆。有点弯，要的话拿去。' }
+                { author: 'OldTimer', time: '1989/12/20 19:20', text: '我仓库里有一根 6 米的铝杆。有点弯，要的话拿去。' }
             ]
         }
     ];
@@ -461,10 +491,21 @@ a:hover {
     }
 
     // 视图 1：首页列表
-    function renderIndex() {
-        let rows = posts.map(p => `
+        function renderIndex() {
+        // 1. ⬇️ 新增排序逻辑：把 pinned 为 true 的排在前面
+        let sortedPosts = [...posts].sort((a, b) => {
+            if (a.pinned && !b.pinned) return -1;
+            if (!a.pinned && b.pinned) return 1;
+            return 0;
+        });
+
+        // 2. ⬇️ 修改渲染，加入置顶标记
+        let rows = sortedPosts.map(p => `
             <tr>
-                <td width="50%"><a href="#/post/${p.id}">${esc(p.title)}</a></td>
+                <td width="50%">
+                    ${p.pinned ? '<b style="color:#FF0000;">[置顶]</b> ' : ''} 
+                    <a href="#/post/${p.id}">${esc(p.title)}</a>
+                </td>
                 <td>${esc(p.author)}</td>
                 <td align="center">${p.pushes + p.replies.length}</td>
                 <td>${p.time}</td>
@@ -499,7 +540,7 @@ a:hover {
         `;
     }
 
-    // 视图 2：帖子详情（图一效果）
+    // 视图 2：帖子详情（图一效果 + 置顶状态）
     function renderPost(id) {
         const post = posts.find(p => p.id === id);
         if (!post) {
@@ -530,6 +571,17 @@ a:hover {
                     <div class="info-label">時間</div>
                     <div class="info-value">${esc(post.time)}</div>
                 </div>
+                
+                <!-- ========================================== -->
+                <!-- 这里就是第三步：如果是置顶帖，就渲染下面这一行 -->
+                <!-- ========================================== -->
+                ${post.pinned ? `
+                <div class="info-row">
+                    <div class="info-label">状态</div>
+                    <div class="info-value" style="color: #FF0000; font-weight: bold; letter-spacing: 1px;">★ 论坛置顶帖 ★</div>
+                </div>
+                ` : ''}
+
                 <div class="info-row">
                     <div class="info-label">推嘘</div>
                     <div class="info-value">
