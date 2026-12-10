@@ -6,146 +6,109 @@
 <title>N7LMR BBS - Private Radio Lab</title>
 
 <style>
-/* ===== 1. 加载遮罩层 (全屏固定) ===== */
+/* ==========================================
+   1. Loading 界面：BBS 终端拨号风格
+   ========================================== */
 #loading-screen {
     position: fixed;
     inset: 0;
     z-index: 9999;
-    background-color: #000a1a; /* 深海夜空的底色 */
+    background-color: #0000AA; /* 图一的经典深蓝色 */
     display: flex;
-    flex-direction: column;
     justify-content: center;
     align-items: center;
-    overflow: hidden;
     transition: opacity 0.8s ease, visibility 0.8s ease;
-    /* 叠加一层扫描线，增加复古感 */
+    /* 扫描线效果 */
     background-image: repeating-linear-gradient(
         to bottom,
         transparent 0px, transparent 2px,
-        rgba(0,0,0,0.3) 3px, rgba(0,0,0,0.3) 4px
+        rgba(0,0,0,0.2) 3px, rgba(0,0,0,0.2) 4px
     );
+    font-family: "Courier New", monospace;
 }
 
-/* 加载完成后用于淡出的类 */
 #loading-screen.fade-out {
     opacity: 0;
     visibility: hidden;
     pointer-events: none;
 }
 
-/* ===== 2. 字符海洋波浪 (纯CSS实现) ===== */
-.ocean-layer {
-    position: absolute;
-    bottom: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    opacity: 0.6;
-    pointer-events: none;
-    /* 用字符" ~ "或" . "来模拟水波的纹理 */
-    background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="20"><text x="0" y="15" font-family="monospace" font-size="14" fill="%232a4a6a">~~~  ...  ~~~</text></svg>');
-    background-repeat: repeat;
-    background-size: 100px 20px;
-    animation: wave-scroll 20s linear infinite;
+/* 终端窗口 */
+.terminal-window {
+    width: 90%;
+    max-width: 550px;
+    color: #FFFFFF;
+    font-size: 15px;
+    line-height: 1.6;
+    text-shadow: 0 0 5px rgba(255,255,255,0.5);
 }
 
-/* 第二层波浪，速度不同，形成纵深 */
-.ocean-layer.back {
-    opacity: 0.3;
-    height: 110%;
-    background-size: 150px 25px;
-    animation-duration: 35s;
-    animation-direction: reverse;
-    animation-name: wave-scroll-back;
+.terminal-window p {
+    margin: 0;
+    min-height: 1.6em;
 }
 
-@keyframes wave-scroll {
-    0% { background-position: 0 0; }
-    100% { background-position: 1000px 0; }
-}
-@keyframes wave-scroll-back {
-    0% { background-position: 0 0; }
-    100% { background-position: -1000px 0; }
-}
-
-/* ===== 3. 加载界面的文字与按钮 ===== */
-.loader-content {
-    position: relative;
-    z-index: 10;
-    text-align: center;
-    color: #d8e4f0;
+/* 闪烁的光标 */
+.cursor {
+    display: inline-block;
+    width: 8px;
+    height: 15px;
+    background-color: #FFFF00;
+    animation: blink 1s step-end infinite;
+    vertical-align: middle;
+    margin-left: 5px;
 }
 
-.loader-content h1 {
-    font-family: "Courier New", monospace;
-    font-size: 28px;
-    letter-spacing: 5px;
-    margin-bottom: 10px;
-    text-shadow: 0 0 10px #6fcf97;
+@keyframes blink {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0; }
 }
 
-.loader-content p {
-    font-family: "Courier New", monospace;
-    font-size: 14px;
-    letter-spacing: 2px;
-    color: #7a9ab8;
-    margin-bottom: 30px;
-}
-
-/* 复古的"进入"按钮 */
+/* 进入按钮（初始隐藏，打字结束后显示） */
 .enter-btn {
-    position: relative;
-    z-index: 20; /* 确保在最上层可点击 */
-    background: transparent;
-    border: 2px solid #2a4a6a;
-    color: #d8e4f0;
+    display: none;
+    margin-top: 30px;
+    background: #0000AA;
+    border: 2px solid #FFFFFF;
+    color: #FFFF00;
     font-family: "Courier New", monospace;
     font-size: 16px;
-    padding: 10px 30px;
+    padding: 8px 25px;
     cursor: pointer;
-    letter-spacing: 3px;
-    transition: all 0.3s ease;
+    letter-spacing: 2px;
+    transition: all 0.2s;
+    text-shadow: none;
 }
 
 .enter-btn:hover {
-    background: #172f50;
-    border-color: #6fcf97;
-    color: #6fcf97;
-    box-shadow: 0 0 15px rgba(111, 207, 151, 0.5);
+    background: #FFFFFF;
+    color: #0000AA;
 }
-* {
-    box-sizing: border-box;
-}
+
+/* ==========================================
+   2. 主站全局样式
+   ========================================== */
+* { box-sizing: border-box; }
 
 body {
     background-color: #e0e0e0;
-    /* 图二三四那种老网页的微妙纹理背景 */
     background-image: url('data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAQAAAAECAYAAACp8Z5+AAAAIklEQVQIW2NkQAKrVq36zwjjgzhhYWGMYAEYB8RmROaABADeOQ8CXl/xfgAAAABJRU5ErkJggg==');
     color: #000;
-    /* 英文用 Times，中文用经典黑体 */
     font-family: "Times New Roman", Times, "Microsoft YaHei", "SimHei", sans-serif;
     margin: 0;
     padding: 20px;
 }
 
 a {
-    /* 图二的标志性蓝色超链接 */
     color: #0000EE;
     text-decoration: underline;
     cursor: pointer;
 }
 
-a:visited {
-    color: #551A8B;
-}
+a:visited { color: #551A8B; }
+a:hover { color: #FF0000; }
 
-a:hover {
-    color: #FF0000;
-}
-
-/* ==========================================
-   顶部导航与外框（图二/图三风格）
-   ========================================== */
+/* 顶部导航与外框 */
 .header-box {
     max-width: 850px;
     margin: 0 auto 15px auto;
@@ -166,35 +129,31 @@ a:hover {
     font-size: 14px;
 }
 
-.nav-links a {
-    margin: 0 8px;
-}
+.nav-links a { margin: 0 8px; }
 
-/* 模拟图一的深蓝色主界面 */
+/* 深蓝色主界面 */
 .bbs-container {
     max-width: 850px;
     margin: 0 auto;
-    background-color: #0000AA; /* 图一的经典深蓝色 */
+    background-color: #0000AA;
     color: #FFFFFF;
     border: 2px solid #000;
     box-shadow: 5px 5px 0 #808080;
     padding: 0;
     min-height: 500px;
-    font-family: "Microsoft JhengHei", "PingFang TC", "Microsoft YaHei", sans-serif; /* 中文无衬线体 */
+    font-family: "Microsoft JhengHei", "PingFang TC", "Microsoft YaHei", sans-serif;
 }
 
-/* ==========================================
-   PTT 风格的信息行 (图一)
-   ========================================== */
+/* PTT 风格的信息行 */
 .info-row {
     display: flex;
-    border-bottom: 1px solid #0000AA; /* 制造行间空隙 */
+    border-bottom: 1px solid #0000AA;
 }
 
 .info-label {
     width: 80px;
-    background-color: #C0C0C0; /* 图一的灰色标签底色 */
-    color: #000066; /* 深蓝色字 */
+    background-color: #C0C0C0;
+    color: #000066;
     text-align: center;
     padding: 6px 0;
     font-weight: bold;
@@ -211,35 +170,21 @@ a:hover {
     font-size: 16px;
 }
 
-.info-value a {
-    color: #FFFF00; /* 深蓝底上的黄色链接更容易看清 */
-    text-decoration: none;
-}
-.info-value a:hover {
-    text-decoration: underline;
-}
+.info-value a { color: #FFFF00; text-decoration: none; }
+.info-value a:hover { text-decoration: underline; }
 
-/* 特殊行：推嘘状态 */
-.info-value .push-count {
-    color: #FFFFFF;
-}
-.info-value .boo-count {
-    color: #FF6666;
-}
+.info-value .push-count { color: #FFFFFF; }
+.info-value .boo-count { color: #FF6666; }
 
-/* ==========================================
-   内容区与留言区
-   ========================================== */
+/* 内容区与留言区 */
 .content-area {
     padding: 15px 20px;
     line-height: 1.6;
     font-size: 16px;
-    white-space: pre-wrap; /* 保留换行符 */
+    white-space: pre-wrap;
 }
 
-.reply-list {
-    padding: 0 20px 20px 20px;
-}
+.reply-list { padding: 0 20px 20px 20px; }
 
 .reply-item {
     border-top: 1px dashed #6688CC;
@@ -247,21 +192,10 @@ a:hover {
     font-size: 15px;
 }
 
-.reply-author {
-    color: #FFFF00; /* 回复人用亮黄色 */
-    font-weight: bold;
-    margin-right: 10px;
-}
+.reply-author { color: #FFFF00; font-weight: bold; margin-right: 10px; }
+.reply-time { color: #AACCFF; font-size: 13px; margin-right: 10px; }
 
-.reply-time {
-    color: #AACCFF;
-    font-size: 13px;
-    margin-right: 10px;
-}
-
-/* ==========================================
-   表单与复古按钮
-   ========================================== */
+/* 表单与复古按钮 */
 .form-area {
     background-color: #fff;
     color: #000;
@@ -276,15 +210,8 @@ a:hover {
     padding-bottom: 5px;
 }
 
-.form-group {
-    margin-bottom: 10px;
-}
-
-.form-group label {
-    display: inline-block;
-    width: 80px;
-    font-weight: bold;
-}
+.form-group { margin-bottom: 10px; }
+.form-group label { display: inline-block; width: 80px; font-weight: bold; }
 
 .form-group input[type="text"],
 .form-group textarea {
@@ -296,14 +223,9 @@ a:hover {
     background: #fdfdfd;
 }
 
-.form-group textarea {
-    height: 80px;
-    resize: vertical;
-    vertical-align: top;
-}
+.form-group textarea { height: 80px; resize: vertical; vertical-align: top; }
 
 .btn-submit {
-    /* 经典老式网页按钮 */
     font-family: "Times New Roman", serif;
     font-size: 14px;
     background-color: #D4D0C8;
@@ -323,53 +245,24 @@ a:hover {
     border-bottom: 2px solid #FFF;
 }
 
-/* 表格式列表 (图二风格) */
-.table-list {
-    width: 100%;
-    border-collapse: collapse;
-    font-size: 15px;
-}
-.table-list th {
-    text-align: left;
-    border-bottom: 2px solid #6688CC;
-    padding: 8px;
-    color: #FFFF00;
-}
-.table-list td {
-    border-bottom: 1px solid #334488;
-    padding: 8px;
-}
-.table-list a {
-    color: #FFFFFF;
-    text-decoration: none;
-}
-.table-list a:hover {
-    color: #FFFF00;
-    text-decoration: underline;
-}
+/* 表格式列表 */
+.table-list { width: 100%; border-collapse: collapse; font-size: 15px; }
+.table-list th { text-align: left; border-bottom: 2px solid #6688CC; padding: 8px; color: #FFFF00; }
+.table-list td { border-bottom: 1px solid #334488; padding: 8px; }
+.table-list a { color: #FFFFFF; text-decoration: none; }
+.table-list a:hover { color: #FFFF00; text-decoration: underline; }
 
-/* 页脚 */
-.footer-box {
-    max-width: 850px;
-    margin: 15px auto;
-    text-align: center;
-    font-size: 12px;
-    color: #555;
-}
-.footer-box a {
-    color: #0000EE;
-}
+.footer-box { max-width: 850px; margin: 15px auto; text-align: center; font-size: 12px; color: #555; }
+.footer-box a { color: #0000EE; }
 </style>
 </head>
 <body>
-<!-- 加载界面 / 进入屏幕 -->
+
+<!-- BBS 风格 Loading 界面 -->
 <div id="loading-screen">
-    <div class="ocean-layer back"></div>
-    <div class="ocean-layer front"></div>
-    <div class="loader-content">
-        <h1>CHARACTER OCEAN</h1>
-        <p>N7LMR BBS · EST. 1987</p>
-        <button class="enter-btn" id="enter-btn">[ 点击进入 ]</button>
+    <div class="terminal-window">
+        <div id="terminal-output"></div>
+        <button class="enter-btn" id="enter-btn">[ 点击接入看板 ]</button>
     </div>
 </div>
    
@@ -397,9 +290,8 @@ a:hover {
     // ==========================================
     // 1. 数据存储 (LocalStorage)
     // ==========================================
-    const DB_KEY = 'bbs_posts_v3'; // 更新了key，防止旧缓存引起崩溃
+    const DB_KEY = 'bbs_posts_v3'; 
     
-    // 修复了所有标点符号缺失、变量名不一致的问题
     const defaultPosts = [
         {
             id: 'p1',
@@ -411,6 +303,8 @@ a:hover {
             smite: 1,
             content: '你好，我是系統管理員。\n目前開放了邀請製加入，登入賬號後可以進行討論。\n不要在帖子中打廣告和推銷，這裡沒有別人觀看。\n我會刪除。\n遇到問題郵箱聯繫，不要打電話。\n',
             replies: [
+                { author: 'L·R', time: '1989/12/10 08:30', text: '收拾好材料交給導師了，得到父母和團隊的支持。' },
+                { author: 'L·R', time: '1991/06/15 10:15', text: '論文完成。你的電波就由我替你傳達。' }
             ]
         },
         {
@@ -491,16 +385,13 @@ a:hover {
         window.scrollTo(0, 0);
     }
 
-    // 视图 1：首页列表
     function renderIndex() {
-        // 1. 新增排序逻辑：把 pinned 为 true 的排在前面
         let sortedPosts = [...posts].sort((a, b) => {
             if (a.pinned && !b.pinned) return -1;
             if (!a.pinned && b.pinned) return 1;
             return 0;
         });
 
-        // 2. 修改渲染，加入置顶标记
         let rows = sortedPosts.map(p => `
             <tr>
                 <td width="50%">
@@ -541,7 +432,6 @@ a:hover {
         `;
     }
 
-    // 视图 2：帖子详情（图一效果 + 置顶状态）
     function renderPost(id) {
         const post = posts.find(p => p.id === id);
         if (!post) {
@@ -549,7 +439,6 @@ a:hover {
             return;
         }
 
-        // 渲染回复
         const repliesHTML = post.replies.map(r => `
             <div class="reply-item">
                 <span class="reply-author">推 ${esc(r.author)}:</span>
@@ -573,7 +462,6 @@ a:hover {
                     <div class="info-value">${esc(post.time)}</div>
                 </div>
                 
-                <!-- 这里就是第三步：如果是置顶帖，就渲染下面这一行 -->
                 ${post.pinned ? `
                 <div class="info-row">
                     <div class="info-label">状态</div>
@@ -597,19 +485,16 @@ a:hover {
                     <div class="info-value">1/1</div>
                 </div>
 
-                <!-- 正文 -->
                 <div class="content-area">
                     <h2 style="margin-top:0; color:#FFFF00; font-size:20px;">${esc(post.title)}</h2>
                     <hr style="border: 1px solid #6688CC; margin-bottom: 15px;">
                     ${esc(post.content).replace(/\n/g, '<br>')}
                 </div>
 
-                <!-- 留言列表 -->
                 <div class="reply-list">
                     ${repliesHTML || '<div style="color:#AACCFF; font-style:italic;">目前沒有留言。</div>'}
                 </div>
 
-                <!-- 回复表单 -->
                 <div class="form-area">
                     <h3>发表留言 (推文)</h3>
                     <form id="reply-form">
@@ -630,25 +515,22 @@ a:hover {
             </div>
         `;
 
-        // 绑定表单提交
         document.getElementById('reply-form').addEventListener('submit', function(e) {
             e.preventDefault();
             const author = document.getElementById('reply-author').value.trim();
             const text = document.getElementById('reply-text').value.trim();
             if (!author || !text) return;
 
-            // 增加一条回复
             post.replies.push({
                 author: author,
                 time: getNowTime(),
                 text: text
             });
             saveDB();
-            renderPost(id); // 重新渲染当前页面
+            renderPost(id);
         });
     }
 
-    // 视图 3：发表新主题
     function renderNewPost() {
         app.innerHTML = `
             <div class="bbs-container">
@@ -691,7 +573,7 @@ a:hover {
                 title: title,
                 author: author,
                 time: getNowTime(),
-                applaud: 1, // 默认自己推自己一下
+                applaud: 1,
                 smite: 0,
                 content: content,
                 replies: []
@@ -703,9 +585,6 @@ a:hover {
         });
     }
 
-    // ==========================================
-    // 3. 辅助工具
-    // ==========================================
     function esc(str) {
         return String(str == null ? '' : str).replace(/[&<>"']/g, function (c) {
             return { '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[c];
@@ -714,32 +593,73 @@ a:hover {
 
     function getNowTime() {
         const d = new Date();
-        // 强行包装成 1998 年的样子（取月和日，强行替换年份）
         const pad = n => n < 10 ? '0' + n : n;
         return `1998/${pad(d.getMonth()+1)}/${pad(d.getDate())} ${pad(d.getHours())}:${pad(d.getMinutes())}`;
     }
 
     // ==========================================
-    // 4. 启动与加载界面交互
+    // 3. 启动与 Loading 交互
     // ==========================================
-    
-    // 修复点：把加载界面的点击事件放在路由启动之前，确保能正常触发
     document.addEventListener('DOMContentLoaded', function() {
         const loadingScreen = document.getElementById('loading-screen');
         const enterBtn = document.getElementById('enter-btn');
+        const terminalOutput = document.getElementById('terminal-output');
 
-        if (enterBtn && loadingScreen) {
-            enterBtn.addEventListener('click', function() {
-                loadingScreen.classList.add('fade-out');
-                setTimeout(function() {
-                    loadingScreen.style.display = 'none';
-                }, 800); 
-            });
-        }
-
+        // 如果需要跳过加载（例如直接带链接进来）
         if (window.location.hash && window.location.hash !== '#/' && window.location.hash !== '') {
             loadingScreen.style.display = 'none';
+        } else {
+            // 开始打字机效果
+            const bootSequence = [
+                "N7LMR BBS NODE v2.1 - 1998 Edition",
+                "Copyright (c) 1987-1998 Lemul Ramon. All Rights Reserved.",
+                "",
+                "> INITIALIZING SYSTEM...",
+                "> MOUNTING LOCAL STORAGE...",
+                "> ATDT 555-0198 (DIALING...)",
+                "> CARRIER DETECTED.",
+                "> CONNECT 56000/ARQ/V90/LAPM/V42BIS",
+                "> VERIFYING CALLSIGN... N7LMR",
+                "> ACCESS GRANTED.",
+                "",
+                "> LOADING MESSAGE BOARDS...",
+                "  [===============] 100%",
+                "",
+                "> READY_"
+            ];
+
+            let currentLine = 0;
+            let outputText = "";
+
+            function typeLine() {
+                if (currentLine < bootSequence.length) {
+                    outputText += bootSequence[currentLine] + "<br>";
+                    // 如果到了最后一行，加上闪烁光标
+                    if (currentLine === bootSequence.length - 1) {
+                        terminalOutput.innerHTML = outputText.replace("_", "") + '<span class="cursor"></span>';
+                    } else {
+                        terminalOutput.innerHTML = outputText;
+                    }
+                    currentLine++;
+                    // 模拟老式终端的输出延迟
+                    setTimeout(typeLine, Math.random() * 200 + 100);
+                } else {
+                    // 打字结束，显示进入按钮
+                    enterBtn.style.display = 'inline-block';
+                }
+            }
+
+            // 开始执行
+            setTimeout(typeLine, 300);
         }
+
+        // 点击按钮进入
+        enterBtn.addEventListener('click', function() {
+            loadingScreen.classList.add('fade-out');
+            setTimeout(function() {
+                loadingScreen.style.display = 'none';
+            }, 800); 
+        });
     });
 
     window.addEventListener('hashchange', router);
