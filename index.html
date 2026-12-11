@@ -260,42 +260,69 @@ a:hover { color: #FF0000; }
     font: 13px "Courier New", monospace;
     letter-spacing: 3px;
 }
-/* 重新接入时的彩色数字花屏：只覆盖登录界面，不出现眼睛 */
+/* 重新接入时的模拟接收故障：粗黑白条纹、斜向干扰带与雪花点 */
 #boot-glitch {
     display: none;
     position: fixed;
     inset: 0;
     z-index: 10001;
     pointer-events: none;
-    mix-blend-mode: screen;
-    background:
-        repeating-linear-gradient(0deg, transparent 0 5px, rgba(255,255,255,.20) 5px 7px),
-        repeating-linear-gradient(90deg, rgba(255,0,80,.24) 0 9px, rgba(0,220,255,.24) 9px 18px, rgba(255,230,0,.20) 18px 27px, transparent 27px 36px),
-        repeating-conic-gradient(from 90deg, rgba(255,0,0,.65) 0 25%, rgba(0,255,255,.55) 0 50%, rgba(255,255,0,.5) 0 75%, rgba(180,0,255,.55) 0 100%) 0 0 / 34px 26px;
+    overflow: hidden;
     opacity: 0;
+    background-color: rgba(0,0,0,.72);
+    background-image:
+        /* 明显的斜向黑白宽条纹 */
+        repeating-linear-gradient(-7deg,
+            rgba(0,0,0,.96) 0px, rgba(0,0,0,.96) 5px,
+            rgba(210,210,210,.16) 6px, rgba(210,210,210,.16) 8px,
+            rgba(15,15,15,.94) 9px, rgba(15,15,15,.94) 72px,
+            rgba(170,135,35,.52) 73px, rgba(170,135,35,.52) 77px,
+            rgba(0,0,0,.96) 78px, rgba(0,0,0,.96) 84px,
+            transparent 85px, transparent 148px),
+        repeating-linear-gradient(0deg, rgba(255,255,255,.16) 0 1px, transparent 1px 4px);
+}
+#boot-glitch::before {
+    content: "";
+    position: absolute;
+    inset: -20%;
+    background-image:
+        radial-gradient(circle, rgba(255,255,255,.78) 0 1px, transparent 1.5px),
+        radial-gradient(circle, rgba(210,210,210,.55) 0 1px, transparent 1.7px);
+    background-size: 31px 27px, 47px 39px;
+    background-position: 2px 4px, 17px 11px;
+    opacity: .5;
+    animation: boot-snow  .13s steps(2,end) infinite;
+}
+#boot-glitch::after {
+    content: "";
+    position: absolute;
+    left: -5%; right: -5%; top: 0; height: 100%;
+    background: repeating-linear-gradient(0deg,
+        transparent 0 35px,
+        rgba(255,255,255,.18) 36px 39px,
+        transparent 40px 91px,
+        rgba(0,0,0,.8) 92px 99px,
+        transparent 100px 153px);
+    animation: boot-tear .24s steps(2,end) infinite;
 }
 #boot-glitch.active {
     display: block;
-    animation: boot-mosaic-burst 4.6s steps(1, end) forwards;
+    animation: boot-flash .42s steps(2,end) infinite;
 }
-@keyframes boot-mosaic-burst {
-    0%, 100% { opacity: 0; }
-    4% { opacity: .88; transform: translateX(0); }
-    7% { opacity: .18; transform: translateX(-8px); }
-    11% { opacity: .72; transform: translateX(5px); }
-    15% { opacity: .08; }
-    21% { opacity: .92; transform: translateX(-3px); }
-    25% { opacity: .28; }
-    31% { opacity: .78; transform: translateX(9px); }
-    36% { opacity: .12; }
-    44% { opacity: .84; transform: translateX(-6px); }
-    50% { opacity: .20; }
-    58% { opacity: .68; transform: translateX(3px); }
-    64% { opacity: .10; }
-    73% { opacity: .90; transform: translateX(-10px); }
-    79% { opacity: .22; }
-    87% { opacity: .62; transform: translateX(4px); }
-    93% { opacity: .08; }
+@keyframes boot-flash {
+    0%, 100% { opacity: .68; filter: contrast(1.35) brightness(.82); }
+    35% { opacity: .96; filter: contrast(1.9) brightness(1.18); }
+    70% { opacity: .78; filter: contrast(1.55) brightness(.95); }
+}
+@keyframes boot-snow {
+    0% { transform: translate(0,0); opacity: .28; }
+    50% { transform: translate(3%, -2%); opacity: .72; }
+    100% { transform: translate(-2%, 1%); opacity: .38; }
+}
+@keyframes boot-tear {
+    0% { transform: translateY(-3%) skewX(-2deg); }
+    50% { transform: translateY(2%) skewX(1deg); }
+    100% { transform: translateY(-1%) skewX(-1deg); }
 }
 
 /* 登录后残留的彩色马赛克、色偏条带与黑白雪花 */
@@ -369,14 +396,14 @@ a:hover { color: #FF0000; }
 .eye-glitch {
     position: fixed;
     z-index: 9999;
-    width: clamp(76px, 12vw, 158px);
-    max-height: 22vh;
+    width: clamp(100px, 16vw, 210px);
+    max-height: 28vh;
     object-fit: contain;
     opacity: 0;
     pointer-events: none;
     filter: grayscale(1) contrast(1.35);
     mix-blend-mode: screen;
-    animation: eye-appear .52s steps(2, end) forwards;
+    animation: eye-appear .85s steps(2, end) forwards;
 }
 @keyframes eye-appear {
     0% { opacity: 0; transform: translateX(-8px) scale(.96); }
@@ -830,6 +857,19 @@ a:hover { color: #FF0000; }
                 'images/灰女人.webp',
                 'images/灰女人.JPG',
                 'images/灰女人.PNG',
+                'iamge/灰女人',
+                'iamge/灰女人.jpg',
+                'iamge/灰女人.jpeg',
+                'iamge/灰女人.png',
+                'iamge/灰女人.gif',
+                'iamge/灰女人.webp',
+                'iamge/灰女人.JPG',
+                'iamge/灰女人.PNG',
+                'image/灰女人.jpg',
+                'image/灰女人.jpeg',
+                'image/灰女人.png',
+                'image/灰女人.gif',
+                'image/灰女人.webp'
             ];
             let imageIndex = 0;
             grayWomanImage.onerror = function() {
@@ -956,7 +996,14 @@ a:hover { color: #FF0000; }
         const terminalOutput = document.getElementById('terminal-output');
 
         // 如果需要跳过加载（例如直接带链接进来）
-        if (window.location.hash && window.location.hash !== '#/' && window.location.hash !== '') {
+        const reconnectingAfterShutdown = localStorage.getItem('gray_woman_shutdown') === '1' && localStorage.getItem('gray_woman_resolved') !== '1';
+        if (reconnectingAfterShutdown) {
+            loadingScreen.style.display = 'flex';
+            if (window.location.hash && window.location.hash !== '#/') {
+                history.replaceState(null, '', window.location.pathname + window.location.search + '#/');
+            }
+        }
+        if (!reconnectingAfterShutdown && window.location.hash && window.location.hash !== '#/' && window.location.hash !== '') {
             loadingScreen.style.display = 'none';
         } else {
             // 开始打字机效果
@@ -1023,12 +1070,9 @@ a:hover { color: #FF0000; }
     bootGlitch.id = 'boot-glitch';
     document.body.appendChild(bootGlitch);
     const signalWasInterrupted = localStorage.getItem('gray_woman_shutdown') === '1';
-    if (signalWasInterrupted) {
+    if (signalWasInterrupted && localStorage.getItem('gray_woman_resolved') !== '1') {
         interference.classList.add('active');
-        if (!window.location.hash || window.location.hash === '#/') {
-            bootGlitch.classList.add('active');
-            setTimeout(() => bootGlitch.classList.remove('active'), 4700);
-        }
+        bootGlitch.classList.add('active');
     }
 
     let eyeGlitchTimer = null;
@@ -1060,14 +1104,14 @@ a:hover { color: #FF0000; }
         ];
         Object.assign(eye.style, corners[Math.floor(Math.random() * corners.length)]);
         document.body.appendChild(eye);
-        setTimeout(() => eye.remove(), 650);
+        setTimeout(() => eye.remove(), 950);
     }
     function scheduleEyeGlitch() {
         if (localStorage.getItem('gray_woman_shutdown') !== '1' || localStorage.getItem('gray_woman_resolved') === '1') return;
         eyeGlitchTimer = setTimeout(() => {
             showEyeGlitch();
             scheduleEyeGlitch();
-        }, 11000 + Math.random() * 10000);
+        }, 7000 + Math.random() * 7000);
     }
 
     window.addEventListener('hashchange', router);
