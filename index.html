@@ -288,14 +288,14 @@ a:hover { color: #FF0000; }
     100% { transform: translateY(-1%) skewX(-1deg); }
 }
 
-/* 眼睛闪现（调高清晰度和不透明度） */
+/* 眼睛闪现 */
 .eye-glitch {
     position: fixed; z-index: 10005;
     width: clamp(120px, 20vw, 250px); max-height: 35vh;
     object-fit: contain; opacity: 0; pointer-events: none;
-    filter: grayscale(0.8) contrast(3) brightness(1.5); /* 更清晰 */
-    mix-blend-mode: normal; /* 去掉 screen 让它更实体 */
-    animation: eye-appear 1s steps(2, end) forwards; /* 持续时间 1s */
+    filter: grayscale(0.8) contrast(3) brightness(1.5);
+    mix-blend-mode: normal;
+    animation: eye-appear 1s steps(2, end) forwards;
 }
 @keyframes eye-appear {
     0% { opacity: 0; transform: scale(0.9); }
@@ -388,9 +388,9 @@ a:hover { color: #FF0000; }
     // ==========================================
     // 1. 数据存储 (LocalStorage)
     // ==========================================
-    const DB_KEY = 'bbs_posts_v3'; 
+    // 升级到 v4，强制刷新本地缓存，让 p6~p8 出现
+    const DB_KEY = 'bbs_posts_v4'; 
     
-    // 原文本完全保留，没有把“收到”写进底层数据，只在故障状态下动态替换
     const defaultPosts = [
         {
             id: 'p1',
@@ -422,7 +422,7 @@ a:hover { color: #FF0000; }
         },
         {
             id: 'p3',
-            pinned: false, // 原本并未置顶
+            pinned: false,
             title: '火星海盗计划3号探测器任務圓滿完成',
             author: 'L·R',
             time: '1992/12/08 04:07',
@@ -430,7 +430,6 @@ a:hover { color: #FF0000; }
             smite: 0,
             content: '人類第三次接觸火星的嘗試\n\n恐懼並不會因我成為專屬的存在\n也不會因為不曾留意就消失不見\n於是我和大家一起消滅了“祂”\n將恐懼封鎖在毀滅之前\n\n\n我的朋友 你知道天空的邊界在哪嗎。',
             replies: [
-                // 原文本
                 { author: 'L·R', time: '1992/12/08 04:15', text: '你的電波就由我替你傳達。' } 
             ]
         },
@@ -559,11 +558,9 @@ REMARKS:
 
     // 视图 1：首页列表
     function renderIndex() {
-        // 判断是否处于故障状态
         const isGlitching = localStorage.getItem('gray_woman_shutdown') === '1' && localStorage.getItem('gray_woman_resolved') !== '1';
 
         let sortedPosts = [...posts].sort((a, b) => {
-            // 如果处于故障状态，p3 强制置顶
             if (isGlitching) {
                 if (a.id === 'p3' && b.id !== 'p3') return -1;
                 if (a.id !== 'p3' && b.id === 'p3') return 1;
@@ -617,7 +614,6 @@ REMARKS:
     function renderUser() {
         const isGlitching = localStorage.getItem('gray_woman_shutdown') === '1' && localStorage.getItem('gray_woman_resolved') !== '1';
         
-        // 如果是故障状态，渲染变异界面
         if (isGlitching) {
             app.innerHTML = `
                 <div class="bbs-container">
@@ -651,7 +647,6 @@ REMARKS:
             return;
         }
 
-        // 正常用户界面
         app.innerHTML = `
             <div class="bbs-container">
                 <div class="info-row">
@@ -689,7 +684,6 @@ REMARKS:
     function renderAbout() {
         const isGlitching = localStorage.getItem('gray_woman_shutdown') === '1' && localStorage.getItem('gray_woman_resolved') !== '1';
         
-        // 故障状态下，全白底黑字警告
         if (isGlitching) {
             app.innerHTML = `
                 <div class="watching-you-box">
@@ -699,7 +693,6 @@ REMARKS:
             return;
         }
 
-        // 正常关于本站
         app.innerHTML = `
             <div class="bbs-container">
                 <div class="info-row">
@@ -738,9 +731,8 @@ REMARKS:
         if (isResolving) {
             localStorage.removeItem('gray_woman_shutdown');
             localStorage.setItem('gray_woman_resolved', '1');
-            isGlitching = false; // 立即恢复本页面的渲染
+            isGlitching = false; 
 
-            // 清除眼睛和雪花
             if (eyeGlitchTimer) clearTimeout(eyeGlitchTimer);
             document.querySelectorAll('.eye-glitch').forEach(eye => eye.remove());
             const bootGlitch = document.getElementById('boot-glitch');
@@ -768,6 +760,18 @@ REMARKS:
                 <span>${displayTxt}</span>
             </div>
         `}).join('');
+
+        // 处理正文渲染（修复 p5 的 <pre> 标签被转义的问题）
+        let bodyHtml = post.content;
+        if (bodyHtml.includes('<pre')) {
+            // 如果用户手动写了 pre，直接放行，不转义不替换，保留换行
+            bodyHtml = bodyHtml;
+        } else {
+            // 普通帖子依然转义并换行
+            bodyHtml = (isResolving || localStorage.getItem('gray_woman_resolved') === '1') 
+                ? esc(post.content).replace(/\n/g, '<br>') 
+                : esc(post.content).replace(/祂/g, '<button type="button" class="entity-trigger" aria-label="查看图像">祂</button>').replace(/\n/g, '<br>');
+        }
 
         app.innerHTML = `
             <div class="bbs-container">
@@ -810,9 +814,7 @@ REMARKS:
                 <div class="content-area">
                     <h2 style="margin-top:0; color:#FFFF00; font-size:20px;">${esc(post.title)}</h2>
                     <hr style="border: 1px solid #6688CC; margin-bottom: 15px;">
-                    ${(isResolving || localStorage.getItem('gray_woman_resolved') === '1') 
-                        ? esc(post.content).replace(/\n/g, '<br>') 
-                        : esc(post.content).replace(/祂/g, '<button type="button" class="entity-trigger" aria-label="查看图像">祂</button>').replace(/\n/g, '<br>')}
+                    ${bodyHtml}
                         
                     ${post.content.includes('祂') && !(isResolving || localStorage.getItem('gray_woman_resolved') === '1') ? `
                     <div class="gray-woman-overlay" id="gray-woman-overlay" role="dialog" aria-modal="true" aria-label="灰女人">
@@ -848,7 +850,6 @@ REMARKS:
             </div>
         `;
 
-        // 绑定灰女人的点击逻辑
         const entityTrigger = document.querySelector('.entity-trigger');
         const grayWomanOverlay = document.getElementById('gray-woman-overlay');
         if (entityTrigger && grayWomanOverlay) {
@@ -881,9 +882,8 @@ REMARKS:
                     grayWomanImage.src = imageCandidates[0];
                 }
                 
-                // 7. 需求：逐渐放大并自动关闭
                 grayWomanImage.classList.add('zoom-effect');
-                autoCloseTimer = setTimeout(shutdownSite, 4000); // 4秒后自动关闭
+                autoCloseTimer = setTimeout(shutdownSite, 4000); 
             });
 
             function shutdownSite() {
@@ -987,7 +987,6 @@ REMARKS:
         
         if (reconnectingAfterShutdown) {
             loadingScreen.style.display = 'flex';
-            // 5. 需求：彩色色偏条带只在登录界面显示
             if (sigInter) {
                 sigInter.classList.add('active');
                 sigInter.style.display = 'block';
@@ -998,7 +997,6 @@ REMARKS:
         } else if (window.location.hash && window.location.hash !== '#/' && window.location.hash !== '') {
             loadingScreen.style.display = 'none';
         } else {
-            // 打字机效果
             const bootSequence = [
                 "N7LMR BBS NODE v2.1 - 1998 Edition",
                 "Copyright (c) 1987-1998 Lemul Ramon. All Rights Reserved.",
@@ -1037,9 +1035,7 @@ REMARKS:
         }
 
         enterBtn.addEventListener('click', function() {
-            // 进入网站时，关闭 Loading 界面的所有故障效果
             if (sigInter) sigInter.style.display = 'none';
-            // 保留并激活 boot-glitch（黑白雪花）在故障状态下的显示
             if (reconnectingAfterShutdown && bootGlitch) {
                 bootGlitch.classList.add('active');
             }
@@ -1051,7 +1047,6 @@ REMARKS:
         });
     });
 
-    // 全局黑白雪花撕裂层
     const bootGlitchLayer = document.createElement('div');
     bootGlitchLayer.id = 'boot-glitch';
     document.body.appendChild(bootGlitchLayer);
@@ -1082,10 +1077,9 @@ REMARKS:
         ];
         Object.assign(eye.style, corners[Math.floor(Math.random() * corners.length)]);
         document.body.appendChild(eye);
-        setTimeout(() => eye.remove(), 1100); // 持续 1s 左右
+        setTimeout(() => eye.remove(), 1100); 
     }
     
-    // 6. 需求：第一次出现的时间为 4s，之后随机
     let isFirstEye = true;
     function scheduleEyeGlitch() {
         if (localStorage.getItem('gray_woman_shutdown') !== '1' || localStorage.getItem('gray_woman_resolved') === '1') return;
