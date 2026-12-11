@@ -13,15 +13,13 @@
     position: fixed;
     inset: 0;
     z-index: 9999;
-    background-color: #0000AA; /* 图一的经典深蓝色 */
+    background-color: #0000AA;
     display: flex;
     justify-content: center;
     align-items: center;
     transition: opacity 0.8s ease, visibility 0.8s ease;
-    /* 扫描线效果 */
     background-image: repeating-linear-gradient(
-        to bottom,
-        transparent 0px, transparent 2px,
+        to bottom, transparent 0px, transparent 2px,
         rgba(0,0,0,0.2) 3px, rgba(0,0,0,0.2) 4px
     );
     font-family: "Courier New", monospace;
@@ -35,6 +33,8 @@
 
 /* 终端窗口 */
 .terminal-window {
+    position: relative;
+    z-index: 10000;
     width: 90%;
     max-width: 550px;
     color: #FFFFFF;
@@ -43,28 +43,28 @@
     text-shadow: 0 0 5px rgba(255,255,255,0.5);
 }
 
-.terminal-window p {
-    margin: 0;
-    min-height: 1.6em;
-}
+.terminal-window p { margin: 0; min-height: 1.6em; }
 
-/* 闪烁的光标 */
+/* 闪烁的光标与文字 */
 .cursor {
     display: inline-block;
-    width: 8px;
-    height: 15px;
+    width: 8px; height: 15px;
     background-color: #FFFF00;
     animation: blink 1s step-end infinite;
     vertical-align: middle;
     margin-left: 5px;
 }
-
+.blink-text {
+    color: #FFFF00;
+    font-weight: bold;
+    animation: blink 1s step-end infinite;
+}
 @keyframes blink {
     0%, 100% { opacity: 1; }
     50% { opacity: 0; }
 }
 
-/* 进入按钮（初始隐藏，打字结束后显示） */
+/* 进入按钮 */
 .enter-btn {
     display: none;
     margin-top: 30px;
@@ -79,273 +79,133 @@
     transition: all 0.2s;
     text-shadow: none;
 }
-
-.enter-btn:hover {
-    background: #FFFFFF;
-    color: #0000AA;
-}
+.enter-btn:hover { background: #FFFFFF; color: #0000AA; }
 
 /* ==========================================
    2. 主站全局样式
    ========================================== */
 * { box-sizing: border-box; }
-
 body {
     background-color: #e0e0e0;
     background-image: url('data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAQAAAAECAYAAACp8Z5+AAAAIklEQVQIW2NkQAKrVq36zwjjgzhhYWGMYAEYB8RmROaABADeOQ8CXl/xfgAAAABJRU5ErkJggg==');
     color: #000;
     font-family: "Times New Roman", Times, "Microsoft YaHei", "SimHei", sans-serif;
-    margin: 0;
-    padding: 20px;
+    margin: 0; padding: 20px;
 }
-
-a {
-    color: #0000EE;
-    text-decoration: underline;
-    cursor: pointer;
-}
-
+a { color: #0000EE; text-decoration: underline; cursor: pointer; }
 a:visited { color: #551A8B; }
 a:hover { color: #FF0000; }
 
 /* 顶部导航与外框 */
 .header-box {
-    max-width: 850px;
-    margin: 0 auto 15px auto;
-    border: 2px solid #808080;
-    background: #fff;
-    padding: 10px;
-    text-align: center;
+    max-width: 850px; margin: 0 auto 15px auto;
+    border: 2px solid #808080; background: #fff;
+    padding: 10px; text-align: center;
 }
-
-.header-box h1 {
-    font-size: 24px;
-    margin: 5px 0;
-    letter-spacing: 2px;
-}
-
-.nav-links {
-    margin-top: 10px;
-    font-size: 14px;
-}
-
+.header-box h1 { font-size: 24px; margin: 5px 0; letter-spacing: 2px; }
+.nav-links { margin-top: 10px; font-size: 14px; }
 .nav-links a { margin: 0 8px; }
 
 /* 深蓝色主界面 */
 .bbs-container {
-    max-width: 850px;
-    margin: 0 auto;
-    background-color: #0000AA;
-    color: #FFFFFF;
-    border: 2px solid #000;
-    box-shadow: 5px 5px 0 #808080;
-    padding: 0;
-    min-height: 500px;
+    max-width: 850px; margin: 0 auto;
+    background-color: #0000AA; color: #FFFFFF;
+    border: 2px solid #000; box-shadow: 5px 5px 0 #808080;
+    padding: 0; min-height: 500px;
     font-family: "Microsoft JhengHei", "PingFang TC", "Microsoft YaHei", sans-serif;
 }
 
 /* PTT 风格的信息行 */
-.info-row {
-    display: flex;
-    border-bottom: 1px solid #0000AA;
-}
-
+.info-row { display: flex; border-bottom: 1px solid #0000AA; }
 .info-label {
-    width: 80px;
-    background-color: #C0C0C0;
-    color: #000066;
-    text-align: center;
-    padding: 6px 0;
-    font-weight: bold;
-    font-size: 16px;
-    letter-spacing: 2px;
+    width: 80px; background-color: #C0C0C0; color: #000066;
+    text-align: center; padding: 6px 0;
+    font-weight: bold; font-size: 16px; letter-spacing: 2px;
     flex-shrink: 0;
 }
-
 .info-value {
-    flex-grow: 1;
-    background-color: #0000AA;
-    color: #FFFFFF;
-    padding: 6px 10px;
-    font-size: 16px;
+    flex-grow: 1; background-color: #0000AA; color: #FFFFFF;
+    padding: 6px 10px; font-size: 16px;
 }
-
 .info-value a { color: #FFFF00; text-decoration: none; }
 .info-value a:hover { text-decoration: underline; }
-
 .info-value .push-count { color: #FFFFFF; }
 .info-value .boo-count { color: #FF6666; }
 
-/* 隐藏线索：点击“祂”查看相关图像 */
+/* 隐藏线索 */
 .entity-trigger {
-    display: inline;
-    padding: 0 2px;
-    border: 0;
-    background: transparent;
-    color: #777777;
-    font: inherit;
-    cursor: pointer;
-    text-decoration: underline;
-    text-decoration-style: dotted;
-    text-underline-offset: 3px;
+    display: inline; padding: 0 2px; border: 0;
+    background: transparent; color: #777777; font: inherit;
+    cursor: pointer; text-decoration: underline;
+    text-decoration-style: dotted; text-underline-offset: 3px;
 }
-.entity-trigger:hover,
-.entity-trigger:focus {
-    color: #BBBBBB;
-    outline: none;
+.entity-trigger:hover, .entity-trigger:focus {
+    color: #BBBBBB; outline: none;
     text-shadow: 0 0 5px rgba(190,190,190,0.65);
 }
+
+/* 灰女人图片遮罩 */
 .gray-woman-overlay {
-    display: none;
-    position: fixed;
-    inset: 0;
-    z-index: 10000;
-    align-items: center;
-    justify-content: center;
-    padding: 3vh 2vw;
-    background: rgba(0,0,0,0.98);
+    display: none; position: fixed; inset: 0; z-index: 10000;
+    align-items: center; justify-content: center;
+    padding: 3vh 2vw; background: rgba(0,0,0,0.98);
 }
 .gray-woman-overlay.open { display: flex; }
 .gray-woman-dialog {
-    position: relative;
-    width: 96vw;
-    height: 94vh;
-    max-width: 1600px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    text-align: center;
-    color: #AAAAAA;
-    font-family: "Courier New", monospace;
+    position: relative; width: 96vw; height: 94vh; max-width: 1600px;
+    display: flex; align-items: center; justify-content: center;
+    text-align: center; color: #AAAAAA; font-family: "Courier New", monospace;
 }
 .gray-woman-dialog img {
-    display: block;
-    max-width: 96vw;
-    max-height: 91vh;
-    width: auto;
-    height: auto;
-    margin: auto;
-    object-fit: contain;
-    /* 淡灰色底框让纯黑照片的边缘仍然可见 */
-    background: #b8b8b8;
-    border: 1px solid #d0d0d0;
-    outline: 1px solid #555;
-    box-shadow: 0 0 35px rgba(255,255,255,0.18);
+    display: block; max-width: 96vw; max-height: 91vh;
+    width: auto; height: auto; margin: auto; object-fit: contain;
+    background: #b8b8b8; border: 1px solid #d0d0d0;
+    outline: 1px solid #555; box-shadow: 0 0 35px rgba(255,255,255,0.18);
 }
 .gray-woman-close {
-    position: fixed;
-    top: 18px;
-    right: 22px;
-    z-index: 2;
-    border: 1px solid #888;
-    background: #080808;
-    color: #DDD;
-    padding: 7px 14px;
-    cursor: pointer;
-    font: 14px "Courier New", monospace;
-    letter-spacing: 1px;
+    position: fixed; top: 18px; right: 22px; z-index: 2;
+    border: 1px solid #888; background: #080808; color: #DDD;
+    padding: 7px 14px; cursor: pointer;
+    font: 14px "Courier New", monospace; letter-spacing: 1px;
 }
 .gray-woman-close:hover { background: #333; color: #FFF; }
 .gray-woman-error { padding: 30px; border: 1px solid #555; }
 
-/* 关闭图像后，当前页面进入断线状态；下次载入时出现短暂信号干扰 */
-.gray-woman-overlay.shutdown {
-    display: flex;
-    background: #000;
+/* 照片放大并黑屏的动画 */
+.gray-woman-dialog img.zoom-effect {
+    animation: zoom-in-auto-close 4s forwards;
 }
+@keyframes zoom-in-auto-close {
+    0% { transform: scale(1); filter: grayscale(1) contrast(1); opacity: 1; }
+    80% { transform: scale(6); filter: grayscale(1) contrast(2.5) blur(2px); opacity: 0.9; }
+    100% { transform: scale(12); filter: grayscale(1) contrast(3) blur(5px); opacity: 0; }
+}
+
+/* 关闭图像后的断线状态 */
+.gray-woman-overlay.shutdown { display: flex; background: #000; }
 .gray-woman-overlay.shutdown .gray-woman-dialog { display: none; }
 .gray-woman-overlay.shutdown::after {
     content: "NO CARRIER  /  SYSTEM OFFLINE";
-    color: #777;
-    font: 13px "Courier New", monospace;
-    letter-spacing: 3px;
-}
-/* 重新接入时的模拟接收故障：粗黑白条纹、斜向干扰带与雪花点 */
-#boot-glitch {
-    display: none;
-    position: fixed;
-    inset: 0;
-    z-index: 10001;
-    pointer-events: none;
-    overflow: hidden;
-    opacity: 0;
-    background-color: rgba(0,0,0,.72);
-    background-image:
-        /* 明显的斜向黑白宽条纹 */
-        repeating-linear-gradient(-7deg,
-            rgba(0,0,0,.96) 0px, rgba(0,0,0,.96) 5px,
-            rgba(210,210,210,.16) 6px, rgba(210,210,210,.16) 8px,
-            rgba(15,15,15,.94) 9px, rgba(15,15,15,.94) 72px,
-            rgba(170,135,35,.52) 73px, rgba(170,135,35,.52) 77px,
-            rgba(0,0,0,.96) 78px, rgba(0,0,0,.96) 84px,
-            transparent 85px, transparent 148px),
-        repeating-linear-gradient(0deg, rgba(255,255,255,.16) 0 1px, transparent 1px 4px);
-}
-#boot-glitch::before {
-    content: "";
-    position: absolute;
-    inset: -20%;
-    background-image:
-        radial-gradient(circle, rgba(255,255,255,.78) 0 1px, transparent 1.5px),
-        radial-gradient(circle, rgba(210,210,210,.55) 0 1px, transparent 1.7px);
-    background-size: 31px 27px, 47px 39px;
-    background-position: 2px 4px, 17px 11px;
-    opacity: .5;
-    animation: boot-snow  .13s steps(2,end) infinite;
-}
-#boot-glitch::after {
-    content: "";
-    position: absolute;
-    left: -5%; right: -5%; top: 0; height: 100%;
-    background: repeating-linear-gradient(0deg,
-        transparent 0 35px,
-        rgba(255,255,255,.18) 36px 39px,
-        transparent 40px 91px,
-        rgba(0,0,0,.8) 92px 99px,
-        transparent 100px 153px);
-    animation: boot-tear .24s steps(2,end) infinite;
-}
-#boot-glitch.active {
-    display: block;
-    animation: boot-flash .42s steps(2,end) infinite;
-}
-@keyframes boot-flash {
-    0%, 100% { opacity: .68; filter: contrast(1.35) brightness(.82); }
-    35% { opacity: .96; filter: contrast(1.9) brightness(1.18); }
-    70% { opacity: .78; filter: contrast(1.55) brightness(.95); }
-}
-@keyframes boot-snow {
-    0% { transform: translate(0,0); opacity: .28; }
-    50% { transform: translate(3%, -2%); opacity: .72; }
-    100% { transform: translate(-2%, 1%); opacity: .38; }
-}
-@keyframes boot-tear {
-    0% { transform: translateY(-3%) skewX(-2deg); }
-    50% { transform: translateY(2%) skewX(1deg); }
-    100% { transform: translateY(-1%) skewX(-1deg); }
+    color: #777; font: 13px "Courier New", monospace; letter-spacing: 3px;
 }
 
-/* 登录后残留的彩色马赛克、色偏条带与黑白雪花 */
+/* ==========================================
+   3. 全局故障干扰层
+   ========================================== */
+/* 彩色马赛克（仅在 Loading 界面出现） */
 #signal-interference {
     display: none;
-    position: fixed;
-    inset: 0;
-    z-index: 9998;
-    pointer-events: none;
-    opacity: 0;
-    overflow: hidden;
+    position: absolute; /* 限制在 #loading-screen 内 */
+    inset: 0; z-index: 9998;
+    pointer-events: none; opacity: 0; overflow: hidden;
     background-color: rgba(20,20,20,.10);
     background-image:
         repeating-linear-gradient(0deg, rgba(255,255,255,.22) 0 1px, transparent 1px 3px),
         repeating-linear-gradient(90deg, rgba(255,0,70,.20) 0 5px, rgba(0,220,255,.18) 5px 10px, rgba(255,230,0,.16) 10px 15px, transparent 15px 21px),
         repeating-conic-gradient(rgba(255,255,255,.18) 0 25%, rgba(0,0,0,.16) 0 50%) 0 0 / 7px 7px;
 }
-#signal-interference::before,
-#signal-interference::after {
-    content: "";
-    position: absolute;
-    inset: -10%;
-    pointer-events: none;
+#signal-interference::before, #signal-interference::after {
+    content: ""; position: absolute; inset: -10%; pointer-events: none;
 }
 #signal-interference::before {
     background:
@@ -355,16 +215,10 @@ a:hover { color: #FF0000; }
 }
 #signal-interference::after {
     background: repeating-linear-gradient(0deg, transparent 0 3px, rgba(255,255,255,.35) 3px 4px, transparent 4px 8px);
-    mix-blend-mode: screen;
-    animation: snow-jitter .19s steps(2, end) infinite;
+    mix-blend-mode: screen; animation: snow-jitter .19s steps(2, end) infinite;
 }
 #signal-interference.active {
-    display: block;
-    animation: signal-flicker .22s steps(2, end) infinite;
-}
-#signal-interference.restoring {
-    display: block;
-    animation: signal-fade 2.4s steps(8, end) forwards;
+    display: block; animation: signal-flicker .22s steps(2, end) infinite;
 }
 @keyframes signal-flicker {
     0% { opacity: .16; filter: contrast(1.2) saturate(1.3); }
@@ -385,103 +239,96 @@ a:hover { color: #FF0000; }
     50% { transform: translate(-1%, 1%); opacity: .8; }
     100% { transform: translate(2%, 0); opacity: .25; }
 }
-@keyframes signal-fade {
-    0% { opacity: .72; }
-    35% { opacity: .42; }
-    70% { opacity: .16; }
+
+/* 黑白雪花撕裂（在进入网站后全局出现） */
+#boot-glitch {
+    display: none; position: fixed; inset: 0; z-index: 10001;
+    pointer-events: none; overflow: hidden; opacity: 0;
+    background-color: rgba(0,0,0,.72);
+    background-image:
+        repeating-linear-gradient(-7deg,
+            rgba(0,0,0,.96) 0px, rgba(0,0,0,.96) 5px,
+            rgba(210,210,210,.16) 6px, rgba(210,210,210,.16) 8px,
+            rgba(15,15,15,.94) 9px, rgba(15,15,15,.94) 72px,
+            rgba(170,135,35,.52) 73px, rgba(170,135,35,.52) 77px,
+            rgba(0,0,0,.96) 78px, rgba(0,0,0,.96) 84px,
+            transparent 85px, transparent 148px),
+        repeating-linear-gradient(0deg, rgba(255,255,255,.16) 0 1px, transparent 1px 4px);
+}
+#boot-glitch::before {
+    content: ""; position: absolute; inset: -20%;
+    background-image:
+        radial-gradient(circle, rgba(255,255,255,.78) 0 1px, transparent 1.5px),
+        radial-gradient(circle, rgba(210,210,210,.55) 0 1px, transparent 1.7px);
+    background-size: 31px 27px, 47px 39px;
+    background-position: 2px 4px, 17px 11px;
+    opacity: .5; animation: boot-snow .13s steps(2,end) infinite;
+}
+#boot-glitch::after {
+    content: ""; position: absolute; left: -5%; right: -5%; top: 0; height: 100%;
+    background: repeating-linear-gradient(0deg,
+        transparent 0 35px, rgba(255,255,255,.18) 36px 39px,
+        transparent 40px 91px, rgba(0,0,0,.8) 92px 99px, transparent 100px 153px);
+    animation: boot-tear .24s steps(2,end) infinite;
+}
+#boot-glitch.active { display: block; animation: boot-flash .42s steps(2,end) infinite; }
+@keyframes boot-flash {
+    0%, 100% { opacity: .68; filter: contrast(1.35) brightness(.82); }
+    35% { opacity: .96; filter: contrast(1.9) brightness(1.18); }
+    70% { opacity: .78; filter: contrast(1.55) brightness(.95); }
+}
+@keyframes boot-snow {
+    0% { transform: translate(0,0); opacity: .28; }
+    50% { transform: translate(3%, -2%); opacity: .72; }
+    100% { transform: translate(-2%, 1%); opacity: .38; }
+}
+@keyframes boot-tear {
+    0% { transform: translateY(-3%) skewX(-2deg); }
+    50% { transform: translateY(2%) skewX(1deg); }
+    100% { transform: translateY(-1%) skewX(-1deg); }
+}
+
+/* 眼睛闪现（调高清晰度和不透明度） */
+.eye-glitch {
+    position: fixed; z-index: 10005;
+    width: clamp(120px, 20vw, 250px); max-height: 35vh;
+    object-fit: contain; opacity: 0; pointer-events: none;
+    filter: grayscale(0.8) contrast(3) brightness(1.5); /* 更清晰 */
+    mix-blend-mode: normal; /* 去掉 screen 让它更实体 */
+    animation: eye-appear 1s steps(2, end) forwards; /* 持续时间 1s */
+}
+@keyframes eye-appear {
+    0% { opacity: 0; transform: scale(0.9); }
+    20% { opacity: 1; transform: scale(1); }
+    50% { opacity: 1; }
+    80% { opacity: 0.8; }
     100% { opacity: 0; }
 }
 
-/* 眼睛只在登录完成后的论坛页面偶尔短暂闪现 */
-.eye-glitch {
-    position: fixed;
-    z-index: 9999;
-    width: clamp(100px, 16vw, 210px);
-    max-height: 28vh;
-    object-fit: contain;
-    opacity: 0;
-    pointer-events: none;
-    filter: grayscale(1) contrast(1.35);
-    mix-blend-mode: screen;
-    animation: eye-appear .85s steps(2, end) forwards;
-}
-@keyframes eye-appear {
-    0% { opacity: 0; transform: translateX(-8px) scale(.96); }
-    18% { opacity: .82; }
-    36% { opacity: .12; transform: translateX(5px) scale(1.02); }
-    58% { opacity: .9; }
-    78% { opacity: .38; }
-    100% { opacity: 0; transform: translateX(0) scale(1); }
-}
-
-/* 内容区与留言区 */
-.content-area {
-    padding: 15px 20px;
-    line-height: 1.6;
-    font-size: 16px;
-    white-space: pre-wrap;
-}
-
+/* ==========================================
+   4. 内容区、留言与表单
+   ========================================== */
+.content-area { padding: 15px 20px; line-height: 1.6; font-size: 16px; white-space: pre-wrap; }
 .reply-list { padding: 0 20px 20px 20px; }
-
-.reply-item {
-    border-top: 1px dashed #6688CC;
-    padding: 10px 0;
-    font-size: 15px;
-}
-
+.reply-item { border-top: 1px dashed #6688CC; padding: 10px 0; font-size: 15px; }
 .reply-author { color: #FFFF00; font-weight: bold; margin-right: 10px; }
 .reply-time { color: #AACCFF; font-size: 13px; margin-right: 10px; }
 
-/* 表单与复古按钮 */
-.form-area {
-    background-color: #fff;
-    color: #000;
-    padding: 15px;
-    border-top: 3px double #808080;
-}
-
-.form-area h3 {
-    margin-top: 0;
-    font-size: 16px;
-    border-bottom: 1px solid #ccc;
-    padding-bottom: 5px;
-}
-
+.form-area { background-color: #fff; color: #000; padding: 15px; border-top: 3px double #808080; }
+.form-area h3 { margin-top: 0; font-size: 16px; border-bottom: 1px solid #ccc; padding-bottom: 5px; }
 .form-group { margin-bottom: 10px; }
 .form-group label { display: inline-block; width: 80px; font-weight: bold; }
-
-.form-group input[type="text"],
-.form-group textarea {
-    width: calc(100% - 90px);
-    border: 2px inset #ccc;
-    padding: 5px;
-    font-family: "Courier New", monospace;
-    font-size: 14px;
-    background: #fdfdfd;
+.form-group input[type="text"], .form-group textarea {
+    width: calc(100% - 90px); border: 2px inset #ccc; padding: 5px;
+    font-family: "Courier New", monospace; font-size: 14px; background: #fdfdfd;
 }
-
 .form-group textarea { height: 80px; resize: vertical; vertical-align: top; }
-
 .btn-submit {
-    font-family: "Times New Roman", serif;
-    font-size: 14px;
-    background-color: #D4D0C8;
-    border-top: 2px solid #FFF;
-    border-left: 2px solid #FFF;
-    border-right: 2px solid #404040;
-    border-bottom: 2px solid #404040;
-    padding: 4px 15px;
-    cursor: pointer;
-    margin-left: 85px;
+    font-family: "Times New Roman", serif; font-size: 14px; background-color: #D4D0C8;
+    border-top: 2px solid #FFF; border-left: 2px solid #FFF; border-right: 2px solid #404040; border-bottom: 2px solid #404040;
+    padding: 4px 15px; cursor: pointer; margin-left: 85px;
 }
-
-.btn-submit:active {
-    border-top: 2px solid #404040;
-    border-left: 2px solid #404040;
-    border-right: 2px solid #FFF;
-    border-bottom: 2px solid #FFF;
-}
+.btn-submit:active { border-top: 2px solid #404040; border-left: 2px solid #404040; border-right: 2px solid #FFF; border-bottom: 2px solid #FFF; }
 
 /* 表格式列表 */
 .table-list { width: 100%; border-collapse: collapse; font-size: 15px; }
@@ -492,12 +339,25 @@ a:hover { color: #FF0000; }
 
 .footer-box { max-width: 850px; margin: 15px auto; text-align: center; font-size: 12px; color: #555; }
 .footer-box a { color: #0000EE; }
+
+/* 全屏乱码警告 */
+.watching-you-box {
+    background: #fff; color: #000; height: 70vh;
+    display: flex; justify-content: center; align-items: center;
+    font-family: 'SimHei', 'Microsoft YaHei', sans-serif;
+    font-size: clamp(2rem, 6vw, 5rem);
+    font-weight: bold; text-align: center;
+    border: 2px solid #000; margin: 0 auto; max-width: 850px;
+    letter-spacing: 5px;
+}
 </style>
 </head>
 <body>
 
 <!-- BBS 风格 Loading 界面 -->
 <div id="loading-screen">
+    <!-- 彩色色偏条带，只在登录时显示 -->
+    <div id="signal-interference"></div>
     <div class="terminal-window">
         <div id="terminal-output"></div>
         <button class="enter-btn" id="enter-btn">[ 点击接入看板 ]</button>
@@ -530,6 +390,7 @@ a:hover { color: #FF0000; }
     // ==========================================
     const DB_KEY = 'bbs_posts_v3'; 
     
+    // 原文本完全保留，没有把“收到”写进底层数据，只在故障状态下动态替换
     const defaultPosts = [
         {
             id: 'p1',
@@ -541,7 +402,7 @@ a:hover { color: #FF0000; }
             smite: 1,
             content: '你好，我是系統管理員。\n目前開放了邀請製加入，登入賬號後可以進行討論。\n不要在帖子中打廣告和推銷，這裡沒有別人觀看。\n我會刪除。\n遇到問題郵箱聯繫，不要打電話。\n',
             replies: [
-                { author: 'OldTimer', time: '1992/12/08 05:25', text: '媽媽說她看了你的論文帖子之後網站就變得奇怪了哦，萊伊你最好檢查一下。' }，
+                { author: 'OldTimer', time: '1992/12/08 05:25', text: '媽媽說她看了你的論文帖子之後網站就變得奇怪了哦，萊伊你最好檢查一下。' },
                 { author: 'OldTimer', time: '1992/12/08 05:35', text: '好了好了，已經沒事了，再進入一次就恢復正常了。不過你今天居然早睡了哦?好好休息。' }
             ]
         },
@@ -561,7 +422,7 @@ a:hover { color: #FF0000; }
         },
         {
             id: 'p3',
-            pinned: false,
+            pinned: false, // 原本并未置顶
             title: '火星海盗计划3号探测器任務圓滿完成',
             author: 'L·R',
             time: '1992/12/08 04:07',
@@ -569,7 +430,8 @@ a:hover { color: #FF0000; }
             smite: 0,
             content: '人類第三次接觸火星的嘗試\n\n恐懼並不會因我成為專屬的存在\n也不會因為不曾留意就消失不見\n於是我和大家一起消滅了“祂”\n將恐懼封鎖在毀滅之前\n\n\n我的朋友 你知道天空的邊界在哪嗎。',
             replies: [
-                { author: 'L·R', time: '1992/12/08 04:15', text: '你的電波就由我替你傳達。' }
+                // 原文本
+                { author: 'L·R', time: '1992/12/08 04:15', text: '你的電波就由我替你傳達。' } 
             ]
         },
         {
@@ -584,7 +446,7 @@ a:hover { color: #FF0000; }
             replies: [
                 { author: 'OldTimer', time: '1993/02/20 19:20', text: '我仓库里有一根 6 米的铝杆。有点弯，要的话拿去。' }
             ]
-        }，
+        },
         {
             id: 'p5',
             pinned: false,
@@ -619,10 +481,10 @@ REMARKS:
 ==================================================
 </pre>`,
             replies: [
-                { author: 'L·R', time: '1993/03/27 11:30', text: 'QSL卡收到。......下次不要玩這種把戲了好嗎阿萊特，這只是只貓在叫。' }，
+                { author: 'L·R', time: '1993/03/27 11:30', text: 'QSL卡收到。......下次不要玩這種把戲了好嗎阿萊特，這只是只貓在叫。' },
                 { author: 'SOMEONE', time: '1993/03/27 11:33', text: '我還以為你喜歡貓呢。' }
             ]
-        }，
+        },
         {
             id: 'p6',
             pinned: false,
@@ -635,7 +497,7 @@ REMARKS:
             replies: [
                 { author: 'L·R', time: '1994/01/15 2:21', text: '......我並不想回復。' }
             ]
-        }，
+        },
         {
             id: 'p7',
             pinned: false,
@@ -648,7 +510,7 @@ REMARKS:
             replies: [
                 { author: 'L·R', time: '1994/02/20 19:20', text: '希望不是苦的。糖多放。' }
             ]
-        }，
+        },
         {
             id: 'p8',
             pinned: false,
@@ -675,10 +537,7 @@ REMARKS:
             saveDB();
         }
     }
-
-    function saveDB() {
-        localStorage.setItem(DB_KEY, JSON.stringify(posts));
-    }
+    function saveDB() { localStorage.setItem(DB_KEY, JSON.stringify(posts)); }
 
     // ==========================================
     // 2. 路由与视图渲染
@@ -689,22 +548,26 @@ REMARKS:
         const hash = location.hash.replace(/^#\/?/, '');
         const parts = hash.split('/');
 
-        if (parts[0] === 'post' && parts[1]) {
-            renderPost(parts[1]);
-        } else if (parts[0] === 'new') {
-            renderNewPost();
-        } else if (parts[0] === 'about') {
-            renderAbout();
-        } else if (parts[0] === 'user') {
-            renderUser();
-        } else {
-            renderIndex();
-        }
+        if (parts[0] === 'post' && parts[1]) renderPost(parts[1]);
+        else if (parts[0] === 'new') renderNewPost();
+        else if (parts[0] === 'about') renderAbout();
+        else if (parts[0] === 'user') renderUser();
+        else renderIndex();
+        
         window.scrollTo(0, 0);
     }
 
+    // 视图 1：首页列表
     function renderIndex() {
+        // 判断是否处于故障状态
+        const isGlitching = localStorage.getItem('gray_woman_shutdown') === '1' && localStorage.getItem('gray_woman_resolved') !== '1';
+
         let sortedPosts = [...posts].sort((a, b) => {
+            // 如果处于故障状态，p3 强制置顶
+            if (isGlitching) {
+                if (a.id === 'p3' && b.id !== 'p3') return -1;
+                if (a.id !== 'p3' && b.id === 'p3') return 1;
+            }
             if (a.pinned && !b.pinned) return -1;
             if (!a.pinned && b.pinned) return 1;
             return 0;
@@ -713,7 +576,7 @@ REMARKS:
         let rows = sortedPosts.map(p => `
             <tr>
                 <td width="50%">
-                    ${p.pinned ? '<b style="color:#FF0000;">[置顶]</b> ' : ''} 
+                    ${(p.pinned || (isGlitching && p.id === 'p3')) ? '<b style="color:#FF0000;">[置顶]</b> ' : ''} 
                     <a href="#/post/${p.id}">${esc(p.title)}</a>
                 </td>
                 <td>${esc(p.author)}</td>
@@ -750,7 +613,45 @@ REMARKS:
         `;
     }
 
+    // 视图 2：用户界面
     function renderUser() {
+        const isGlitching = localStorage.getItem('gray_woman_shutdown') === '1' && localStorage.getItem('gray_woman_resolved') !== '1';
+        
+        // 如果是故障状态，渲染变异界面
+        if (isGlitching) {
+            app.innerHTML = `
+                <div class="bbs-container">
+                    <div class="info-row">
+                        <div class="info-label">用户</div>
+                        <div class="info-value">USER PROFILE / ???</div>
+                    </div>
+                    <div class="content-area">
+                        <h2 style="margin-top:0; color:#FFFF00; font-size:20px;">"灰女人"</h2>
+                        <p style="color:#AACCFF; margin-top:-8px;">CALLSIGN: N7LMR　　HANDLE: ???</p>
+                        <p>“所有未知都值得聆听。”</p>
+                    </div>
+                    <div class="info-row"><div class="info-label">姓名</div><div class="info-value">"灰女人"</div></div>
+                    <div class="info-row"><div class="info-label">呼号</div><div class="info-value">N7LMR</div></div>
+                    <div class="info-row"><div class="info-label">代号</div><div class="info-value">Echo</div></div>
+                    <div class="info-row"><div class="info-label">出生</div><div class="info-value">1968/01/30</div></div>
+                    <div class="info-row"><div class="info-label">所在地</div><div class="info-value">Arkham, Massachusetts</div></div>
+                    <div class="info-row"><div class="info-label">身份</div><div class="info-value">信号生物</div></div>
+                    <div class="info-row"><div class="info-label">研究</div><div class="info-value">人类</div></div>
+                    <div class="info-row"><div class="info-label">兴趣</div><div class="info-value">人类</div></div>
+                    <div class="info-row"><div class="info-label">设备</div><div class="info-value">有机体</div></div>
+                    <div class="info-row"><div class="info-label">家庭</div><div class="info-value">█▚▞▚▞█▚▞▚▞█▚▞▚▞█▚▞▚▞█▚▞▚▞█▚▞▚▞█▚▞▚▞█▚▞▚▞█▚▞▚▞█▚▞▚▞</div></div>
+                    <div class="content-area">
+                        <h3 style="color:#FFFF00; margin-bottom:8px;">ABOUT THE OPERATOR</h3>
+                        <p>█▚▞▚▞█▚▞▚▞█▚▞▚▞█▚▞▚▞█▚▞▚▞█▚▞▚▞█▚▞▚▞█▚▞▚▞█▚▞▚▞█▚▞▚▞█▚▞▚▞█▚▞▚▞</p>
+                        <p style="color:#AACCFF; font-size:14px;">Last revised: █▚▞▚▞</p>
+                    </div>
+                    <div style="padding:0 20px 20px;"><a href="#/">&lt;&lt; 返回看板列表</a></div>
+                </div>
+            `;
+            return;
+        }
+
+        // 正常用户界面
         app.innerHTML = `
             <div class="bbs-container">
                 <div class="info-row">
@@ -784,7 +685,21 @@ REMARKS:
         `;
     }
 
+    // 视图 3：关于本站
     function renderAbout() {
+        const isGlitching = localStorage.getItem('gray_woman_shutdown') === '1' && localStorage.getItem('gray_woman_resolved') !== '1';
+        
+        // 故障状态下，全白底黑字警告
+        if (isGlitching) {
+            app.innerHTML = `
+                <div class="watching-you-box">
+                    WE ARE WATCHING YOU.
+                </div>
+            `;
+            return;
+        }
+
+        // 正常关于本站
         app.innerHTML = `
             <div class="bbs-container">
                 <div class="info-row">
@@ -813,37 +728,46 @@ REMARKS:
         `;
     }
 
+    // 视图 4：帖子详情
     function renderPost(id) {
         const post = posts.find(p => p.id === id);
-        // 关闭图像后重新进入网站，信号干扰持续到再次打开火星海盗计划3号帖子。
-        const imageDisabledForThisVisit = id === 'p3' && (localStorage.getItem('gray_woman_shutdown') === '1' || localStorage.getItem('gray_woman_resolved') === '1');
-        if (imageDisabledForThisVisit) {
+        let isGlitching = localStorage.getItem('gray_woman_shutdown') === '1' && localStorage.getItem('gray_woman_resolved') !== '1';
+
+        // 如果点开的是 p3（海盗计划），触发恢复
+        const isResolving = id === 'p3' && isGlitching;
+        if (isResolving) {
             localStorage.removeItem('gray_woman_shutdown');
             localStorage.setItem('gray_woman_resolved', '1');
+            isGlitching = false; // 立即恢复本页面的渲染
+
+            // 清除眼睛和雪花
             if (eyeGlitchTimer) clearTimeout(eyeGlitchTimer);
             document.querySelectorAll('.eye-glitch').forEach(eye => eye.remove());
-            const interference = document.getElementById('signal-interference');
-            if (interference) {
-                interference.classList.remove('active');
-                interference.classList.add('restoring');
-                setTimeout(() => {
-                    interference.classList.remove('restoring');
-                    interference.style.display = 'none';
-                }, 2500);
+            const bootGlitch = document.getElementById('boot-glitch');
+            if (bootGlitch) {
+                bootGlitch.classList.remove('active');
+                bootGlitch.style.display = 'none';
             }
         }
+
         if (!post) {
             app.innerHTML = `<div class="bbs-container" style="padding:20px;">找不到该文章。<br><br><a href="#/">返回列表</a></div>`;
             return;
         }
 
-        const repliesHTML = post.replies.map(r => `
+        // 回复渲染：如果是故障状态且是 p3，替换原文本并加闪烁
+        const repliesHTML = post.replies.map(r => {
+            let displayTxt = esc(r.text).replace(/\n/g, '<br>');
+            if (isGlitching && post.id === 'p3' && r.text === '你的電波就由我替你傳達。') {
+                displayTxt = '<span class="blink-text">收到。</span>';
+            }
+            return `
             <div class="reply-item">
                 <span class="reply-author">推 ${esc(r.author)}:</span>
                 <span class="reply-time">${esc(r.time)}</span>
-                <span>${esc(r.text).replace(/\n/g, '<br>')}</span>
+                <span>${displayTxt}</span>
             </div>
-        `).join('');
+        `}).join('');
 
         app.innerHTML = `
             <div class="bbs-container">
@@ -860,7 +784,7 @@ REMARKS:
                     <div class="info-value">${esc(post.time)}</div>
                 </div>
                 
-                ${post.pinned ? `
+                ${(post.pinned || (isGlitching && post.id === 'p3')) ? `
                 <div class="info-row">
                     <div class="info-label">状态</div>
                     <div class="info-value" style="color: #FF0000; font-weight: bold; letter-spacing: 1px;">★ 论坛置顶帖 ★</div>
@@ -886,8 +810,11 @@ REMARKS:
                 <div class="content-area">
                     <h2 style="margin-top:0; color:#FFFF00; font-size:20px;">${esc(post.title)}</h2>
                     <hr style="border: 1px solid #6688CC; margin-bottom: 15px;">
-                    ${(imageDisabledForThisVisit ? esc(post.content) : esc(post.content).replace(/祂/g, '<button type="button" class="entity-trigger" aria-label="查看图像">祂</button>')).replace(/\n/g, '<br>')}
-                    ${post.content.includes('祂') && !imageDisabledForThisVisit ? `
+                    ${(isResolving || localStorage.getItem('gray_woman_resolved') === '1') 
+                        ? esc(post.content).replace(/\n/g, '<br>') 
+                        : esc(post.content).replace(/祂/g, '<button type="button" class="entity-trigger" aria-label="查看图像">祂</button>').replace(/\n/g, '<br>')}
+                        
+                    ${post.content.includes('祂') && !(isResolving || localStorage.getItem('gray_woman_resolved') === '1') ? `
                     <div class="gray-woman-overlay" id="gray-woman-overlay" role="dialog" aria-modal="true" aria-label="灰女人">
                         <div class="gray-woman-dialog">
                             <button type="button" class="gray-woman-close" id="gray-woman-close">[ CLOSE X ]</button>
@@ -921,21 +848,19 @@ REMARKS:
             </div>
         `;
 
+        // 绑定灰女人的点击逻辑
         const entityTrigger = document.querySelector('.entity-trigger');
         const grayWomanOverlay = document.getElementById('gray-woman-overlay');
         if (entityTrigger && grayWomanOverlay) {
             const grayWomanImage = document.getElementById('gray-woman-image');
             const grayWomanError = document.getElementById('gray-woman-error');
             const imageCandidates = [
-                'images/灰女人.jpg',
-                'images/灰女人.jpeg',
-                'images/灰女人.png',
-                'images/灰女人.gif',
-                'images/灰女人.webp',
-                'images/灰女人.JPG',
-                'images/灰女人.PNG',
+                'images/灰女人.jpg', 'images/灰女人.jpeg', 'images/灰女人.png',
+                'images/灰女人.gif', 'images/灰女人.webp', 'images/灰女人.JPG', 'images/灰女人.PNG'
             ];
             let imageIndex = 0;
+            let autoCloseTimer = null;
+
             grayWomanImage.onerror = function() {
                 imageIndex++;
                 if (imageIndex < imageCandidates.length) {
@@ -949,13 +874,20 @@ REMARKS:
                 grayWomanImage.style.display = 'block';
                 grayWomanError.style.display = 'none';
             };
+            
             entityTrigger.addEventListener('click', function() {
                 grayWomanOverlay.classList.add('open');
                 if (!grayWomanImage.getAttribute('src')) {
                     grayWomanImage.src = imageCandidates[0];
                 }
+                
+                // 7. 需求：逐渐放大并自动关闭
+                grayWomanImage.classList.add('zoom-effect');
+                autoCloseTimer = setTimeout(shutdownSite, 4000); // 4秒后自动关闭
             });
+
             function shutdownSite() {
+                if (autoCloseTimer) clearTimeout(autoCloseTimer);
                 localStorage.setItem('gray_woman_shutdown', '1');
                 grayWomanOverlay.classList.add('shutdown');
                 grayWomanOverlay.classList.remove('open');
@@ -975,11 +907,7 @@ REMARKS:
             const text = document.getElementById('reply-text').value.trim();
             if (!author || !text) return;
 
-            post.replies.push({
-                author: author,
-                time: getNowTime(),
-                text: text
-            });
+            post.replies.push({ author: author, time: getNowTime(), text: text });
             saveDB();
             renderPost(id);
         });
@@ -1022,15 +950,9 @@ REMARKS:
             const content = document.getElementById('new-content').value.trim();
 
             const newPost = {
-                id: 'p' + Date.now(),
-                pinned: false,
-                title: title,
-                author: author,
-                time: getNowTime(),
-                applaud: 1,
-                smite: 0,
-                content: content,
-                replies: []
+                id: 'p' + Date.now(), pinned: false,
+                title: title, author: author, time: getNowTime(),
+                applaud: 1, smite: 0, content: content, replies: []
             };
 
             posts.unshift(newPost);
@@ -1058,19 +980,25 @@ REMARKS:
         const loadingScreen = document.getElementById('loading-screen');
         const enterBtn = document.getElementById('enter-btn');
         const terminalOutput = document.getElementById('terminal-output');
+        const sigInter = document.getElementById('signal-interference');
+        const bootGlitch = document.getElementById('boot-glitch');
 
-        // 如果需要跳过加载（例如直接带链接进来）
         const reconnectingAfterShutdown = localStorage.getItem('gray_woman_shutdown') === '1' && localStorage.getItem('gray_woman_resolved') !== '1';
+        
         if (reconnectingAfterShutdown) {
             loadingScreen.style.display = 'flex';
+            // 5. 需求：彩色色偏条带只在登录界面显示
+            if (sigInter) {
+                sigInter.classList.add('active');
+                sigInter.style.display = 'block';
+            }
             if (window.location.hash && window.location.hash !== '#/') {
                 history.replaceState(null, '', window.location.pathname + window.location.search + '#/');
             }
-        }
-        if (!reconnectingAfterShutdown && window.location.hash && window.location.hash !== '#/' && window.location.hash !== '') {
+        } else if (window.location.hash && window.location.hash !== '#/' && window.location.hash !== '') {
             loadingScreen.style.display = 'none';
         } else {
-            // 开始打字机效果
+            // 打字机效果
             const bootSequence = [
                 "N7LMR BBS NODE v2.1 - 1998 Edition",
                 "Copyright (c) 1987-1998 Lemul Ramon. All Rights Reserved.",
@@ -1088,36 +1016,34 @@ REMARKS:
                 "",
                 "> READY_"
             ];
-
             let currentLine = 0;
             let outputText = "";
 
             function typeLine() {
                 if (currentLine < bootSequence.length) {
                     outputText += bootSequence[currentLine] + "<br>";
-                    // 如果到了最后一行，加上闪烁光标
                     if (currentLine === bootSequence.length - 1) {
                         terminalOutput.innerHTML = outputText.replace("_", "") + '<span class="cursor"></span>';
                     } else {
                         terminalOutput.innerHTML = outputText;
                     }
                     currentLine++;
-                    // 模拟老式终端的输出延迟
                     setTimeout(typeLine, Math.random() * 200 + 100);
                 } else {
-                    // 打字结束，显示进入按钮
                     enterBtn.style.display = 'inline-block';
                 }
             }
-
-            // 开始执行
             setTimeout(typeLine, 300);
         }
 
-        // 点击按钮进入
         enterBtn.addEventListener('click', function() {
-            const bootGlitchLayer = document.getElementById('boot-glitch');
-            if (bootGlitchLayer) bootGlitchLayer.classList.remove('active');
+            // 进入网站时，关闭 Loading 界面的所有故障效果
+            if (sigInter) sigInter.style.display = 'none';
+            // 保留并激活 boot-glitch（黑白雪花）在故障状态下的显示
+            if (reconnectingAfterShutdown && bootGlitch) {
+                bootGlitch.classList.add('active');
+            }
+            
             loadingScreen.classList.add('fade-out');
             setTimeout(function() {
                 loadingScreen.style.display = 'none';
@@ -1125,19 +1051,10 @@ REMARKS:
         });
     });
 
-    // 关闭灰女人图像后的下一次接入：登录界面先出现彩色花屏（不显示眼睛）。
-    const interference = document.createElement('div');
-    interference.id = 'signal-interference';
-    document.body.appendChild(interference);
-
-    const bootGlitch = document.createElement('div');
-    bootGlitch.id = 'boot-glitch';
-    document.body.appendChild(bootGlitch);
-    const signalWasInterrupted = localStorage.getItem('gray_woman_shutdown') === '1';
-    if (signalWasInterrupted && localStorage.getItem('gray_woman_resolved') !== '1') {
-        interference.classList.add('active');
-        bootGlitch.classList.add('active');
-    }
+    // 全局黑白雪花撕裂层
+    const bootGlitchLayer = document.createElement('div');
+    bootGlitchLayer.id = 'boot-glitch';
+    document.body.appendChild(bootGlitchLayer);
 
     let eyeGlitchTimer = null;
     function showEyeGlitch() {
@@ -1159,30 +1076,31 @@ REMARKS:
         };
         eye.src = candidates[0];
         const corners = [
-            { top: '7%', left: '5%' },
-            { top: '9%', right: '5%' },
-            { bottom: '8%', left: '6%' },
-            { bottom: '9%', right: '7%' },
-            { top: '42%', left: '2%' },
-            { top: '48%', right: '2%' }
+            { top: '7%', left: '5%' }, { top: '9%', right: '5%' },
+            { bottom: '8%', left: '6%' }, { bottom: '9%', right: '7%' },
+            { top: '42%', left: '2%' }, { top: '48%', right: '2%' }
         ];
         Object.assign(eye.style, corners[Math.floor(Math.random() * corners.length)]);
         document.body.appendChild(eye);
-        setTimeout(() => eye.remove(), 950);
+        setTimeout(() => eye.remove(), 1100); // 持续 1s 左右
     }
+    
+    // 6. 需求：第一次出现的时间为 4s，之后随机
+    let isFirstEye = true;
     function scheduleEyeGlitch() {
         if (localStorage.getItem('gray_woman_shutdown') !== '1' || localStorage.getItem('gray_woman_resolved') === '1') return;
+        const delay = isFirstEye ? 4000 : (7000 + Math.random() * 7000);
+        isFirstEye = false;
         eyeGlitchTimer = setTimeout(() => {
             showEyeGlitch();
             scheduleEyeGlitch();
-        }, 7000 + Math.random() * 7000);
+        }, delay);
     }
 
     window.addEventListener('hashchange', router);
     loadDB();
     router();
-    if (signalWasInterrupted && localStorage.getItem('gray_woman_resolved') !== '1') {
-        // 若直接通过深链接进入帖子，则不在登录界面显示花屏；眼睛仍只会在页面加载后出现。
+    if (localStorage.getItem('gray_woman_shutdown') === '1' && localStorage.getItem('gray_woman_resolved') !== '1') {
         scheduleEyeGlitch();
     }
 
