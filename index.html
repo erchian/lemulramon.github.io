@@ -176,6 +176,64 @@ a:hover { color: #FF0000; }
 .info-value .push-count { color: #FFFFFF; }
 .info-value .boo-count { color: #FF6666; }
 
+/* 隐藏线索：点击“祂”查看相关图像 */
+.entity-trigger {
+    display: inline;
+    padding: 0 2px;
+    border: 0;
+    background: transparent;
+    color: #777777;
+    font: inherit;
+    cursor: pointer;
+    text-decoration: underline;
+    text-decoration-style: dotted;
+    text-underline-offset: 3px;
+}
+.entity-trigger:hover,
+.entity-trigger:focus {
+    color: #BBBBBB;
+    outline: none;
+    text-shadow: 0 0 5px rgba(190,190,190,0.65);
+}
+.gray-woman-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 10000;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+    background: rgba(0,0,0,0.92);
+}
+.gray-woman-overlay.open { display: flex; }
+.gray-woman-dialog {
+    position: relative;
+    max-width: min(90vw, 900px);
+    max-height: 90vh;
+    text-align: center;
+    color: #AAAAAA;
+    font-family: "Courier New", monospace;
+}
+.gray-woman-dialog img {
+    display: block;
+    max-width: 100%;
+    max-height: 82vh;
+    margin: 0 auto;
+    object-fit: contain;
+}
+.gray-woman-close {
+    position: absolute;
+    top: -30px;
+    right: 0;
+    border: 1px solid #777;
+    background: #111;
+    color: #CCC;
+    padding: 3px 10px;
+    cursor: pointer;
+    font: inherit;
+}
+.gray-woman-error { padding: 30px; border: 1px solid #555; }
+
 /* 内容区与留言区 */
 .content-area {
     padding: 15px 20px;
@@ -554,7 +612,15 @@ a:hover { color: #FF0000; }
                 <div class="content-area">
                     <h2 style="margin-top:0; color:#FFFF00; font-size:20px;">${esc(post.title)}</h2>
                     <hr style="border: 1px solid #6688CC; margin-bottom: 15px;">
-                    ${esc(post.content).replace(/\n/g, '<br>')}
+                    ${esc(post.content).replace(/祂/g, '<button type="button" class="entity-trigger" aria-label="查看图像">祂</button>').replace(/\n/g, '<br>')}
+                    ${post.content.includes('祂') ? `
+                    <div class="gray-woman-overlay" id="gray-woman-overlay" role="dialog" aria-modal="true" aria-label="灰女人">
+                        <div class="gray-woman-dialog">
+                            <button type="button" class="gray-woman-close" id="gray-woman-close">[ CLOSE X ]</button>
+                            <img id="gray-woman-image" alt="灰女人" style="display:none;">
+                            <div class="gray-woman-error" id="gray-woman-error" style="display:none;">IMAGE NOT FOUND<br>请确认图片位于 iamge 文件夹内，文件名为“灰女人”。</div>
+                        </div>
+                    </div>` : ''}
                 </div>
 
                 <div class="reply-list">
@@ -580,6 +646,58 @@ a:hover { color: #FF0000; }
                 </div>
             </div>
         `;
+
+        const entityTrigger = document.querySelector('.entity-trigger');
+        const grayWomanOverlay = document.getElementById('gray-woman-overlay');
+        if (entityTrigger && grayWomanOverlay) {
+            const grayWomanImage = document.getElementById('gray-woman-image');
+            const grayWomanError = document.getElementById('gray-woman-error');
+            const imageCandidates = [
+                'iamges/灰女人',
+                'iamges/灰女人.jpg',
+                'iamges/灰女人.jpeg',
+                'iamges/灰女人.png',
+                'iamges/灰女人.gif',
+                'iamges/灰女人.webp',
+                'iamges/灰女人.JPG',
+                'iamges/灰女人.PNG',
+                'images/灰女人.jpg',
+                'images/灰女人.jpeg',
+                'images/灰女人.png',
+                'images/灰女人.gif',
+                'images/灰女人.webp'
+            ];
+            let imageIndex = 0;
+            grayWomanImage.onerror = function() {
+                imageIndex++;
+                if (imageIndex < imageCandidates.length) {
+                    grayWomanImage.src = imageCandidates[imageIndex];
+                } else {
+                    grayWomanImage.style.display = 'none';
+                    grayWomanError.style.display = 'block';
+                }
+            };
+            grayWomanImage.onload = function() {
+                grayWomanImage.style.display = 'block';
+                grayWomanError.style.display = 'none';
+            };
+            entityTrigger.addEventListener('click', function() {
+                grayWomanOverlay.classList.add('open');
+                if (!grayWomanImage.getAttribute('src')) {
+                    grayWomanImage.src = imageCandidates[0];
+                }
+            });
+            function closeGrayWoman() {
+                grayWomanOverlay.classList.remove('open');
+            }
+            document.getElementById('gray-woman-close').addEventListener('click', closeGrayWoman);
+            grayWomanOverlay.addEventListener('click', function(e) {
+                if (e.target === grayWomanOverlay) closeGrayWoman();
+            });
+            document.addEventListener('keydown', function(e) {
+                if (e.key === 'Escape') closeGrayWoman();
+            });
+        }
 
         document.getElementById('reply-form').addEventListener('submit', function(e) {
             e.preventDefault();
