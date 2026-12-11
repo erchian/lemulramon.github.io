@@ -202,37 +202,97 @@ a:hover { color: #FF0000; }
     z-index: 10000;
     align-items: center;
     justify-content: center;
-    padding: 24px;
-    background: rgba(0,0,0,0.92);
+    padding: 3vh 2vw;
+    background: rgba(0,0,0,0.98);
 }
 .gray-woman-overlay.open { display: flex; }
 .gray-woman-dialog {
     position: relative;
-    max-width: min(90vw, 900px);
-    max-height: 90vh;
+    width: 96vw;
+    height: 94vh;
+    max-width: 1600px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
     text-align: center;
     color: #AAAAAA;
     font-family: "Courier New", monospace;
 }
 .gray-woman-dialog img {
     display: block;
-    max-width: 100%;
-    max-height: 82vh;
-    margin: 0 auto;
+    max-width: 96vw;
+    max-height: 91vh;
+    width: auto;
+    height: auto;
+    margin: auto;
     object-fit: contain;
+    /* 淡灰色底框让纯黑照片的边缘仍然可见 */
+    background: #b8b8b8;
+    border: 1px solid #d0d0d0;
+    outline: 1px solid #555;
+    box-shadow: 0 0 35px rgba(255,255,255,0.18);
 }
 .gray-woman-close {
-    position: absolute;
-    top: -30px;
-    right: 0;
-    border: 1px solid #777;
-    background: #111;
-    color: #CCC;
-    padding: 3px 10px;
+    position: fixed;
+    top: 18px;
+    right: 22px;
+    z-index: 2;
+    border: 1px solid #888;
+    background: #080808;
+    color: #DDD;
+    padding: 7px 14px;
     cursor: pointer;
-    font: inherit;
+    font: 14px "Courier New", monospace;
+    letter-spacing: 1px;
 }
+.gray-woman-close:hover { background: #333; color: #FFF; }
 .gray-woman-error { padding: 30px; border: 1px solid #555; }
+
+/* 关闭图像后，当前页面进入断线状态；下次载入时出现短暂信号干扰 */
+.gray-woman-overlay.shutdown {
+    display: flex;
+    background: #000;
+}
+.gray-woman-overlay.shutdown .gray-woman-dialog { display: none; }
+.gray-woman-overlay.shutdown::after {
+    content: "NO CARRIER  /  SYSTEM OFFLINE";
+    color: #777;
+    font: 13px "Courier New", monospace;
+    letter-spacing: 3px;
+}
+#signal-interference {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 9998;
+    pointer-events: none;
+    opacity: 0;
+    background-image:
+        repeating-linear-gradient(0deg, rgba(255,255,255,.10) 0px, rgba(255,255,255,.10) 1px, transparent 1px, transparent 3px),
+        repeating-linear-gradient(90deg, rgba(0,0,0,.22) 0px, rgba(0,0,0,.22) 1px, transparent 1px, transparent 4px);
+    background-color: rgba(90,90,90,.10);
+}
+#signal-interference.active {
+    display: block;
+    animation: signal-flicker 0.16s steps(2, end) infinite;
+}
+#signal-interference.restoring {
+    display: block;
+    animation: signal-fade 2.4s steps(8, end) forwards;
+}
+@keyframes signal-flicker {
+    0% { opacity: .10; filter: contrast(1); }
+    25% { opacity: .42; filter: contrast(2) grayscale(1); }
+    50% { opacity: .18; filter: contrast(1.5) grayscale(1); }
+    75% { opacity: .55; filter: contrast(2.5) grayscale(1); }
+    100% { opacity: .12; filter: contrast(1); }
+}
+@keyframes signal-fade {
+    0% { opacity: .5; }
+    35% { opacity: .3; }
+    70% { opacity: .12; }
+    100% { opacity: 0; }
+}
 
 /* 内容区与留言区 */
 .content-area {
@@ -558,6 +618,21 @@ a:hover { color: #FF0000; }
 
     function renderPost(id) {
         const post = posts.find(p => p.id === id);
+        // 关闭图像后重新进入网站，信号干扰持续到再次打开火星海盗计划3号帖子。
+        const imageDisabledForThisVisit = id === 'p3' && (localStorage.getItem('gray_woman_shutdown') === '1' || localStorage.getItem('gray_woman_resolved') === '1');
+        if (imageDisabledForThisVisit) {
+            localStorage.removeItem('gray_woman_shutdown');
+            localStorage.setItem('gray_woman_resolved', '1');
+            const interference = document.getElementById('signal-interference');
+            if (interference) {
+                interference.classList.remove('active');
+                interference.classList.add('restoring');
+                setTimeout(() => {
+                    interference.classList.remove('restoring');
+                    interference.style.display = 'none';
+                }, 2500);
+            }
+        }
         if (!post) {
             app.innerHTML = `<div class="bbs-container" style="padding:20px;">找不到该文章。<br><br><a href="#/">返回列表</a></div>`;
             return;
@@ -612,8 +687,8 @@ a:hover { color: #FF0000; }
                 <div class="content-area">
                     <h2 style="margin-top:0; color:#FFFF00; font-size:20px;">${esc(post.title)}</h2>
                     <hr style="border: 1px solid #6688CC; margin-bottom: 15px;">
-                    ${esc(post.content).replace(/祂/g, '<button type="button" class="entity-trigger" aria-label="查看图像">祂</button>').replace(/\n/g, '<br>')}
-                    ${post.content.includes('祂') ? `
+                    ${(imageDisabledForThisVisit ? esc(post.content) : esc(post.content).replace(/祂/g, '<button type="button" class="entity-trigger" aria-label="查看图像">祂</button>')).replace(/\n/g, '<br>')}
+                    ${post.content.includes('祂') && !imageDisabledForThisVisit ? `
                     <div class="gray-woman-overlay" id="gray-woman-overlay" role="dialog" aria-modal="true" aria-label="灰女人">
                         <div class="gray-woman-dialog">
                             <button type="button" class="gray-woman-close" id="gray-woman-close">[ CLOSE X ]</button>
@@ -653,19 +728,19 @@ a:hover { color: #FF0000; }
             const grayWomanImage = document.getElementById('gray-woman-image');
             const grayWomanError = document.getElementById('gray-woman-error');
             const imageCandidates = [
-                'iamges/灰女人',
-                'iamges/灰女人.jpg',
-                'iamges/灰女人.jpeg',
-                'iamges/灰女人.png',
-                'iamges/灰女人.gif',
-                'iamges/灰女人.webp',
-                'iamges/灰女人.JPG',
-                'iamges/灰女人.PNG',
-                'images/灰女人.jpg',
-                'images/灰女人.jpeg',
-                'images/灰女人.png',
-                'images/灰女人.gif',
-                'images/灰女人.webp'
+                'iamge/灰女人',
+                'iamge/灰女人.jpg',
+                'iamge/灰女人.jpeg',
+                'iamge/灰女人.png',
+                'iamge/灰女人.gif',
+                'iamge/灰女人.webp',
+                'iamge/灰女人.JPG',
+                'iamge/灰女人.PNG',
+                'image/灰女人.jpg',
+                'image/灰女人.jpeg',
+                'image/灰女人.png',
+                'image/灰女人.gif',
+                'image/灰女人.webp'
             ];
             let imageIndex = 0;
             grayWomanImage.onerror = function() {
@@ -687,15 +762,17 @@ a:hover { color: #FF0000; }
                     grayWomanImage.src = imageCandidates[0];
                 }
             });
-            function closeGrayWoman() {
+            function shutdownSite() {
+                localStorage.setItem('gray_woman_shutdown', '1');
+                grayWomanOverlay.classList.add('shutdown');
                 grayWomanOverlay.classList.remove('open');
             }
-            document.getElementById('gray-woman-close').addEventListener('click', closeGrayWoman);
+            document.getElementById('gray-woman-close').addEventListener('click', shutdownSite);
             grayWomanOverlay.addEventListener('click', function(e) {
-                if (e.target === grayWomanOverlay) closeGrayWoman();
+                if (e.target === grayWomanOverlay) shutdownSite();
             });
             document.addEventListener('keydown', function(e) {
-                if (e.key === 'Escape') closeGrayWoman();
+                if (e.key === 'Escape' && grayWomanOverlay.classList.contains('open')) shutdownSite();
             });
         }
 
@@ -845,6 +922,14 @@ a:hover { color: #FF0000; }
             }, 800); 
         });
     });
+
+    // 持久化的信号故障：关闭灰女人图像后，重新载入网站会出现黑白噪点。
+    const interference = document.createElement('div');
+    interference.id = 'signal-interference';
+    document.body.appendChild(interference);
+    if (localStorage.getItem('gray_woman_shutdown') === '1') {
+        interference.classList.add('active');
+    }
 
     window.addEventListener('hashchange', router);
     loadDB();
