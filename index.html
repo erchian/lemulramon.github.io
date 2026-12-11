@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>N7LMR BBS - Private Radio Lab</title>
+<title>The Listening Post BBS - N7LMR Private Radio Lab</title>
 
 <style>
 /* ==========================================
@@ -267,13 +267,13 @@ a:hover { color: #FF0000; }
 </div>
    
 <div class="header-box">
-    <h1>The Electronics Corner BBS</h1>
+    <h1>The Listening Post BBS</h1>
     <p>N7LMR NODE · 56K MODEM · <b>LAST UPDATE: 1998/12/08</b></p>
     <div class="nav-links">
         <a href="#/">[ 看板首页 ]</a>
         <a href="#/new">[ 发表新主题 ]</a>
-        <a href="#about">[ 关于本站 ]</a>
-        <a href="#about">[ 用户 ]</a>
+        <a href="#/about">[ 关于本站 ]</a>
+        <a href="#/user">[ 用户 ]</a>
     </div>
 </div>
 
@@ -379,6 +379,10 @@ a:hover { color: #FF0000; }
             renderPost(parts[1]);
         } else if (parts[0] === 'new') {
             renderNewPost();
+        } else if (parts[0] === 'about') {
+            renderAbout();
+        } else if (parts[0] === 'user') {
+            renderUser();
         } else {
             renderIndex();
         }
@@ -432,6 +436,68 @@ a:hover { color: #FF0000; }
         `;
     }
 
+    function renderUser() {
+        app.innerHTML = `
+            <div class="bbs-container">
+                <div class="info-row">
+                    <div class="info-label">用户</div>
+                    <div class="info-value">USER PROFILE / N7LMR</div>
+                </div>
+                <div class="content-area">
+                    <h2 style="margin-top:0; color:#FFFF00; font-size:20px;">Lemuel Ramon</h2>
+                    <p style="color:#AACCFF; margin-top:-8px;">CALLSIGN: N7LMR　　HANDLE: Echo</p>
+                    <p>“所有未知都值得聆听。”</p>
+                </div>
+                <div class="info-row"><div class="info-label">姓名</div><div class="info-value">莱缪尔·拉蒙 / Lemuel Ramon</div></div>
+                <div class="info-row"><div class="info-label">呼号</div><div class="info-value">N7LMR</div></div>
+                <div class="info-row"><div class="info-label">代号</div><div class="info-value">Echo</div></div>
+                <div class="info-row"><div class="info-label">出生</div><div class="info-value">1968/01/30</div></div>
+                <div class="info-row"><div class="info-label">所在地</div><div class="info-value">Arkham, Massachusetts</div></div>
+                <div class="info-row"><div class="info-label">身份</div><div class="info-value">密斯卡托尼克大学　电气工程 / 通信方向</div></div>
+                <div class="info-row"><div class="info-label">研究</div><div class="info-value">无线电通信、信号传输、电子学、噪声与信号识别</div></div>
+                <div class="info-row"><div class="info-label">兴趣</div><div class="info-value">短波收听、无线电设备、天线、天文学、夜间观测</div></div>
+                <div class="info-row"><div class="info-label">设备</div><div class="info-value">短波接收机、自制天线、业余无线电收发设备</div></div>
+                <div class="info-row"><div class="info-label">家庭</div><div class="info-value">父母均为康奈尔大学天文学教授</div></div>
+                <div class="content-area">
+                    <h3 style="color:#FFFF00; margin-bottom:8px;">ABOUT THE OPERATOR</h3>
+                    <p>从小接触天文学与无线电。比起谈论观测结果，更习惯亲自检查设备、记录频率，并确认每一段信号是否来自已知来源。</p>
+                    <p>这里记录实验、设备维护、接收日志，以及那些暂时无法归类的信号。若有问题，请优先通过站内留言或电子邮件联系；电话不便。</p>
+                    <p style="color:#AACCFF; font-size:14px;">Last revised: 1998/12/08</p>
+                </div>
+                <div style="padding:0 20px 20px;"><a href="#/">&lt;&lt; 返回看板列表</a></div>
+            </div>
+        `;
+    }
+
+    function renderAbout() {
+        app.innerHTML = `
+            <div class="bbs-container">
+                <div class="info-row">
+                    <div class="info-label">本站</div>
+                    <div class="info-value">ABOUT THE LISTENING POST</div>
+                </div>
+                <div class="content-area">
+                    <h2 style="margin-top:0; color:#FFFF00; font-size:20px;">The Listening Post</h2>
+                    <p>一个由 N7LMR 维护的私人无线电与电子技术讨论站。</p>
+                    <p>这里最初只是用于测试 PC 通讯、交换设备资料和保存接收记录的私人看板。现在仍以无线电、电子学、信号接收与设备维护为主要话题，也欢迎分享难以辨认的频段、异常干扰和其他值得进一步调查的现象。</p>
+                    <p>信号不会因为无人收听就停止传输。请记录你实际接收到的内容、时间、频率与设备条件；在确认来源之前，不要急着替它下结论。</p>
+                    <p style="color:#FFFF00;">LISTEN FIRST. IDENTIFY LATER.</p>
+                </div>
+                <div class="info-row"><div class="info-label">站点</div><div class="info-value">The Listening Post BBS</div></div>
+                <div class="info-row"><div class="info-label">管理员</div><div class="info-value">Lemuel Ramon (N7LMR)</div></div>
+                <div class="info-row"><div class="info-label">建立</div><div class="info-value">1987</div></div>
+                <div class="info-row"><div class="info-label">接入</div><div class="info-value">56K MODEM / PRIVATE ACCESS</div></div>
+                <div class="info-row"><div class="info-label">会员</div><div class="info-value">邀请制。请勿公开传播登录信息。</div></div>
+                <div class="info-row"><div class="info-label">联系</div><div class="info-value">请使用电子邮件或站内留言。不要打电话。</div></div>
+                <div class="content-area" style="font-size:14px; color:#AACCFF;">
+                    <p>NOTICE: 本站为私人交流用途。未经许可，请勿转载会员发布的个人记录与通信内容。</p>
+                    <p>© 1987-1998 Lemuel Ramon. All Rights Reserved.</p>
+                </div>
+                <div style="padding:0 20px 20px;"><a href="#/">&lt;&lt; 返回看板列表</a></div>
+            </div>
+        `;
+    }
+
     function renderPost(id) {
         const post = posts.find(p => p.id === id);
         if (!post) {
@@ -451,7 +517,7 @@ a:hover { color: #FF0000; }
             <div class="bbs-container">
                 <div class="info-row">
                     <div class="info-label">看板</div>
-                    <div class="info-value"><a href="#/">MayDay</a></div>
+                    <div class="info-value"><a href="#/">The Listening Post BBS</a></div>
                 </div>
                 <div class="info-row">
                     <div class="info-label">作者</div>
